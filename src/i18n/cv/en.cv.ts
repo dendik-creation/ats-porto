@@ -313,6 +313,74 @@ export const cv: CV = {
       ],
       links: { live: 'https://bibooster.id' },
     },
+    {
+       "slug": "anatoquest",
+       "isPin": false,
+       "name": "AnatoQuest - Human Body Explorer",
+       "description": "A web-based educational game designed to help Grade 10 vocational healthcare students learn anatomy, physiology, and the relationship between body structures and their functions. Students can enjoy an experience that combines organ exploration, physiological visualization, case studies, interactive activities, quizzes, and immediate feedback.",
+       "seoDescription": "AnatoQuest is a web-based anatomy and physiology learning game featuring interactive activities, case studies, and organ visualizations for vocational healthcare students.",
+       "date": '2026-09',
+       "role": "Solo Game Design & Developer",
+        "images": [
+          "/projects/anatoquest/1.webp",
+          "/projects/anatoquest/2.webp",
+          "/projects/anatoquest/3.webp",
+          "/projects/anatoquest/4.webp",
+          "/projects/anatoquest/5.webp",
+          "/projects/anatoquest/6.webp",
+          "/projects/anatoquest/7.webp",
+          "/projects/anatoquest/8.webp",
+        ],
+       "keywords": ["React", "Vite", "Phaser 3", "Educational Game", "Anatomy and Physiology", "Interactive Multimedia"],
+       "links": {
+         "repo": "https://github.com/dendik-creation/anatoquest",
+         "live": "https://anatoquest.dendikcreation.dev"
+       }
+     },
+     {
+       "slug": "e-drawlab",
+       "isPin": false,
+       "name": "E-DrawLab - Electronics CAD Design",
+       "description": "An interactive virtual-lab concept for learning electronics technical drawing and CAD design. The learning experience is organized into three connected stages: building a circuit schematic, designing PCB traces, and checking a 3D enclosure against the design.",
+       "seoDescription": "E-DrawLab is a virtual-lab project for electronics CAD education, connecting schematic design, PCB routing, and enclosure modeling through interactive simulations and immediate feedback.",
+       "date": '2026-07',
+       "role": "Game Developer",
+        "images": [
+          "/projects/e-drawlab/1.webp",
+          "/projects/e-drawlab/2.webp",
+          "/projects/e-drawlab/3.webp",
+          "/projects/e-drawlab/4.webp",
+          "/projects/e-drawlab/5.webp",
+          "/projects/e-drawlab/6.webp",
+        ],
+       "keywords": ["React", "TypeScript", "Vite", "Electronics CAD", "PCB", "PWA", "Offline-First", "Interactive Learning"],
+       "links": {
+         "repo": "https://github.com/dendik-creation/e-drawlab",
+         "live": "https://edrawlab.dendikcreation.dev"
+       }
+     },
+     {
+       "slug": "sterilab",
+       "isPin": false,
+       "name": "SteriLab",
+       "description": "A web-based virtual laboratory for Grade 10 vocational students in agribusiness and agricultural product processing. Learners take on the role of food microbiology analysts, practise laboratory procedures through interactive stages, review simulated evidence, and make an evidence-based decision.",
+       "seoDescription": "SteriLab is an interactive virtual lab for learning food microbiology, aseptic technique, laboratory safety, and laboratory waste management.",
+       "date": '2026-08',
+       "role": 'Game Developer',
+        "images": [
+          "/projects/sterilab/1.webp",
+          "/projects/sterilab/2.webp",
+          "/projects/sterilab/3.webp",
+          "/projects/sterilab/4.webp",
+          "/projects/sterilab/5.webp",
+          "/projects/sterilab/6.webp",
+        ],
+       "keywords": ["React", "TypeScript", "Vite", "Phaser 3", "Food Microbiology", "Aseptic Technique", "Virtual Lab"],
+       "links": {
+         "repo": "https://github.com/dendik-creation/sterilab",
+         "live": "https://sterilab.dendikcreation.dev"
+       }
+     }
   ],
   certificates: [
     { type: 'award', name: '1st Place, AWS Club Competition', issuer: 'Central Java', date: '2023-11', summary: 'Built a school-profile website for activities and administration with WordPress, then converted it to a static site using a WordPress plugin.', image: '/static/certifications/awards/1st_aws_project.webp' },

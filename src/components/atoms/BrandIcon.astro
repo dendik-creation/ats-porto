@@ -52,6 +52,7 @@ import Globe from './icons/Globe.astro';
 import Nginx from './icons/Nginx.astro';
 import Drizzle from './icons/Drizzle.astro';
 import Notion from './icons/Notion.astro';
+import Vite from './icons/Vite.astro';
 
 const REGISTRY: Record<string, typeof Typescript> = {
   typescript: Typescript,
@@ -112,6 +113,7 @@ const REGISTRY: Record<string, typeof Typescript> = {
   drizzle : Drizzle,
   nginx : Nginx,
   notion : Notion,
+  vite: Vite,
 };
 
 interface Props {
@@ -142,7 +144,8 @@ const KEEP_COLOR_ICONS = new Set([
   'nginx' ,
   'figma',
   'notion',
-  'godot'
+  'godot',
+  'vite'
 ]);
 const keepColor = KEEP_COLOR_ICONS.has(key);
 ---

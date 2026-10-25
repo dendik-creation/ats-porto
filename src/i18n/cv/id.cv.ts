@@ -314,6 +314,74 @@ export const cv: CV = {
       ],
       links: { live: 'https://bibooster.id' },
     },
+    {
+      "slug": "anatoquest",
+      "isPin": false,
+      "name": "AnatoQuest - Penjelajah Tubuh Manusia",
+      "description": "Game edukasi web untuk membantu siswa SMK Kelas X program Layanan Kesehatan mempelajari anatomi, fisiologi, dan hubungan antara struktur dan fungsi tubuh. Siswa dapat merasakan menggabungkan eksplorasi organ, visualisasi proses tubuh, studi kasus, aktivitas interaktif, kuis, serta umpan balik langsung.",
+      "seoDescription": "AnatoQuest adalah game edukasi anatomi dan fisiologi berbasis web yang dirancang dengan pengalaman belajar interaktif, studi kasus, dan visualisasi organ untuk siswa SMK bidang Layanan Kesehatan.",
+      "date": "2026-09",
+      "role": "Solo Game Design and Developer",
+      "images": [
+        "/projects/anatoquest/1.webp",
+        "/projects/anatoquest/2.webp",
+        "/projects/anatoquest/3.webp",
+        "/projects/anatoquest/4.webp",
+        "/projects/anatoquest/5.webp",
+        "/projects/anatoquest/6.webp",
+        "/projects/anatoquest/7.webp",
+        "/projects/anatoquest/8.webp",
+      ],
+      "keywords": ["React", "Vite", "Phaser 3", "Game Edukasi", "Anatomi dan Fisiologi", "Multimedia Interaktif"],
+      "links": {
+        "repo": "https://github.com/dendik-creation/anatoquest",
+        "live": "https://anatoquest.dendikcreation.dev"
+      }
+    },
+    {
+      "slug": "e-drawlab",
+      "isPin": false,
+      "name": "E-DrawLab - Desain CAD Elektronika",
+      "description": "Konsep laboratorium maya interaktif untuk pembelajaran gambar teknik elektronika dan desain CAD. Pengalaman belajar dirancang dalam tiga tahap berurutan: menyusun skema rangkaian, merancang jalur PCB, lalu memeriksa kecocokan desain casing 3D.",
+      "seoDescription": "E-DrawLab adalah proyek laboratorium maya untuk pembelajaran CAD elektronika yang menghubungkan desain skema, jalur PCB, dan casing melalui simulasi interaktif dan umpan balik langsung.",
+      "date": '2026-07',
+      "role": 'Game Developer',
+      "images": [
+        "/projects/e-drawlab/1.webp",
+        "/projects/e-drawlab/2.webp",
+        "/projects/e-drawlab/3.webp",
+        "/projects/e-drawlab/4.webp",
+        "/projects/e-drawlab/5.webp",
+        "/projects/e-drawlab/6.webp",
+      ],
+      "keywords": ["React", "TypeScript", "Vite", "CAD Elektronika", "PCB", "PWA", "Offline-First", "Pembelajaran Interaktif"],
+      "links": {
+        "repo": "https://github.com/dendik-creation/e-drawlab",
+        "live": "https://edrawlab.dendikcreation.dev"
+      }
+    },
+    {
+      "slug": "sterilab",
+      "isPin": false,
+      "name": "SteriLab",
+      "description": "Laboratorium maya berbasis web untuk siswa SMK Kelas X bidang Agribisnis Pengolahan Hasil Pertanian. Siswa berperan sebagai analis mikrobiologi pangan, berlatih prosedur laboratorium melalui tahapan interaktif, meninjau bukti simulasi, lalu mengambil keputusan berdasarkan bukti.",
+      "seoDescription": "SteriLab adalah laboratorium maya interaktif untuk pembelajaran mikrobiologi pangan, teknik aseptik, keselamatan kerja, dan pengelolaan limbah laboratorium.",
+      "date": '2026-08',
+      "role": 'Game Developer',
+      "images": [
+        "/projects/sterilab/1.webp",
+        "/projects/sterilab/2.webp",
+        "/projects/sterilab/3.webp",
+        "/projects/sterilab/4.webp",
+        "/projects/sterilab/5.webp",
+        "/projects/sterilab/6.webp",
+      ],
+      "keywords": ["React", "TypeScript", "Vite", "Phaser 3", "Mikrobiologi Pangan", "Teknik Aseptik", "Laboratorium Maya", "PWA"],
+      "links": {
+        "repo": "https://github.com/dendik-creation/sterilab",
+        "live": "https://sterilab.dendikcreation.dev"
+      }
+    }
   ],
   certificates: [
     { type: 'award', name: 'Juara 1, Kompetisi AWS Club', issuer: 'Jawa Tengah', date: '2023-11', summary: 'Membangun website profil sekolah untuk kegiatan dan administrasi dengan WordPress, lalu mengonversinya menjadi situs statis melalui plugin WordPress.', image: '/static/certifications/awards/1st_aws_project.webp' },
