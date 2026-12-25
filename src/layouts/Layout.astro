@@ -3,17 +3,19 @@ import '@fontsource-variable/inter/wght.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import { ClientRouter } from 'astro:transitions';
 import { resolveLocale, getCV, t } from '../i18n';
+import PageTransition from '../components/PageTransition.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
+import { curtain, reducedMotion } from '../scripts/motion/tokens';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  motionEntrance?: boolean;
 }
 
-const { title, description, noindex = false, motionEntrance = false } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const isIndonesian = locale === 'id';
 const alternateLocale = isIndonesian ? 'en' : 'id';
@@ -30,7 +32,7 @@ const languagePath = noindex
 ---
 
 <!doctype html>
-<html lang={locale} data-motion-entrance={isHome || motionEntrance || undefined}>
+<html lang={locale} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,7 +40,7 @@ const languagePath = noindex
     <SeoHead locale={locale} title={title} description={description} noindex={noindex} />
     <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-    <script is:inline>
+    <script is:inline define:vars={{ initialTimeout: curtain.initialTimeout, reducedMotion }}>
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') {
@@ -50,34 +52,44 @@ const languagePath = noindex
       } catch {}
       const motionRoot = document.documentElement;
       const navigation = performance.getEntriesByType('navigation')[0];
-      if (motionRoot.hasAttribute('data-motion-entrance') && !location.hash
-        && navigation?.type !== 'back_forward' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        motionRoot.setAttribute('data-motion-pending', '');
+      if (navigation?.type !== 'back_forward' && !matchMedia(reducedMotion).matches) {
+        motionRoot.setAttribute('data-curtain-pending', '');
+        let fallback;
+        const startTimeout = () => {
+          if (document.hidden) return;
+          document.removeEventListener('visibilitychange', startTimeout);
+          fallback = setTimeout(finish, initialTimeout);
+        };
         const finish = () => {
           clearTimeout(fallback);
-          motionRoot.removeEventListener('motion:ready', finish);
-          motionRoot.removeAttribute('data-motion-pending');
+          document.removeEventListener('visibilitychange', startTimeout);
+          window.removeEventListener('pagehide', finish);
+          motionRoot.removeEventListener('curtain:ready', finish);
+          motionRoot.removeAttribute('data-curtain-pending');
         };
-        // Keep the first frame stable; a late or failed module must never block reading.
-        const fallback = setTimeout(finish, 350);
-        motionRoot.addEventListener('motion:ready', finish);
+        document.addEventListener('visibilitychange', startTimeout);
+        motionRoot.addEventListener('curtain:ready', finish);
+        window.addEventListener('pagehide', finish);
+        startTimeout();
       }
     </script>
+    <ClientRouter fallback="swap" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="24e3a2ab-1ee5-42df-9a72-6446df7fd411" is:inline></script>
   </head>
   <body>
-    <a class="skip" href="#main">{ui.common.skipToContent}</a>
+    <PageTransition />
+    <a class="skip" href="#main" data-astro-reload>{ui.common.skipToContent}</a>
 
     <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
       <main id="main" tabindex="-1"><slot /></main>
 
-      <footer class="site-footer" data-motion="footer">
+      <footer class="site-footer">
         <nav aria-label={ui.nav.label}>
           <a href={home} aria-current={isHome ? 'page' : undefined}>{ui.nav.home}</a>
           <a href={projects} aria-current={isArchive ? 'page' : undefined}>{ui.nav.projects}</a>
           <a href="https://cloud.umami.is/share/132aI2gdoyz9vhLj" target="_blank" rel="noopener noreferrer" aria-label={ui.nav.visitorsAria}>{ui.nav.visitors}</a>
-          <a href={`${home}rss.xml`}>RSS</a>
-          <a href="/llms.txt">llms.txt</a>
+          <a href={`${home}rss.xml`} data-astro-reload>RSS</a>
+          <a href="/llms.txt" data-astro-reload>llms.txt</a>
         </nav>
         <div class="footer-meta">
           <small>© {new Date().getUTCFullYear()} {basics.name}</small>
@@ -100,39 +112,64 @@ const languagePath = noindex
     </div>
 
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-      if (toggle) {
-        const root = document.documentElement;
-        const system = matchMedia('(prefers-color-scheme: dark)');
-        const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
-        const sync = () => toggle.setAttribute('aria-pressed', String(dark()));
+      import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+      import { reducedMotion } from '../scripts/motion/tokens';
 
-        toggle.addEventListener('click', () => {
-          const theme = dark() ? 'light' : 'dark';
-          toggle.dispatchEvent(new Event('theme:before-change'));
-          root.dataset.theme = theme;
-          for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-            meta.content = theme === 'dark' ? '#111111' : '#fcfcfc';
-          }
-          try { localStorage.setItem('theme', theme); } catch {}
-          sync();
-          toggle.dispatchEvent(new Event('theme:change'));
-        });
-        system.addEventListener('change', sync);
-        sync();
-        toggle.hidden = false;
-      }
-    </script>
-    <script>
-      const preference = matchMedia('(prefers-reduced-motion: reduce)');
-      const loadMotion = () => {
-        if (preference.matches) return;
-        preference.removeEventListener('change', loadMotion);
-        void import('../scripts/motion/index').then(({ startMotion }) => startMotion()).catch((error) => {
-          document.documentElement.dispatchEvent(new Event('motion:ready'));
-          console.error('Portfolio motion could not start:', error);
-        });
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+      const themeToggle = () => document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const sync = () => themeToggle()?.setAttribute('aria-pressed', String(dark()));
+      const syncMeta = (doc: Document, theme: string) => {
+        for (const meta of doc.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+          meta.content = theme === 'dark' ? '#111111' : '#fcfcfc';
+        }
       };
+
+      function mountThemeToggle() {
+        const toggle = themeToggle();
+        if (toggle) {
+          sync();
+          toggle.hidden = false;
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        const toggle = event.target instanceof Element && event.target.closest('[data-theme-toggle]');
+        if (!toggle) return;
+        const theme = dark() ? 'light' : 'dark';
+        toggle.dispatchEvent(new Event('theme:before-change'));
+        root.dataset.theme = theme;
+        syncMeta(document, theme);
+        try { localStorage.setItem('theme', theme); } catch {}
+        sync();
+        toggle.dispatchEvent(new Event('theme:change'));
+      });
+      system.addEventListener('change', sync);
+      document.addEventListener('astro:before-swap', (event) => {
+        const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent;
+        // The live curtain already covers both DOMs; avoid browser snapshots.
+        void viewTransition.ready.catch(() => {});
+        viewTransition.skipTransition();
+        const theme = root.dataset.theme;
+        if (theme) {
+          newDocument.documentElement.dataset.theme = theme;
+          syncMeta(newDocument, theme);
+        }
+      });
+      document.addEventListener('astro:after-swap', mountThemeToggle);
+      mountThemeToggle();
+
+      const preference = matchMedia(reducedMotion);
+      function loadMotion() {
+        if (!preference.matches) {
+          preference.removeEventListener('change', loadMotion);
+          void import('../scripts/motion/index').then(({ startMotion }) => startMotion()).catch((error) => {
+            root.dispatchEvent(new Event('curtain:ready'));
+            console.error('Portfolio motion could not start:', error);
+          });
+        }
+      }
       preference.addEventListener('change', loadMotion);
       loadMotion();
     </script>

@@ -53,9 +53,9 @@ const rearCover = slug === 'tree-smart-coach' ? project.images?.[1] : slug === '
     </div>
   )}
   <div class="metadata">
-    {mark && <span class="mark" data-motion="project-title" aria-hidden="true"><img src={mark} alt="" loading="lazy" decoding="async" /></span>}
+    {mark && <span class="mark" aria-hidden="true"><img src={mark} alt="" loading="lazy" decoding="async" /></span>}
     <div>
-      <Heading id={titleId} data-motion="project-title">
+      <Heading id={titleId}>
         {project.name}
         <svg class="arrow" data-motion="project-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

@@ -19,6 +19,7 @@ const { tools } = Astro.props;
 
 <script>
   let open: HTMLElement | undefined;
+  const mounted = new WeakSet<HTMLButtonElement>();
 
   function close() {
     open?.removeAttribute('data-open');
@@ -38,30 +39,37 @@ const { tools } = Astro.props;
     tooltip.style.setProperty('--tooltip-shift', `${shift}px`);
   }
 
-  for (const item of document.querySelectorAll<HTMLElement>('[data-tool]')) {
-    const button = item.querySelector('button');
-    if (!button) continue;
+  function mountTooltips() {
+    for (const item of document.querySelectorAll<HTMLElement>('[data-tool]')) {
+      const button = item.querySelector('button');
+      if (!button || mounted.has(button)) continue;
+      mounted.add(button);
 
-    button.addEventListener('click', () => {
-      if (open === item) {
-        item.dataset.dismissed = '';
-        close();
-      } else {
-        close();
+      button.addEventListener('click', () => {
+        if (open === item) {
+          item.dataset.dismissed = '';
+          close();
+        } else {
+          close();
+          item.removeAttribute('data-dismissed');
+          item.dataset.open = '';
+          open = item;
+          fitTooltip(item);
+        }
+      });
+      item.addEventListener('pointerenter', () => fitTooltip(item));
+      button.addEventListener('focus', () => fitTooltip(item));
+      item.addEventListener('pointerleave', () => item.removeAttribute('data-dismissed'));
+      item.addEventListener('focusout', () => {
         item.removeAttribute('data-dismissed');
-        item.dataset.open = '';
-        open = item;
-        fitTooltip(item);
-      }
-    });
-    item.addEventListener('pointerenter', () => fitTooltip(item));
-    button.addEventListener('focus', () => fitTooltip(item));
-    item.addEventListener('pointerleave', () => item.removeAttribute('data-dismissed'));
-    item.addEventListener('focusout', () => {
-      item.removeAttribute('data-dismissed');
-      if (open === item) close();
-    });
+        if (open === item) close();
+      });
+    }
   }
+
+  document.addEventListener('astro:before-swap', close);
+  document.addEventListener('astro:page-load', mountTooltips);
+  mountTooltips();
 
   document.addEventListener('pointerdown', (event) => {
     if (open && event.target instanceof Node && !open.contains(event.target)) close();

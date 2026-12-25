@@ -12,14 +12,12 @@ const id = locale === 'id';
 
 <header class="introduction">
   <div class="brand" data-motion="avatar" aria-hidden="true">
-    <div data-motion="avatar-entrance">
-      <div data-motion="avatar-visual">
-        <img class="brand-light" src="/logo_in_light.webp" alt="" width="43" height="48" />
-        <img class="brand-dark" src="/logo_in_dark.webp" alt="" width="43" height="48" />
-      </div>
+    <div data-motion="avatar-visual">
+      <img class="brand-light" src="/logo_in_light.webp" alt="" width="43" height="48" />
+      <img class="brand-dark" src="/logo_in_dark.webp" alt="" width="43" height="48" />
     </div>
   </div>
-  <h1 data-motion="intro">
+  <h1 data-page-intro>
     {id ? 'Halo, saya ' : 'Hey, I’m '}<strong>{name}</strong>{
       id
         ? `, fullstack developer di ${basics.location.city}, Indonesia. Saya memimpin tim engineering di `
@@ -30,9 +28,9 @@ const id = locale === 'id';
     }{id ? ' dan membangun aplikasi web dan mobile.' : ' and build web and mobile apps.'}
   </h1>
   <ul class="profile-links" role="list">
-    <li data-motion="social-item"><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{id ? 'Surel' : 'Email'}</span></a></li>
+    <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{id ? 'Surel' : 'Email'}</span></a></li>
     {profiles.map(({ network, url }) => (
-      <li data-motion="social-item"><a data-motion="link" href={url}><span data-motion="link-text">{network}</span></a></li>
+      <li><a data-motion="link" href={url}><span data-motion="link-text">{network}</span></a></li>
     ))}
   </ul>
 </header>

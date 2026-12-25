@@ -10,7 +10,7 @@ const projects = getCV(locale).projects
   .sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<section data-motion="selected-work" aria-labelledby="projects-title">
+<section aria-labelledby="projects-title">
   <SectionHeading
     id="projects-title"
     title={locale === 'id' ? 'Karya pilihan' : 'Selected work'}

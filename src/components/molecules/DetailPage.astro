@@ -24,7 +24,7 @@ const { openScreenshotAria } = t(resolveLocale(Astro.currentLocale)).projects;
 <article class="detail">
   <a class="detail-link" data-motion="link" href={back.href}><span data-motion="link-text">{back.label}</span></a>
 
-  <header data-motion="detail-intro">
+  <header data-page-intro>
     <div class="detail-heading">
       <slot name="heading-logo" />
       <div class="heading-copy">
@@ -42,7 +42,7 @@ const { openScreenshotAria } = t(resolveLocale(Astro.currentLocale)).projects;
 
   {evidence && (
     <figure>
-      <a class="evidence-link" href={evidence.src} data-image-preview data-image-caption={evidence.caption} aria-label={openScreenshotAria(evidence.alt)} aria-haspopup="dialog">
+      <a class="evidence-link" href={evidence.src} data-astro-reload data-image-preview data-image-caption={evidence.caption} aria-label={openScreenshotAria(evidence.alt)} aria-haspopup="dialog">
         <div class:list={['evidence-frame', evidence.format]}>
           <img class="evidence" src={evidence.src} alt={evidence.alt} decoding="async" />
         </div>

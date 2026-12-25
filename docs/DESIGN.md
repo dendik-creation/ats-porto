@@ -44,8 +44,25 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 ## Motion and accessibility
 
-Use the existing motion hooks and tokens for the masked introduction, one-time project and section reveals, and directional link underlines. Animate only the card's inner preview and arrow on hover. Restrict magnetic motion to fine-pointer desktop devices. Keep content usable before the motion bundle runs, on deep links, and when reduced motion is enabled.
+### Directional curtain
 
-On entry, reveal only the eligible cards in the first Selected Work row. Scroll reveals start per element once half its height is in view, or half the viewport for taller elements. Experience, Volunteer, and credential rows have their own triggers so rows below the fold wait their turn. Volunteer details use a short entrance for the heading and summary.
+The curtain is the main page transition. It is one solid viewport layer with a straight edge and no decoration. Its `--color-transition-curtain` token is `#eaeaea` in light mode and `#242424` in dark mode. Keep the same axis and color until the cycle ends, even if the viewport crosses a breakpoint or the theme changes.
+
+| Viewport | Direction | Initial reveal | Navigation cover | Navigation reveal |
+| --- | --- | ---: | ---: | ---: |
+| 1024 px and up | Left to right | 650 ms | 350 ms | 450 ms |
+| Below 1024 px | Bottom to top | 550 ms | 300 ms | 400 ms |
+
+Direct loads start covered and only reveal. When arriving at the top without a hash, the homepage introduction or detail header marked `data-page-intro` moves up 6 px and fades from 82% to full opacity over 400 ms. It starts 200 ms before the curtain clears. The curtain uses `power3.inOut` and the content uses `power3.out`. Keep the rest of the first viewport settled, including on history restoration. Use [the motion tokens](../src/scripts/motion/tokens.ts) for timing, easing, and direction.
+
+[`Layout.astro`](../src/layouts/Layout.astro) mounts one persistent [`PageTransition.astro`](../src/components/PageTransition.astro) and disables Astro's visual transition. The [GSAP controller](../src/scripts/motion/page-transition.ts) wraps the `astro:before-preparation` loader so fetching and covering run together. The loader waits for both before the swap. The reveal starts on `astro:after-swap`, once Astro has updated the DOM and restored scroll. The [page motion setup](../src/scripts/motion/index.ts) tears down ScrollTrigger before the swap and mounts it for the destination.
+
+Reduced motion skips the curtain and content entrance. External links, downloads, same-page anchors, links opened in another tab, and links with `data-astro-reload` keep native behavior. Use `data-astro-reload` for file endpoints or links handled by the image viewer. The layer starts hidden without JavaScript. If the motion bundle stalls, the initial cover clears after 1.5 s; during navigation, a 6 s watchdog releases a stalled cover without waiting indefinitely for the request.
+
+### Scroll and interaction
+
+Use one-time scroll reveals below the fold. Project images keep their clip reveal; headings and Experience, Volunteer, and credential rows use a short opacity change. Start them when half the element's height is in view, or half the viewport for taller elements. Keep the directional link underline, card preview zoom, arrow nudge, row highlight, and theme toggle feedback. Restrict magnetic avatar motion to fine-pointer desktop devices.
 
 Keep a 2 px keyboard focus ring with a 3 px offset. Before shipping a visual change, check both themes and locales at narrow and wide widths. Verify that labels wrap without overflow, the viewer closes with Escape and restores focus, and tool names remain available on keyboard and touch.
+
+For curtain changes, check the 1024 px breakpoint in both directions, then navigate from a scrolled page and use Back and Forward. Test rapid clicks, a delayed or failed request, reduced motion, and JavaScript disabled. At the swap, the curtain should cover the viewport. After the cycle, it should be hidden and the destination content should be readable.

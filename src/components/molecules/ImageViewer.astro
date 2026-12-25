@@ -28,13 +28,16 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
 </dialog>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
-  const article = dialog?.closest('article');
-  const image = dialog?.querySelector('img');
-  const caption = dialog?.querySelector('figcaption');
-  const error = dialog?.querySelector<HTMLElement>('[data-image-error]');
+  const mounted = new WeakSet<HTMLDialogElement>();
 
-  if (dialog && article && image && caption && error && typeof dialog.showModal === 'function') {
+  function mountViewer() {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
+    const article = dialog?.closest('article');
+    const image = dialog?.querySelector('img');
+    const caption = dialog?.querySelector('figcaption');
+    const error = dialog?.querySelector<HTMLElement>('[data-image-error]');
+    if (!dialog || mounted.has(dialog) || !article || !image || !caption || !error || typeof dialog.showModal !== 'function') return;
+    mounted.add(dialog);
     let trigger: HTMLAnchorElement | null = null;
 
     article.addEventListener('click', (event) => {
@@ -70,6 +73,9 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
       trigger = null;
     });
   }
+
+  document.addEventListener('astro:page-load', mountViewer);
+  mountViewer();
 </script>
 
 <style>

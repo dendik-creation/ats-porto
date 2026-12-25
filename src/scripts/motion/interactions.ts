@@ -32,7 +32,6 @@ export function setupInteractions() {
     });
   }
 
-  // Delegate so the introduction link keeps its interactions after SplitText restores the markup.
   document.addEventListener('pointerover', (event) => {
     const link = closest(event.target, 'link');
     if (fine.matches && event.pointerType !== 'touch' && link && link !== closest(event.relatedTarget, 'link')) underline(link, true);

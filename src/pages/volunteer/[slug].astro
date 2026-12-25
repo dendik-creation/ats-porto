@@ -14,6 +14,6 @@ const { entry } = Astro.props;
 const title = `${entry.position} · ${entry.organization} | ${getCV('en').basics.name}`;
 ---
 
-<Layout title={title} description={entry.summary} motionEntrance>
+<Layout title={title} description={entry.summary}>
   <ExperienceDetail locale="en" entry={entry} />
 </Layout>

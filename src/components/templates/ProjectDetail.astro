@@ -59,7 +59,7 @@ const facts = [
           const alt = ui.screenshotAlt(project.name, i + 1, screenshots.length);
           return (
             <li>
-              <a href={src} data-image-preview aria-label={ui.openScreenshotAria(alt)} aria-haspopup="dialog">
+              <a href={src} data-astro-reload data-image-preview aria-label={ui.openScreenshotAria(alt)} aria-haspopup="dialog">
                 <img src={src} alt={alt} loading="lazy" decoding="async" />
               </a>
             </li>

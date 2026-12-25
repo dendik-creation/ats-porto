@@ -40,4 +40,6 @@ Publish one root `/llms.txt` from [`src/pages/llms.txt.ts`](../src/pages/llms.tx
 2. Inspect the built EN and ID pages for their title, description, canonical, reciprocal `hreflang`, and structured data. Check the built `robots.txt`, both RSS feeds, and `llms.txt` for absolute links and the correct locale.
 3. After deployment, verify that the public sitemap index and child files, `robots.txt`, both RSS feeds, and `llms.txt` return HTTP 200.
 
+Page metadata is rendered into each HTML response. After a client-side language switch, check that Astro has updated the title, canonical, alternate links, and `<html lang>` for the destination. RSS and `llms.txt` links open their file URLs directly.
+
 Traffic reporting stays in the existing Umami setup. Compare page language by route and visitor geography separately: an English pageview does not identify the visitor's country.
