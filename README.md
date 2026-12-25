@@ -15,9 +15,9 @@ npm run build
 
 Use `npm run astro -- dev status` and `npm run astro -- dev stop` to manage the background server.
 
-## Design and content
+## Project guides
 
-- [`DESIGN.md`](DESIGN.md) documents the FigCraft design and its responsive and interaction rules. Shared styles are in [`src/styles/`](src/styles/).
-- Edit [`en.cv.ts`](src/i18n/cv/en.cv.ts) and [`id.cv.ts`](src/i18n/cv/id.cv.ts) for portfolio content. Project, work experience, and credential slugs are shared between languages. Only projects marked `isPin: true` appear in Selected Work.
-- English starts at `/`; Indonesian starts at `/id/`. Both have a project archive and detail pages for projects, work experience, and credentials.
-- Portfolio feeds for projects and work experience are at `/rss.xml` and `/id/rss.xml`. The site also publishes `/llms.txt`, `/robots.txt`, and `/sitemap.xml`.
+- [Context](docs/CONTEXT.md): audience, purpose, and portfolio terms.
+- [Design](docs/DESIGN.md): FigCraft references, navigation, responsive layout, typography, tokens, and interaction.
+- [Data implementation](docs/DATA_IMPLEMENTATION.md): how to edit the EN and ID CVs and how their fields reach the page.
+- [Search and discovery](docs/SEO_OPTIMIZATION.md): localized URLs, metadata, sitemap, `robots.txt`, RSS, and `llms.txt`.
