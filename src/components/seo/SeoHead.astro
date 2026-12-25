@@ -1,0 +1,220 @@
+---
+import { getCV, t, type Locale } from '../../i18n';
+import type { Certificate } from '../../data/cv';
+import { credentialHref } from '../../i18n/credentials';
+import { experienceHref } from '../../i18n/experience';
+import { groupProjectsForArchive } from '../molecules/project-cover';
+import { pagePath, projectPath, rssPath, rssTitle } from './discovery';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale, noindex = false } = Astro.props;
+const cv = getCV(locale);
+const { basics, certificates } = cv;
+const {
+  title = `${basics.name} | ${basics.label}`,
+  description = basics.seoDescription,
+} = Astro.props;
+const ui = t(locale);
+const absolute = (path: string) => new URL(path, Astro.site ?? basics.url).href;
+const barePath = pagePath('en', Astro.url.pathname);
+const canonical = absolute(pagePath(locale, barePath));
+const enUrl = absolute(barePath);
+const idUrl = absolute(pagePath('id', barePath));
+const home = barePath === '/';
+const projectsIndex = barePath === '/projects/';
+const project = cv.projects.find(({ slug }) => projectPath('en', slug) === barePath);
+const credential = certificates.find(({ slug }) => credentialHref('en', slug) === barePath);
+const experience = cv.work.find(({ slug }) => experienceHref('en', slug) === barePath);
+const hasTranslations = home || projectsIndex || Boolean(project || credential || experience);
+
+const defaultImage = '/og.webp';
+const socialImagePath = project?.images?.[0] ?? credential?.image ?? defaultImage;
+const socialImage = absolute(socialImagePath);
+const imageAlt = socialImagePath === defaultImage
+  ? `${basics.name} — ${basics.label}`
+  : project
+    ? ui.projects.screenshotAlt(project.name, 1, project.images?.length ?? 1)
+    : credential?.name;
+
+const person = {
+  '@id': absolute('/#person'),
+  '@type': 'Person',
+  name: basics.name,
+};
+const website = { '@id': absolute('/#website') };
+const schemaPage = {
+  '@id': `${canonical}#webpage`,
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: locale,
+  isPartOf: website,
+};
+const credentialSchema = (entry: Certificate) => {
+  const url = absolute(credentialHref(locale, entry.slug));
+  return {
+    '@id': `${url}#credential`,
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'certificate',
+    name: entry.name,
+    description: entry.summary,
+    url,
+    image: absolute(entry.image),
+    recognizedBy: { '@type': 'Organization', name: entry.issuer },
+    identifier: entry.credentialId || undefined,
+  };
+};
+
+let schema;
+if (home) {
+  schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        ...website,
+        '@type': 'WebSite',
+        name: basics.siteName,
+        url: absolute('/'),
+        inLanguage: ['en', 'id'],
+        publisher: person,
+      },
+      {
+        ...schemaPage,
+        '@type': 'ProfilePage',
+        mainEntity: {
+          ...person,
+          jobTitle: basics.label,
+          description: basics.summary,
+          email: `mailto:${basics.email}`,
+          url: absolute('/'),
+          image: absolute(defaultImage),
+          address: {
+            '@type': 'PostalAddress',
+            addressRegion: basics.location.region,
+            addressCountry: basics.location.countryCode,
+          },
+          sameAs: basics.profiles.map(({ url }) => url),
+          knowsAbout: [...new Set(cv.skills.flatMap(({ keywords }) => keywords))],
+          knowsLanguage: cv.languages.map(({ name }) => name),
+          hasCredential: certificates.filter(({ type }) => type === 'certification').map(credentialSchema),
+          award: certificates.filter(({ type }) => type === 'award').map(({ name, issuer }) => `${name} — ${issuer}`),
+        },
+      },
+    ],
+  };
+} else if (projectsIndex) {
+  const { cards, rows } = groupProjectsForArchive(cv.projects);
+  const projects = [...cards, ...rows];
+  schema = {
+    '@context': 'https://schema.org',
+    ...schemaPage,
+    '@type': 'CollectionPage',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: projects.length,
+      itemListElement: projects.map(({ slug, name }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        url: absolute(projectPath(locale, slug)),
+      })),
+    },
+  };
+} else if (project) {
+  schema = {
+    '@context': 'https://schema.org',
+    ...schemaPage,
+    '@type': 'WebPage',
+    mainEntity: {
+      '@id': `${canonical}#project`,
+      '@type': 'CreativeWork',
+      name: project.name,
+      description: project.description,
+      url: canonical,
+      inLanguage: locale,
+      datePublished: /^\d{4}-\d{2}-\d{2}$/.test(project.date) ? project.date : undefined,
+      keywords: project.keywords,
+      image: project.images?.map(absolute),
+      contributor: person,
+    },
+  };
+} else if (experience) {
+  schema = {
+    '@context': 'https://schema.org',
+    ...schemaPage,
+    '@type': 'WebPage',
+    about: person,
+    keywords: experience.keywords,
+    mainEntity: {
+      '@id': `${canonical}#role`,
+      '@type': 'Role',
+      name: `${experience.position} · ${experience.name}`,
+      roleName: experience.position,
+      description: experience.summary,
+    },
+  };
+} else if (credential) {
+  schema = {
+    '@context': 'https://schema.org',
+    ...schemaPage,
+    '@type': 'WebPage',
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      contentUrl: absolute(credential.image),
+    },
+    about: credential.type === 'award' ? { ...person, award: `${credential.name} — ${credential.issuer}` } : person,
+    mainEntity: credential.type === 'certification' ? credentialSchema(credential) : undefined,
+  };
+}
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={basics.name} />
+<link rel="alternate" type="application/rss+xml" title={rssTitle(locale)} href={absolute(rssPath(locale))} />
+
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <link rel="canonical" href={canonical} />
+    {hasTranslations && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="id" href={idUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
+
+    <meta property="og:type" content={home ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={basics.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+    {hasTranslations && <meta property="og:locale:alternate" content={locale === 'id' ? 'en_US' : 'id_ID'} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {socialImagePath === defaultImage && (
+      <>
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} is:inline />}
+  </>
+)}

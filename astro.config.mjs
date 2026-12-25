@@ -1,4 +1,5 @@
 // @ts-check
+import { copyFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
@@ -14,5 +15,13 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', id: 'id' } },
     }),
+    // Publish the generated index at the public sitemap URL after the sitemap integration runs.
+    {
+      name: 'sitemap-alias',
+      hooks: {
+        'astro:build:done': ({ dir }) =>
+          copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
+      },
+    },
   ],
 });

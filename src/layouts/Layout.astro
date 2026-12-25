@@ -1,263 +1,229 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/bricolage-grotesque/wght.css';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource-variable/inter/wght.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import '../styles/atomic.css';
-import '../styles/transition.css';
-
-import { ClientRouter } from 'astro:transitions';
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
-import { getCV, t, resolveLocale } from '../i18n';
-import Nav from '../components/organisms/Nav.astro';
-import PageTransition from '../components/organisms/PageTransition.astro';
-import InitialPixelCurtain from '../components/organisms/InitialPixelCurtain.astro';
-import ThemeTransitionOverlay from '../components/molecules/ThemeTransitionOverlay.astro';
-import PixelScrollProgress from '../components/molecules/PixelScrollProgress.astro';
-import ScrollToTop from '../components/molecules/ScrollToTop.astro';
+import '../styles/motion.css';
+import { resolveLocale, getCV, t } from '../i18n';
+import SeoHead from '../components/seo/SeoHead.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
+const { title, description, noindex = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const cv = getCV(locale);
+const isIndonesian = locale === 'id';
+const alternateLocale = isIndonesian ? 'en' : 'id';
+const { basics } = getCV(locale);
 const ui = t(locale);
-const { basics } = cv;
-const {
-  title = `${basics.name} | ${basics.label}`,
-  description = basics.seoDescription,
-} = Astro.props;
-
-const canonical = new URL(Astro.url.pathname, Astro.site ?? basics.url).toString();
-const ogImage = new URL('/og.webp', Astro.site ?? basics.url).toString();
-
-// hreflang alternates computed from the locale-stripped bare pathname, so
-// search engines pair the en/id versions of the same page.
-const barePath = Astro.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/';
-const enUrl = getAbsoluteLocaleUrl('en', barePath);
-const idUrl = getAbsoluteLocaleUrl('id', barePath);
-
-// JSON-LD: Person nested in a ProfilePage for rich results.
-const personLd = {
-  '@type': 'Person',
-  name: basics.name,
-  jobTitle: basics.label,
-  email: `mailto:${basics.email}`,
-  url: basics.url,
-  image: ogImage,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: basics.location.city,
-    addressRegion: basics.location.region,
-    addressCountry: basics.location.countryCode,
-  },
-  sameAs: basics.profiles.map((p) => p.url),
-  knowsAbout: cv.skills.flatMap((g) => g.keywords),
-  knowsLanguage: cv.languages.map((l) => l.name),
-  hasCredential: cv.certificates
-    .filter((c) => c.type === 'certification')
-    .map((c) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: c.name,
-      credentialCategory: 'certificate',
-      recognizedBy: { '@type': 'Organization', name: c.issuer },
-    })),
-  award: cv.certificates.filter((c) => c.type === 'award').map((c) => `${c.name} — ${c.issuer}`),
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  dateModified: new Date().toISOString(),
-  inLanguage: locale,
-  mainEntity: personLd,
-};
-
-// WebSite schema: only on the homepage, since it describes the whole site
-// (not a per-page entity like ProfilePage above).
+const home = isIndonesian ? '/id/' : '/';
+const projects = `${home}projects/`;
+const barePath = (Astro.url.pathname.replace(/^\/id(?=\/|$)/, '') || '/').replace(/\/?$/, '/');
 const isHome = barePath === '/';
-const siteRootUrl = new URL('/', Astro.site ?? basics.url).toString();
-const websiteLd = isHome
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: basics.siteName,
-      alternateName: [basics.siteName.replace(/'/g, ''), new URL(siteRootUrl).host],
-      url: siteRootUrl,
-    }
-  : null;
+const isArchive = barePath === '/projects/';
+const languagePath = noindex
+  ? (isIndonesian ? '/' : '/id/')
+  : (isIndonesian ? barePath : `/id${barePath}`);
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-motion-home={isHome || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="id" href={idUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
-
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={basics.name} />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" id="theme-color-meta" content="#f0ece1" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content={basics.siteName} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/webp" />
-    <meta property="og:image:width" content="1201" />
-    <meta property="og:image:height" content="631" />
-    <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
-    <meta property="og:locale:alternate" content={locale === 'id' ? 'en_US' : 'id_ID'} />
-    <meta property="profile:first_name" content="Dendi" />
-    <meta property="profile:last_name" content="Setiawan" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
-    {websiteLd && <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} is:inline />}
-
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="24e3a2ab-1ee5-42df-9a72-6446df7fd411" is:inline></script>
-
+    <SeoHead locale={locale} title={title} description={description} noindex={noindex} />
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
     <script is:inline>
-      // Respect an explicit language choice forever; otherwise guess from the
-      // browser's language once per visit (not persisted, so it keeps
-      // reflecting the visitor's actual browser setting until they pick one).
-      // Runs once per hard load. ClientRouter dedupes this identical inline
-      // script across soft navigations, which is what prevents redirect loops
-      // on in-site link clicks.
-      (function () {
-        var path = location.pathname;
-        var current = /^\/id(\/|$)/.test(path) ? 'id' : 'en';
-        var stored = localStorage.getItem('lang');
-        var target = stored;
-        if (target !== 'en' && target !== 'id') {
-          var nav = (navigator.language || 'en').toLowerCase();
-          target = nav.indexOf('id') === 0 ? 'id' : 'en';
-        }
-        if (target !== current) {
-          var bare = path.replace(/^\/id(?=\/|$)/, '') || '/';
-          var dest = target === 'id' ? (bare === '/' ? '/id/' : '/id' + bare) : bare;
-          location.replace(dest + location.search + location.hash);
-        }
-      })();
-
-      // Force Astro's ClientRouter onto its plain-swap path in every browser.
-      // The native View Transition API pauses/throttles the page's own rAF
-      // ticks while it captures old/new snapshots, which stutters GSAP's
-      // curtain tween (PageTransition.astro) mid-flight. Our curtain is the
-      // only page-navigation transition this site needs, so the native one is
-      // switched off for ClientRouter rather than raced against. (fallback="swap"
-      // below still keeps ClientRouter's SPA routing + lifecycle events active.
-      // fallback="none" would disable routing entirely once this API looks
-      // unsupported.)
-      //
-      // ThemeToggle's own click-driven transition still needs the real API.
-      // the reference is rescued onto window before nulling the document one,
-      // so scripts/theme/view-transition.ts can call it directly without ever
-      // touching document.startViewTransition (which stays permanently off).
-      if ('startViewTransition' in document) {
-        window.__nativeStartViewTransition = document.startViewTransition.bind(document);
-        document.startViewTransition = undefined;
-      }
-
-      // Keep the selected theme stable across ClientRouter swaps.
-      (function () {
-        var DARK_META = '#1a1814';
-        var LIGHT_META = '#f0ece1';
-
-        var resolveTheme = function () {
-          var stored = localStorage.getItem('theme');
-          if (stored === 'dark' || stored === 'light') return stored;
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        };
-
-        var applyTheme = function (doc) {
-          var theme = resolveTheme();
-          var root = doc.documentElement;
-          var meta = doc.getElementById('theme-color-meta');
-          var stored = localStorage.getItem('theme');
-
-          root.setAttribute('data-theme', theme);
-          root.style.colorScheme = stored === 'dark' || stored === 'light' ? stored : 'light dark';
-
-          if (meta) {
-            meta.setAttribute('content', theme === 'dark' ? DARK_META : LIGHT_META);
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.content = theme === 'dark' ? '#111111' : '#fcfcfc';
           }
+        }
+      } catch {}
+      const motionRoot = document.documentElement;
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (motionRoot.hasAttribute('data-motion-home') && !location.hash
+        && navigation?.type !== 'back_forward' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        motionRoot.setAttribute('data-motion-pending', '');
+        const finish = () => {
+          clearTimeout(fallback);
+          motionRoot.removeEventListener('motion:ready', finish);
+          motionRoot.removeAttribute('data-motion-pending');
         };
-
-        if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'auto');
-        applyTheme(document);
-
-        document.addEventListener('astro:before-swap', function (event) {
-          if (event && event.newDocument) applyTheme(event.newDocument);
-        });
-        document.addEventListener('astro:after-swap', function () {
-          applyTheme(document);
-        });
-      })();
+        // Keep the first frame stable; a late or failed module must never block reading.
+        const fallback = setTimeout(finish, 350);
+        motionRoot.addEventListener('motion:ready', finish);
+      }
     </script>
-    <ClientRouter fallback="swap" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="24e3a2ab-1ee5-42df-9a72-6446df7fd411" is:inline></script>
   </head>
-
   <body>
     <a class="skip" href="#main">{ui.common.skipToContent}</a>
 
-    <PageTransition />
-    <InitialPixelCurtain />
-    <ThemeTransitionOverlay />
-    <PixelScrollProgress />
-    <ScrollToTop label={ui.common.scrollToTop} />
-    <Nav />
+    <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
+      <main id="main" tabindex="-1"><slot /></main>
 
-    <main id="main">
-      <slot />
-    </main>
+      <footer class="site-footer" data-motion="footer">
+        <nav aria-label={ui.nav.label}>
+          <a href={home} aria-current={isHome ? 'page' : undefined}>{ui.nav.home}</a>
+          <a href={projects} aria-current={isArchive ? 'page' : undefined}>{ui.nav.projects}</a>
+          <a href="https://cloud.umami.is/share/132aI2gdoyz9vhLj" target="_blank" rel="noopener noreferrer" aria-label={ui.nav.visitorsAria}>{ui.nav.visitors}</a>
+          <a href={`${home}rss.xml`}>RSS</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+        <div class="footer-meta">
+          <small>© {new Date().getUTCFullYear()} {basics.name}</small>
+          <div class="footer-controls">
+            <a class="language-switch" href={languagePath} hreflang={alternateLocale} aria-label={isIndonesian ? 'EN — Ganti ke bahasa Inggris' : 'ID — Switch to Indonesian'}>
+              {alternateLocale.toUpperCase()}
+            </a>
+            <button type="button" data-theme-toggle data-motion="theme-toggle" aria-label={ui.nav.darkMode} hidden>
+              <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1 9 9 0 1 0 20.9 13.2Z" />
+              </svg>
+              <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
 
     <script>
-      import '../scripts/animate';
-      import '../scripts/page-transition';
-      import '../scripts/initial-pixel-curtain';
-      import '../scripts/project-image-reveal';
-      import '../scripts/scroll-to-section';
-      import '../scripts/theme/index';
-    </script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      if (toggle) {
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+        const sync = () => toggle.setAttribute('aria-pressed', String(dark()));
 
-    <style>
-      .skip {
-        position: fixed;
-        left: var(--edge);
-        top: -4rem;
-        z-index: 60;
-        background: var(--ink);
-        color: var(--paper);
-        padding: 0.6em 1em;
-        font-family: var(--font-mono);
-        font-size: var(--step--1);
-        transition: top var(--dur-1) var(--ease);
+        toggle.addEventListener('click', () => {
+          const theme = dark() ? 'light' : 'dark';
+          toggle.dispatchEvent(new Event('theme:before-change'));
+          root.dataset.theme = theme;
+          for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+            meta.content = theme === 'dark' ? '#111111' : '#fcfcfc';
+          }
+          try { localStorage.setItem('theme', theme); } catch {}
+          sync();
+          toggle.dispatchEvent(new Event('theme:change'));
+        });
+        system.addEventListener('change', sync);
+        sync();
+        toggle.hidden = false;
       }
-      .skip:focus {
-        top: var(--space-s);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .skip { transition: none; }
-      }
-    </style>
+    </script>
+    <script>
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      const loadMotion = () => {
+        if (preference.matches) return;
+        preference.removeEventListener('change', loadMotion);
+        void import('../scripts/motion/index').then(({ startMotion }) => startMotion()).catch((error) => {
+          document.documentElement.dispatchEvent(new Event('motion:ready'));
+          console.error('Portfolio motion could not start:', error);
+        });
+      };
+      preference.addEventListener('change', loadMotion);
+      loadMotion();
+    </script>
   </body>
 </html>
+
+<style>
+  .site-shell {
+    --page-top: 80px;
+    width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: var(--page-top) var(--page-bottom);
+  }
+
+  .site-shell--home { --page-top: var(--home-top); }
+
+  .site-footer {
+    margin-block-start: var(--section-gap);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .site-footer a:hover,
+  .site-footer a[aria-current] { color: var(--link-hover); }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  .footer-meta small { font-size: inherit; }
+
+  .footer-controls { display: flex; gap: 4px; }
+
+  .footer-controls :is(button, .language-switch) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--icon);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .footer-controls button[hidden],
+  .footer-controls button[aria-pressed='true'] .moon,
+  .footer-controls button[aria-pressed='false'] .sun { display: none; }
+  .footer-controls button svg { grid-area: 1 / 1; }
+  .footer-controls button[data-theme-animating]:not([hidden]) svg { display: block; }
+
+  .footer-controls :is(button, .language-switch):hover {
+    color: var(--ink);
+    background: var(--hover);
+  }
+
+  .skip {
+    position: fixed;
+    inset: 12px auto auto 12px;
+    z-index: 1;
+    padding: 8px 12px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .skip:not(:focus) { transform: translateY(-200%); }
+
+  @media (max-width: 1023px) {
+    .site-shell:not(.site-shell--home) { --page-top: 64px; }
+  }
+
+  @media (max-width: 639px) {
+    .site-shell:not(.site-shell--home) { --page-top: 36px; }
+  }
+</style>

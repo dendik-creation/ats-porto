@@ -1,0 +1,42 @@
+---
+interface Props {
+  src?: string;
+  large?: boolean;
+}
+
+const { src, large = false } = Astro.props;
+const logo = src?.trim();
+---
+
+<span class:list={['experience-logo', { 'experience-logo--large': large }]} aria-hidden="true">
+  {logo && <img src={logo} alt="" decoding="async" />}
+</span>
+
+<style>
+  .experience-logo {
+    display: block;
+    flex: none;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .experience-logo--large {
+    inline-size: 48px;
+    block-size: 48px;
+    padding: 8px;
+  }
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  @media (min-width: 640px) {
+    .experience-logo--large { inline-size: 56px; block-size: 56px; }
+  }
+</style>

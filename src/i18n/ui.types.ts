@@ -2,44 +2,12 @@
 // translation is a TypeScript error, not a silent English fallback.
 
 export interface NavStrings {
-  homeAria: (name: string) => string;
-  items: {
-    about: string;
-    stack: string;
-    work: string;
-    experience: string;
-    volunteer: string;
-    certifications: string;
-    languages: string;
-    contact: string;
-    visitors: string;
-    allProjects: string;
-  };
-  ariaLabels: {
-    about: string;
-    stack: string;
-    work: string;
-    experience: string;
-    volunteer: string;
-    certifications: string;
-    languages: string;
-    contact: string;
-    visitors: string;
-    allProjects: string;
-  };
-  menuLabel: string;
-  closeLabel: string;
-  openMenuAria: string;
-  slidesAria: string;
-  closeMenuAria: string;
-  elsewhere: string;
-  theme: {
-    toggleToDark: string;
-    toggleToLight: string;
-  };
-  language: {
-    title: string;
-  };
+  label: string;
+  home: string;
+  projects: string;
+  visitors: string;
+  visitorsAria: string;
+  darkMode: string;
 }
 
 export interface CommonStrings {
@@ -116,7 +84,7 @@ export interface ProjectsStrings {
   previous: string;
   next: string;
   startConversation: string;
-  lightbox: { close: string; prevAria: string; nextAria: string };
+  lightbox: { title: string; close: string; loadError: string };
   viewAllCta: string; // landing page CTA linking to /projects
   all: {
     title: string;

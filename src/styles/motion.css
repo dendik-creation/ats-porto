@@ -1,0 +1,52 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion-pending] :is(
+    [data-motion="avatar-entrance"],
+    [data-motion="intro"],
+    [data-motion="social-item"],
+    [data-motion="selected-work"] [data-motion="section-heading"],
+    [data-motion="selected-work"] li:first-child > [data-motion="project"]:not(:focus-within) > div
+  ):not(:focus-within) {
+    opacity: 0;
+  }
+}
+
+.motion-intro-line-mask {
+  overflow-clip-margin: 2px;
+}
+
+[data-motion="link"] {
+  --motion-underline-start: 0%;
+  --motion-underline-end: 0%;
+}
+
+[data-motion-active] :is([data-motion="link"]:not(:has([data-motion="link-text"])), [data-motion="link-text"]) {
+  background-image: linear-gradient(to right,
+    transparent var(--motion-underline-start, 0%),
+    currentColor var(--motion-underline-start, 0%) var(--motion-underline-end, 0%),
+    transparent var(--motion-underline-end, 0%));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: left calc(100% - 1px);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-motion-active] [data-motion="highlight-list"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.motion-highlight {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--motion-highlight-x)) auto;
+  border-radius: 6px;
+  background: light-dark(#f2f2f2, #202020);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-motion-theme],
+:root[data-motion-theme] :where(main h1, main h2, main h3, main p, main a, main dt, main dd, main time, main li, main figcaption, main .experience-logo, footer, footer a, footer button) {
+  transition: background-color var(--motion-theme-duration), color var(--motion-theme-duration), border-color var(--motion-theme-duration);
+}

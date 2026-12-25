@@ -1,6 +1,6 @@
 ---
 // Maps a skill / tech / network name to its svgl brand icon.
-// Renders nothing when there's no icon (caller falls back to the label alone).
+// Callers that render standalone icons can show the name when no icon exists.
 import Typescript from './icons/Typescript.astro';
 import Nextjs from './icons/Nextjs.astro';
 import AstroIcon from './icons/Astro.astro';
@@ -54,6 +54,7 @@ import Drizzle from './icons/Drizzle.astro';
 import Notion from './icons/Notion.astro';
 import Javascript from './icons/Javascript.astro';
 import Claude from './icons/Claude.astro';
+import Vite from './icons/Vite.astro';
 import Xampp from './icons/Xampp.astro';
 
 const REGISTRY: Record<string, typeof Typescript> = {
@@ -117,6 +118,7 @@ const REGISTRY: Record<string, typeof Typescript> = {
   notion : Notion,
   claude : Claude,
   javascript : Javascript,
+  vite: Vite,
   xampp : Xampp,
 };
 
@@ -124,63 +126,39 @@ interface Props {
   name: string;
   size?: number;
   class?: string;
+  fallbackText?: boolean;
+  asButton?: boolean;
 }
-const { name, size = 20, class: className } = Astro.props;
+const { name, size = 20, class: className, fallbackText = false, asButton = false } = Astro.props;
 const key = name.toLowerCase().replace(/[^a-z0-9]/g, '');
-const Icon = REGISTRY[key];
-
-// These use a white fill as internal detail/highlight, not a whole-icon
-// tint (e.g. Next.js' gradient "N" on a black disc, Postgres' eye dots).
-// Forcing brightness(0) crushes that white into the same black as the
-// rest of the mark, erasing the detail. Keep their native brand colors.
-const KEEP_COLOR_ICONS = new Set([
-  'nextjs',
-  'typescript',
-  'postgresql',
-  'redis',
-  'cloudflare',
-  'firebase',
-  'fcm',
-  'obsidian',
-  'bun',
-  'nodejs',
-  'docker',
-  'nginx' ,
-  'figma',
-  'notion',
-  'godot',
-  'javascript',
-  'xampp',
-  'claude'
-]);
-const keepColor = KEEP_COLOR_ICONS.has(key);
+const Icon = Object.hasOwn(REGISTRY, key) ? REGISTRY[key] : undefined;
+const Tag = asButton ? 'button' : 'span';
 ---
 
 {
-  Icon && (
-    <span class:list={['brand-icon', keepColor && 'brand-icon--color', className]}>
-      <Icon width={size} height={size} role="img" aria-label={name} />
-    </span>
-  )
+  Icon ? (
+    <Tag
+      class:list={['brand-icon', className]}
+      data-brand={key}
+      type={asButton ? 'button' : undefined}
+      aria-label={asButton ? name : undefined}
+    >
+      <Icon width={size} height={size} role="img" aria-label={name} aria-hidden={asButton ? 'true' : undefined} />
+    </Tag>
+  ) : fallbackText && <span class="brand-name">{name}</span>
 }
 
-<style is:global>
-.brand-icon {
-  display: inline-block;
-  flex: none;
-  vertical-align: middle;
-  filter: brightness(0);
-}
+<style>
+  .brand-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
 
-:root[data-theme='dark'] .brand-icon {
-  filter: brightness(0) invert(1);
-}
-
-.brand-icon--color {
-  filter: none;
-}
-
-:root[data-theme='dark'] .brand-icon--color {
-  filter: none;
-}
+  .brand-icon:is([data-brand='go'], [data-brand='golang'], [data-brand='astro'], [data-brand='nextjs'], [data-brand='mysql'], [data-brand='bullmq']) > :global(svg) {
+    border-radius: 4px;
+    background: light-dark(transparent, #e6e6e6);
+  }
 </style>

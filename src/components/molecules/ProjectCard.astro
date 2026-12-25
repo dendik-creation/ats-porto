@@ -1,266 +1,257 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import TagList from '../atoms/TagList.astro';
 import type { Project } from '../../data/cv';
-import { projectLinks } from '../../data/format';
-import { t, resolveLocale } from '../../i18n';
-import Github from '../atoms/icons/Github.astro';
-import GooglePlay from '../atoms/icons/GooglePlay.astro';
-import Globe from '../atoms/icons/Globe.astro';
+import { resolveLocale } from '../../i18n';
+import { projectCover } from './project-cover';
 
 interface Props {
   project: Project;
-  index: number; // 1-based, for the running number motif
+  heading?: 'h2' | 'h3';
 }
-const { project, index } = Astro.props;
+
+const { project, heading: Heading = 'h3' } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const ui = t(locale);
-const num = String(index).padStart(2, '0');
-const year = project.date.slice(0, 4);
-const href = getRelativeLocaleUrl(locale, `/projects/${project.slug}`);
-const links = projectLinks(project, locale);
-const primaryImage = project.images?.[0];
-const visibleKeywords = project.keywords.slice(0, 3);
-const remainingKeywordCount = project.keywords.length - visibleKeywords.length;
-const projectKeywords = remainingKeywordCount > 0
-  ? [...visibleKeywords, `+${remainingKeywordCount}`]
-  : visibleKeywords;
-
-// 'mono' icons carry a fixed brand color baked into their SVG paths, so they
-// need the grayscale+invert treatment to stay visible in dark mode. Globe
-// draws with stroke="currentColor" and already tracks the theme via --ink,
-// so filtering it on top of that inverts it right back to dark.
-const quickLinksIcon = (label: string) => {
-  const cleanQuickLink = label.trim().toLocaleLowerCase();
-  switch (cleanQuickLink) {
-    case 'live':
-      return Globe;
-    case 'code':
-      return Github;
-    case 'google play':
-      return GooglePlay;
-    default:
-      return null;
-  }
-}
-
-const quickLinksIconIsMono = (label: string) => label.trim().toLocaleLowerCase() !== 'live';
+const { slug } = project;
+const href = getRelativeLocaleUrl(locale, `/projects/${slug}`);
+const cover = projectCover(project);
+const titleId = `card-${slug}`;
+const marks: Record<string, string> = {
+  keras: '/projects/keras/1.webp',
+  'bi-booster': '/projects/bi-booster/1.webp',
+  'e-drawlab': '/projects/e-drawlab/1.webp',
+  gamelaneka: '/projects/gamelaneka/1.webp',
+};
+const mark = marks[slug];
+const previewTitle = slug === 'keras' ? 'Jadwal KRS-mu' : slug === 'bi-booster' ? 'Editor Website' : undefined;
+const rearCover = slug === 'tree-smart-coach' ? project.images?.[1] : slug === 'gamelaneka' ? cover : undefined;
 ---
 
-<article class:list={['proj', { 'proj--has-media': Boolean(primaryImage) }]}>
-  {primaryImage && (
-    <div class="proj__media" data-pixel-reveal aria-hidden="true">
-      <img src={primaryImage} alt="" loading="lazy" decoding="async" />
+<a class="project-card" data-project={slug} data-motion="project" href={href} aria-labelledby={titleId}>
+  {cover && (
+    <div class="thumbnail" data-motion="project-preview" aria-hidden="true">
+      <div class="preview-scale" data-motion="project-image">
+        <div class="preview" data-motion="project-hover-image" data-ui>
+          {rearCover && (
+            <div class="window rear">
+              <img src={rearCover} alt="" loading="lazy" decoding="async" />
+            </div>
+          )}
+          <div class="window primary">
+            {previewTitle && mark && (
+              <div class="preview-header">
+                <span class="mark"><img src={mark} alt="" loading="lazy" decoding="async" /></span>
+                {slug === 'keras' && <b>{project.name}</b>}
+                {previewTitle}
+              </div>
+            )}
+            <div class="screen">
+              <img src={cover} alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   )}
-  <div class="proj__top">
-    <span class="proj__num" aria-hidden="true">{num}</span>
-    <span class="proj__year label">{year}</span>
+  <div class="metadata">
+    {mark && <span class="mark" data-motion="project-title" aria-hidden="true"><img src={mark} alt="" loading="lazy" decoding="async" /></span>}
+    <div>
+      <Heading id={titleId} data-motion="project-title">
+        {project.name}
+        <svg class="arrow" data-motion="project-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </Heading>
+      <p data-motion="project-description">{project.cardDescription ?? project.description}</p>
+    </div>
   </div>
-  <h3 class="proj__title">
-    <a class="proj__link" href={href}>
-      {project.name}
-      <svg class="proj__arrow" viewBox="0 0 24 24" width="0.55em" height="0.55em" aria-hidden="true" focusable="false">
-        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-  </h3>
-  <p class="proj__role">{project.role}</p>
-  <p class="proj__desc">{project.description}</p>
-  <TagList items={projectKeywords} label={ui.projects.stackAria(project.name)} />
-  {links.length > 0 && (
-    <ul class="proj__links" aria-label={ui.projects.linksAria(project.name)}>
-      {links.map((l) => {
-        const Icon = quickLinksIcon(l.label);
-        const mono = quickLinksIconIsMono(l.label);
-        return (
-          <li>
-            <a class="proj__ext" href={l.href} target="_blank" rel="noopener noreferrer">
-              {Icon && (
-                <span class:list={['quick-icon', mono && 'quick-icon--mono']}>
-                  <Icon width={14} height={14} role="img" aria-hidden="true" />
-                </span>
-              )}
-              {l.label === 'Code' ? 'Repo' : l.label}
-              <svg viewBox="0 0 24 24" width="0.7em" height="0.7em" aria-hidden="true" focusable="false">
-                <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  )}
-</article>
+</a>
 
 <style>
-  .proj {
+  .project-card {
+    --card-radius: 12px;
+    display: grid;
+    gap: 12px;
+    border-radius: var(--card-radius);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .thumbnail {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    padding: var(--space-m) 0;
-    border-top: 1px solid var(--line);
     overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 5 / 4;
+    border-radius: inherit;
+    background: var(--media, var(--surface));
+    container-type: inline-size;
   }
-  .proj__media {
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 44%;
-    pointer-events: none;
-  }
-  .proj__media::after {
-    content: '';
+
+  .preview-scale, .preview {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, var(--paper) 0%, transparent 35%);
   }
 
-  /*disable gradient proj__media for mobile*/
-  @media (max-width: 768px) {
-    .proj__media::after {
-      background: none;
-    }
-  }
-
-  .proj__media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .proj--has-media > :not(.proj__media),
-  .proj--has-media > :global(.tags) {
-    max-inline-size: calc(56% - var(--space-xs));
-  }
-  .proj__top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-s);
-  }
-  .proj__num {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-  .proj__title {
-    font-size: var(--step-1-5);
-    width: fit-content;
-  }
-  .proj__link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.25em;
-    font-variation-settings: 'opsz' 40, 'wght' 480, var(--wonk-off);
-    transition: font-variation-settings var(--dur-2) var(--ease), color var(--dur-1) var(--ease);
-  }
-  .proj__arrow {
-    color: var(--accent);
-    transform: translateY(-0.05em);
-    transition: transform var(--dur-1) var(--ease);
-  }
-  .proj:hover .proj__link,
-  .proj__link:focus-visible {
-    font-variation-settings: 'opsz' 72, 'wght' 620, var(--wonk-on);
-    color: var(--accent-ink);
-  }
-  .proj:hover .proj__arrow,
-  .proj__link:focus-visible .proj__arrow {
-    transform: translate(0.15em, -0.2em);
-  }
-  .proj__role {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--accent-ink);
-    letter-spacing: 0.01em;
-  }
-  .proj__desc {
-    color: var(--muted);
-    max-width: var(--measure-tight);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+  .window {
+    position: absolute;
+    inset: 16% 6% auto;
     overflow: hidden;
+    border-radius: 5cqw;
+    background: #fafafa;
+    box-shadow: 0 10px 20px -7px #171f2433; /* taste-skill-ignore: FigCraft preview window elevation */
   }
-  .proj__links {
-    list-style: none;
-    padding: 0;
-    margin-top: var(--space-2xs);
+
+  .screen { overflow: hidden; }
+
+  .screen img,
+  .rear img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+  }
+
+  .preview-header {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-xs);
-  }
-  .proj__ext {
-    display: inline-flex;
     align-items: center;
-    gap: 0.35em;
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
+    gap: 2cqw;
+    block-size: 10cqw;
+    padding-inline: 4cqw;
+    border-bottom: 1px solid #e0e0e0; /* taste-skill-ignore: screenshot header boundary */
+    color: #202020;
+    font-size: 3.5cqw;
     font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    padding: 0.2em 0.6em;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
   }
-  .proj__ext:hover,
-  .proj__ext:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-  .quick-icon {
-    display: inline-flex;
+
+  .preview-header b { margin-inline-end: 5cqw; }
+
+  .mark {
+    position: relative;
+    display: block;
+    overflow: hidden;
     flex: none;
-    align-items: center;
-    justify-content: center;
-    color: currentColor;
+    inline-size: 22px;
+    block-size: 22px;
+    align-self: start;
+    margin-block-start: 1px;
+    border-radius: 3px;
+    background: #fafafa;
   }
-  .quick-icon--mono {
-    filter: grayscale(60%);
+
+  .mark img {
+    position: absolute;
+    inline-size: var(--mark-width);
+    max-inline-size: none;
+    inset: var(--mark-y) auto auto var(--mark-x);
   }
-  :root[data-theme='dark'] .quick-icon--mono {
-    filter: grayscale(60%) invert(1);
+
+  .preview-header .mark {
+    inline-size: 4.5cqw;
+    block-size: 4.5cqw;
+    align-self: center;
+    margin: 0;
   }
-  @media (max-width: 720px) {
-    .proj {
-      overflow: visible;
-    }
-    .proj__media {
-      position: relative;
-      z-index: 0;
-      top: auto;
-      right: auto;
-      bottom: auto;
-      order: 1;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      margin-top: var(--space-s);
-    }
-    .proj--has-media > :not(.proj__media),
-    .proj--has-media > :global(.tags) {
-      max-inline-size: none;
-    }
+
+  [data-project='keras'] {
+    --mark-width: 5800%;
+    --mark-x: -983%;
+    --mark-y: -65%;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .proj__ext { transition: none; }
+  [data-project='keras'] .thumbnail { background: #c4dffc; }
+  [data-project='keras'] .primary { inset: 15% auto auto 18.4%; inline-size: 112.6%; }
+  [data-project='keras'] .screen img {
+    inline-size: 296%;
+    margin: -29% 0 0 -122%;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .proj__link {
-      transition: color var(--dur-1) var(--ease);
-    }
-    .proj:hover .proj__link {
-      font-variation-settings: 'opsz' 40, 'wght' 480, var(--wonk-off);
-    }
-    .proj__arrow { transition: none; }
+
+  [data-project='bi-booster'] {
+    --mark-width: 6710%;
+    --mark-x: -1207%;
+    --mark-y: -74%;
+  }
+  [data-project='bi-booster'] .thumbnail { background: #e4e1df; }
+  [data-project='bi-booster'] .primary { inset: 19% 5% auto; }
+  [data-project='bi-booster'] .preview-header { font-weight: 600; }
+  [data-project='bi-booster'] .screen img {
+    inline-size: 119.3%;
+    margin: -14.4% 0 0 -17.8%;
+  }
+
+  [data-project='e-drawlab'] {
+    --mark-width: 1160%;
+    --mark-x: -135%;
+    --mark-y: -15%;
+  }
+  [data-project='e-drawlab'] .thumbnail { background: #dce8dc; }
+  [data-project='e-drawlab'] .primary { inset: 14% 7.4% auto; aspect-ratio: 264 / 178; }
+  [data-project='e-drawlab'] .screen img {
+    inline-size: 228%;
+    margin: -32% 0 0 -103%;
+  }
+
+  [data-project='gamelaneka'] {
+    --mark-width: 284%;
+    --mark-x: -37%;
+    --mark-y: -22%;
+  }
+  [data-project='gamelaneka'] .thumbnail { background: #f1e5d5; }
+  [data-project='gamelaneka'] .window {
+    inline-size: 58%;
+    aspect-ratio: 1;
+    background: #5c3919;
+  }
+  [data-project='gamelaneka'] .primary { inset: 15% auto auto 12%; }
+  [data-project='gamelaneka'] .screen img { inline-size: 328%; margin: -42% 0 0 -13%; }
+  [data-project='gamelaneka'] .rear { inset: 27% auto auto 61%; inline-size: 51%; }
+  [data-project='gamelaneka'] .rear img { inline-size: 328%; margin: -42% 0 0 -122%; }
+
+  [data-project='snumaku-pkwu'] .thumbnail { background: #e4e7d4; }
+  [data-project='snumaku-pkwu'] .primary { inset: 15% 6% auto; }
+
+  [data-project='tree-smart-coach'] .thumbnail { background: #dce9e3; }
+  [data-project='tree-smart-coach'] .window { inline-size: 45%; }
+  [data-project='tree-smart-coach'] .primary { inset: 12% auto auto 12%; }
+  [data-project='tree-smart-coach'] .rear { inset: 24% auto auto 51%; }
+
+  .metadata {
+    display: flex;
+    gap: 10px;
+    padding-inline: 2px;
+  }
+
+  :is(h2, h3) {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 24px;
+  }
+
+  .arrow {
+    display: inline-block;
+    vertical-align: -2px;
+  }
+
+  .metadata p {
+    margin: 4px 0 0;
+    color: color-mix(in srgb, var(--muted), var(--secondary) var(--motion-project-contrast, 0%));
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    line-height: 22px;
+  }
+
+  @media (hover: hover) {
+    :global(:root:not([data-motion-active])) .project-card:hover p { --motion-project-contrast: 100%; }
+  }
+
+  :global(:root:not([data-motion-active])) .project-card:focus-visible p { --motion-project-contrast: 100%; }
+
+  @media (min-width: 640px) {
+    .project-card { --card-radius: 14px; gap: 16px; }
+  }
+
+  @media (min-width: 1024px) {
+    .project-card { --card-radius: 16px; }
+    :is(h2, h3) { font-size: 18px; }
+    .metadata p { font-size: 15px; }
   }
 </style>

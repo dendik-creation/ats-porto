@@ -7,7 +7,7 @@ export const cv: CV = {
     name: "Dendi' Setiawan",
     siteName: "Dendi' Creation",
     label: 'Fullstack Developer',
-    email: 'setiawandendik0205@gmail.com',
+    email: 'business@dendikcreation.dev',
     url: 'https://dendikcreation.dev',
     cvUrl: 'https://drive.google.com/file/d/1IC-G5b8WJTjGduhHqbUdW04bh5lSSKqL/view?usp=sharing',
     summary:
@@ -24,7 +24,9 @@ export const cv: CV = {
   },
   work: [
     {
-    name: 'Tech Lead of BI Booster',
+    slug: 'bi-booster',
+    name: 'BI Booster',
+    logo: '',
     position: 'Chief Technology Officer',
     location: 'Central Java, Indonesia',
     startDate: '2026-03',
@@ -51,7 +53,9 @@ export const cv: CV = {
     }
 ,
     {
+      slug: 'freelance',
       name: 'Freelance',
+      logo: '',
       position: 'Freelance Software Engineer',
       location: 'Remote',
       startDate: '2025-07',
@@ -64,7 +68,9 @@ export const cv: CV = {
       keywords: ['Laravel', 'Go', 'Node.js', 'React', 'Vue', 'Flutter', 'Docker', 'Next.js']
     },
     {
+      slug: 'innovasia',
       name: 'PT. Innovasia Inovasi Indonesia',
+      logo: '',
       position: 'Fullstack Developer, Freelance Remote',
       location: 'West Java, Indonesia',
       startDate: '2024-07',
@@ -79,7 +85,9 @@ export const cv: CV = {
       keywords: ['Laravel', 'PHP', 'Vue', 'Meta WhatsApp API', 'Biteship', 'JNE Shipping API'],
     },
     {
+      slug: 'pura-group',
       name: 'PT. Pura Group Indonesia',
+      logo: '',
       position: 'Fullstack Developer & Database Administrator, Internship',
       location: 'Central Java, Indonesia',
       startDate: '2024-02',
@@ -92,7 +100,9 @@ export const cv: CV = {
       keywords: ['Laravel', 'React', 'Oracle', 'PowerBuilder', 'MySQL'],
     },
     {
+      slug: 'humanika-mitra-solusi',
       name: 'PT. Humanika Mitra Solusi',
+      logo: '',
       position: 'Fullstack Developer, Internship',
       location: 'Central Java, Indonesia',
       startDate: '2023-06',
@@ -145,6 +155,7 @@ export const cv: CV = {
       slug: 'get-the-matrix',
       isPin: false,
       name: 'Get The Matrix',
+      cardDescription: 'Interactive matrix lessons for web and mobile.',
       description:
         'A three-person learning project that turns matrix lessons into short interactive exercises for web and mobile.',
       seoDescription:
@@ -163,8 +174,11 @@ export const cv: CV = {
       slug: 'gamelaneka',
       isPin: false,
       name: 'Gamelaneka',
+      cardDescription: 'Explore and hear Javanese gamelan.',
+      detailSummary: 'An interactive introduction to the instruments and sounds of Javanese gamelan.',
+      screenshotCaption: 'The instrument library lets learners listen to and explore each instrument.',
       description:
-        'An interactive learning app for Javanese gamelan, with instrument audio and short historical material.',
+        'Learners can listen to the bonang, demung, and gambang and read about the history of Javanese gamelan. A matching exercise helps them recognize the instruments by sight.',
       seoDescription:
         'Gamelaneka is an interactive learning app introducing Javanese gamelan with instrument audio and historical material.',
       date: '2023-11',
@@ -182,6 +196,7 @@ export const cv: CV = {
       slug: 'audit-mutu-internal-system',
       isPin: false,
       name: 'Audit Mutu Internal System',
+      cardDescription: 'A web app for running and reviewing per-user audits.',
       description:
         'An internal quality-audit system for conducting per-user audits and reviewing results, built with Laravel, React, Oracle, and REST APIs.',
       seoDescription:
@@ -200,6 +215,7 @@ export const cv: CV = {
       slug: 'family-care-stunting',
       isPin: false,
       name: 'Family Care Stunting',
+      cardDescription: 'A stunting assessment and family learning app.',
       description:
         'A public-health app for recording and assessing stunting-related data, with digital learning modules for families.',
       seoDescription:
@@ -219,6 +235,7 @@ export const cv: CV = {
       slug: 'tree-smart-coach',
       isPin: true,
       name: 'Tree Smart Coach',
+      cardDescription: 'School monitoring for madrasah supervisors.',
       description:
         'A monitoring system for Kemenag Kudus that lets madrasah supervisors record reviews and follow up on school data.',
       seoDescription:
@@ -238,6 +255,7 @@ export const cv: CV = {
       slug: 'snumaku-pkwu',
       isPin: true,
       name: 'SNUMAKU PKWU',
+      cardDescription: 'Entrepreneurship lessons for vocational students.',
       description:
         'A Google Play learning app for vocational entrepreneurship classes, covering planning, validation, production, and marketing.',
       seoDescription:
@@ -257,8 +275,11 @@ export const cv: CV = {
       slug: 'keras',
       isPin: true,
       name: 'KeRaS.',
+      cardDescription: 'Course scheduler for students.',
+      detailSummary: 'A course scheduler for planning a semester before registration opens.',
+      screenshotCaption: 'The course list and the weekly timetable in the same workspace.',
       description:
-        'An open-source PWA for students submitting course-registration requests. It supports portal scraping without an application database.',
+        'Students browse course sections and lay them out on a weekly timetable before submitting registration requests. KeRaS is an open-source progressive web app that reads course data from the campus portal and runs without an application database.',
       seoDescription:
         'KeRaS is an open-source PWA for course registration, with portal scraping and no application database.',
       date: '2026-01',
@@ -285,8 +306,11 @@ export const cv: CV = {
       slug: 'bi-booster',
       isPin: true,
       name: 'Bi Booster',
+      cardDescription: 'Website builder for small businesses.',
+      detailSummary: 'A website builder for small businesses in Indonesia.',
+      screenshotCaption: 'The editor shows the generated site alongside its layout controls.',
       description:
-        'A SaaS website builder for Indonesian small businesses that generates static sites from structured business profiles through a staged LLM workflow.',
+        'The site builder starts with a structured business profile and uses an LLM to generate a static website in stages. I designed the core system and worked on the generation pipeline, job orchestration, and deployment infrastructure.',
       seoDescription:
         'Bi Booster is a SaaS website builder for Indonesian small businesses, using structured business profiles and an LLM workflow.',
       date: '2026-03',
@@ -317,6 +341,7 @@ export const cv: CV = {
        "slug": "anatoquest",
        "isPin": false,
        "name": "AnatoQuest - Human Body Explorer",
+       "cardDescription": "An anatomy and physiology game for vocational healthcare students.",
        "description": "A web-based educational game designed to help Grade 10 vocational healthcare students learn anatomy, physiology, and the relationship between body structures and their functions. Students can enjoy an experience that combines organ exploration, physiological visualization, case studies, interactive activities, quizzes, and immediate feedback.",
        "seoDescription": "AnatoQuest is a web-based anatomy and physiology learning game featuring interactive activities, case studies, and organ visualizations for vocational healthcare students.",
        "date": '2026-09',
@@ -341,6 +366,9 @@ export const cv: CV = {
        "slug": "e-drawlab",
        "isPin": false,
        "name": "E-DrawLab - Electronics CAD Design",
+       "cardDescription": "Virtual lab for circuit and PCB design.",
+       "detailSummary": "A virtual lab for learning how a circuit becomes a physical board.",
+       "screenshotCaption": "Adjusting board dimensions and clearance in the enclosure simulator.",
        "description": "An interactive virtual-lab concept for learning electronics technical drawing and CAD design. The learning experience is organized into three connected stages: building a circuit schematic, designing PCB traces, and checking a 3D enclosure against the design.",
        "seoDescription": "E-DrawLab is a virtual-lab project for electronics CAD education, connecting schematic design, PCB routing, and enclosure modeling through interactive simulations and immediate feedback.",
        "date": '2026-07',
@@ -363,6 +391,7 @@ export const cv: CV = {
        "slug": "sterilab",
        "isPin": false,
        "name": "SteriLab",
+       "cardDescription": "A virtual lab for practising food microbiology.",
        "description": "A web-based virtual laboratory for Grade 10 vocational students in agribusiness and agricultural product processing. Learners take on the role of food microbiology analysts, practise laboratory procedures through interactive stages, review simulated evidence, and make an evidence-based decision.",
        "seoDescription": "SteriLab is an interactive virtual lab for learning food microbiology, aseptic technique, laboratory safety, and laboratory waste management.",
        "date": '2026-08',
@@ -383,16 +412,16 @@ export const cv: CV = {
      }
   ],
   certificates: [
-    { type: 'award', name: '1st Place, AWS Club Competition', issuer: 'Central Java', date: '2023-11', summary: 'Built a school-profile website for activities and administration with WordPress, then converted it to a static site using a WordPress plugin.', image: '/static/certifications/awards/1st_aws_project.webp' },
-    { type: 'award', name: '3rd Place, LKS Web Technologies', issuer: 'Batang City', date: '2023-05', summary: 'Provincial web technologies competition involving native HTML5, CSS, JavaScript, and PHP tasks, a Plants vs. Zombies clone, and a Laravel and Vue job-seeker REST API.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
-    { type: 'certification', name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026', summary: 'AWS Cloud fundamentals and generative-AI prompt engineering.', credentialId: '3XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
-    { type: 'certification', name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026', summary: 'Spec-driven backend API design and documentation with modern development tools.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
-    { type: 'certification', name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Advanced spreadsheet modeling and data analysis.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
-    { type: 'certification', name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'National certification in database administration with the Django framework.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
-    { type: 'certification', name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Core AWS services, pricing, and the shared-responsibility model.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
-    { type: 'certification', name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Hands-on work with EC2, VPC, and DynamoDB for compute, networking, and managed data storage.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
-    { type: 'certification', name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'AWS architecture patterns for designing and troubleshooting cloud solutions.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
-    { type: 'certification', name: 'Certificate of Laziness', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'Recognition for maintaining Facebook activity during critical work periods instead of completing assigned work.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
+    { slug: 'aws-club-competition', type: 'award', name: '1st Place, AWS Club Competition', issuer: 'Central Java', date: '2023-11', detailSummary: 'First place for a school website project in Central Java.', summary: 'Built a school-profile website for activities and administration with WordPress, then converted it to a static site using a WordPress plugin.', image: '/static/certifications/awards/1st_aws_project.webp' },
+    { slug: 'lks-web-technologies', type: 'award', name: '3rd Place, LKS Web Technologies', issuer: 'Batang City', date: '2023-05', detailSummary: 'Third place in the Central Java provincial student competition.', summary: 'Provincial web technologies competition involving native HTML5, CSS, JavaScript, and PHP tasks, a Plants vs. Zombies clone, and a Laravel and Vue job-seeker REST API.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
+    { slug: 'aws-cloud-gen-ai', type: 'certification', name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026-04-16', endDate: '2029-04-16', detailSummary: 'Dicoding course completion in AWS cloud and generative AI fundamentals.', summary: 'AWS Cloud fundamentals and generative-AI prompt engineering.', credentialId: '53XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
+    { slug: 'spec-driven-development-kiro', type: 'certification', name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026-04-13', endDate: '2029-04-13', detailSummary: 'Dicoding course completion in specification-driven backend development.', summary: 'Spec-driven backend API design and documentation with modern development tools.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
+    { slug: 'microsoft-office-specialist-excel', type: 'certification', name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Advanced spreadsheet modeling and data analysis.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
+    { slug: 'junior-web-programmer', type: 'certification', name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'National certification in database administration with the Django framework.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
+    { slug: 'aws-cloud-practitioner-essentials', type: 'certification', name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Core AWS services, pricing, and the shared-responsibility model.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
+    { slug: 'aws-technical-essentials', type: 'certification', name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Hands-on work with EC2, VPC, and DynamoDB for compute, networking, and managed data storage.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
+    { slug: 'architecting-on-aws', type: 'certification', name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'AWS architecture patterns for designing and troubleshooting cloud solutions.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
+    { slug: 'certificate-of-laziness', type: 'certification', name: 'Certificate of Laziness', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'Recognition for maintaining Facebook activity during critical work periods instead of completing assigned work.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
   ],
   languages: [
     { name: 'Indonesian', level: 'Native' },

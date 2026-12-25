@@ -1,0 +1,160 @@
+---
+import BrandIcon from '../atoms/BrandIcon.astro';
+
+interface Props {
+  tools: readonly string[];
+}
+
+const { tools } = Astro.props;
+---
+
+<ul role="list">
+  {tools.map((tool) => (
+    <li data-tool>
+      <BrandIcon name={tool} asButton fallbackText />
+      <span class="tooltip" aria-hidden="true">{tool}</span>
+    </li>
+  ))}
+</ul>
+
+<script>
+  let open: HTMLElement | undefined;
+
+  function close() {
+    open?.removeAttribute('data-open');
+    open = undefined;
+  }
+
+  function fitTooltip(item: HTMLElement) {
+    const tooltip = item.querySelector<HTMLElement>('.tooltip');
+    if (!tooltip) return;
+
+    tooltip.style.removeProperty('--tooltip-shift');
+    const { left, right, width } = tooltip.getBoundingClientRect();
+    if (!width) return;
+
+    const edge = 8;
+    const shift = Math.max(0, edge - left) - Math.max(0, right - document.documentElement.clientWidth + edge);
+    tooltip.style.setProperty('--tooltip-shift', `${shift}px`);
+  }
+
+  for (const item of document.querySelectorAll<HTMLElement>('[data-tool]')) {
+    const button = item.querySelector('button');
+    if (!button) continue;
+
+    button.addEventListener('click', () => {
+      if (open === item) {
+        item.dataset.dismissed = '';
+        close();
+      } else {
+        close();
+        item.removeAttribute('data-dismissed');
+        item.dataset.open = '';
+        open = item;
+        fitTooltip(item);
+      }
+    });
+    item.addEventListener('pointerenter', () => fitTooltip(item));
+    button.addEventListener('focus', () => fitTooltip(item));
+    item.addEventListener('pointerleave', () => item.removeAttribute('data-dismissed'));
+    item.addEventListener('focusout', () => {
+      item.removeAttribute('data-dismissed');
+      if (open === item) close();
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (open && event.target instanceof Node && !open.contains(event.target)) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const item = open ?? document.querySelector<HTMLElement>('[data-tool]:hover, [data-tool]:has(button:focus-visible)');
+    if (item) item.dataset.dismissed = '';
+    close();
+  });
+
+  window.addEventListener('resize', () => {
+    if (open) fitTooltip(open);
+  });
+</script>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    position: relative;
+    max-inline-size: 100%;
+  }
+
+  li > :global(button) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  li > :global(.brand-name) {
+    padding: 4px 8px;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  li > :global(button:hover),
+  [data-open] > :global(button) { background: var(--hover); }
+
+  .tooltip {
+    display: none;
+    position: absolute;
+    z-index: 2;
+    inset-block-end: 100%;
+    left: 50%;
+    translate: calc(var(--tooltip-anchor, -50%) + var(--tooltip-shift, 0px)) 0;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 16px);
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--page);
+    font-size: 13px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  li:first-child .tooltip { left: 0; --tooltip-anchor: 0px; }
+  li:last-child:not(:first-child) .tooltip { right: 0; left: auto; --tooltip-anchor: 0px; }
+
+  [data-open] .tooltip,
+  li:not([data-dismissed]) > :global(button:focus-visible) + .tooltip { display: block; }
+
+  @media (hover: hover) {
+    li:hover:not([data-dismissed]) > :global(button) + .tooltip { display: block; }
+  }
+
+  @media (hover: none) {
+    .tooltip { pointer-events: none; }
+  }
+
+  @media (max-width: 639px) {
+    .tooltip { inset-block: 100% auto; }
+  }
+
+  @media (min-width: 640px) {
+    li > :global(button) { min-inline-size: 36px; min-block-size: 36px; }
+  }
+</style>

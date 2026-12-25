@@ -6,21 +6,17 @@ import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (() => {
   const { projects } = getCV('id');
-  return projects.map((project, i) => {
-    const prev = projects[(i - 1 + projects.length) % projects.length];
-    const next = projects[(i + 1) % projects.length];
-    return {
-      params: { slug: project.slug },
-      props: { project, index: i + 1, total: projects.length, prev, next },
-    };
-  });
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
 }) satisfies GetStaticPaths;
 
-const { project, index, total, prev, next } = Astro.props;
+const { project } = Astro.props;
 const title = `${project.name} | ${getCV('id').basics.name}`;
 const description = project.seoDescription;
 ---
 
 <Layout title={title} description={description}>
-  <ProjectDetail project={project} index={index} total={total} prev={prev} next={next} />
+  <ProjectDetail project={project} />
 </Layout>

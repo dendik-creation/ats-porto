@@ -13,14 +13,15 @@ export { LOCALES, DEFAULT_LOCALE };
 const CVS: Record<Locale, CV> = { en: enCV, id: idCV };
 const UIS: Record<Locale, UiStrings> = { en: enUI, id: idUI };
 
-// Project slugs are the URL contract between locales — a mistranslated or
-// reordered id project array must fail the build, not produce orphan routes.
-const enSlugs = enCV.projects.map((p) => p.slug);
-const idSlugs = idCV.projects.map((p) => p.slug);
-if (JSON.stringify(enSlugs) !== JSON.stringify(idSlugs)) {
-  throw new Error(
-    `i18n: project slugs differ between locales.\n  en: ${enSlugs.join(', ')}\n  id: ${idSlugs.join(', ')}`,
-  );
+// Each route needs a matching page in the other locale.
+for (const collection of ['work', 'projects', 'certificates'] as const) {
+  const enSlugs = enCV[collection].map(({ slug }) => slug);
+  const idSlugs = idCV[collection].map(({ slug }) => slug);
+  if (new Set(enSlugs).size !== enSlugs.length || JSON.stringify(enSlugs) !== JSON.stringify(idSlugs)) {
+    throw new Error(
+      `i18n: invalid or mismatched ${collection} slugs.\n  en: ${enSlugs.join(', ')}\n  id: ${idSlugs.join(', ')}`,
+    );
+  }
 }
 
 export function resolveLocale(value: string | undefined): Locale {

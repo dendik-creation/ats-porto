@@ -1,0 +1,52 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { Project } from '../../data/cv';
+import { resolveLocale } from '../../i18n';
+
+interface Props {
+  project: Project;
+  heading?: 'h2' | 'h3';
+}
+
+const { project, heading: Heading = 'h3' } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const href = getRelativeLocaleUrl(locale, `/projects/${project.slug}`);
+const titleId = `row-${project.slug}`;
+---
+
+<a class="project-row" data-project={project.slug} href={href} aria-labelledby={titleId} aria-describedby={`${titleId}-description`}>
+  <Heading id={titleId}>{project.name}</Heading>
+  <span class="separator" aria-hidden="true">/</span>
+  <p id={`${titleId}-description`}>{project.cardDescription ?? project.description}</p>
+</a>
+
+<style>
+  .project-row {
+    display: grid;
+    gap: 4px;
+    align-content: center;
+    min-block-size: 44px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  h2, h3 { font-size: 16px; font-weight: 500; line-height: 24px; }
+  p { color: var(--secondary); font-size: 15px; line-height: 23px; }
+  .separator { display: none; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  .project-row:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 640px) {
+    .project-row {
+      grid-template-columns: fit-content(42%) auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .separator { display: inline; }
+  }
+</style>

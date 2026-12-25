@@ -1,0 +1,147 @@
+---
+import { resolveLocale, t } from '../../i18n';
+
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
+---
+
+<dialog class="image-viewer" data-image-viewer aria-labelledby="image-viewer-title">
+  <header class="viewer-bar">
+    <h2 id="image-viewer-title">{copy.title}</h2>
+    <form method="dialog">
+      <button type="submit" aria-label={copy.close} autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </form>
+  </header>
+  <figure>
+    <img class="viewer-image" src={src} alt="" loading="lazy" decoding="async" />
+    <p data-image-error role="status" hidden>{copy.loadError}</p>
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
+  const article = dialog?.closest('article');
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('figcaption');
+  const error = dialog?.querySelector<HTMLElement>('[data-image-error]');
+
+  if (dialog && article && image && caption && error && typeof dialog.showModal === 'function') {
+    let trigger: HTMLAnchorElement | null = null;
+
+    article.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-image-preview]');
+      const thumbnail = link?.querySelector('img');
+      if (!link || !thumbnail) return;
+
+      event.preventDefault();
+      trigger = link;
+      caption.textContent = link.dataset.imageCaption || thumbnail.alt;
+      image.alt = thumbnail.alt;
+      image.hidden = false;
+      error.hidden = true;
+      image.src = link.href;
+      dialog.showModal();
+    });
+
+    image.addEventListener('error', () => {
+      if (!dialog.open) return;
+      image.hidden = true;
+      error.hidden = false;
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      trigger?.focus({ preventScroll: true });
+      trigger = null;
+    });
+  }
+</script>
+
+<style>
+  :global(html:has([data-image-viewer][open])) {
+    overflow: hidden;
+  }
+
+  .image-viewer {
+    --viewer-gutter: clamp(12px, 2vw, 24px);
+    inline-size: min(70rem, calc(100% - 2 * var(--viewer-gutter)));
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 2 * var(--viewer-gutter));
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .image-viewer::backdrop { background: rgb(0 0 0 / 76%); }
+
+  .viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px 4px 16px;
+  }
+
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+
+  button {
+    display: grid;
+    inline-size: 44px;
+    block-size: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--hover); }
+
+  figure { padding: 0 12px 12px; }
+
+  .viewer-image {
+    margin-inline: auto;
+    max-block-size: calc(100dvh - 2 * var(--viewer-gutter) - 7rem);
+    object-fit: contain;
+  }
+
+  .viewer-image[hidden],
+  figcaption:empty { display: none; }
+
+  figcaption,
+  [data-image-error] {
+    padding: 8px 4px 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--secondary);
+  }
+
+  @media (max-width: 639px) {
+    .image-viewer { --viewer-gutter: 8px; }
+    figure { padding-inline: 0; }
+    figcaption, [data-image-error] { padding-inline: 12px; }
+  }
+</style>

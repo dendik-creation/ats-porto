@@ -1,99 +1,62 @@
 ---
-import SectionHeader from '../molecules/SectionHeader.astro';
-import SectionIllustration from '../molecules/SectionIllustration.astro';
-import TagList from '../atoms/TagList.astro';
-import { getCV, t, resolveLocale } from '../../i18n';
+import ToolIconList from '../molecules/ToolIconList.astro';
+import { getCV, resolveLocale } from '../../i18n';
+
 const locale = resolveLocale(Astro.currentLocale);
-const { skills } = getCV(locale);
-const ui = t(locale);
+const { skills, work, projects } = getCV(locale);
+const cvTools = new Map(
+  [...skills, ...work, ...projects].flatMap(({ keywords }) => keywords.map((tool) => [tool.toLowerCase(), tool])),
+);
+const showcase = [
+  ['Frontend', ['TypeScript', 'React', 'Next.js', 'Vue', 'Astro', 'Flutter']],
+  ['Backend', ['Go', 'Node.js', 'Laravel', 'Django']],
+  ['Data', ['PostgreSQL', 'MySQL', 'Oracle', 'Redis']],
+  [locale === 'id' ? 'Deployment' : 'Delivery', ['Docker', 'AWS', 'Cloudflare', 'Caddy']],
+] as const;
+const groups = showcase.map(([discipline, tools]) => ({
+  discipline,
+  tools: tools.flatMap((tool) => cvTools.get(tool.toLowerCase()) ?? []),
+})).filter(({ tools }) => tools.length > 0);
 ---
 
-<section class="skills shell" aria-labelledby="skills-title">
-  <div class="section-heading-stage">
-    <SectionHeader index="02" id="skills-title" title={ui.sections.skills.title} kicker={ui.sections.skills.kicker} axis="WGHT 440 · OPSZ 50" />
-    <SectionIllustration
-      src="/static/arc/stack-technology-rack.webp"
-      width={1672}
-      height={941}
-      duration={700}
-      tileMin={14}
-      tileMax={56}
-      artWidth="clamp(360px, 40vw, 620px)"
-      artRight="-2%"
-      artOpacity="0.48"
-      mobileWidth="105vw"
-      mobileRight="-30%"
-      mobileOpacity="0.11"
-      fadeEdge="left"
-    />
-  </div>
-
-  <div class="skills__content">
-    <div class="skills__index">
-      {skills.map((group, i) => (
-        <div class="skills__row">
-          <div class="skills__row-label">
-            <span class="skills__row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="skills__row-name">{group.name}</h3>
-          </div>
-          <div class="skills__row-tags">
-            <TagList items={group.keywords} label={`${group.name} stack`} />
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
+<section aria-labelledby="skills-title">
+  <h2 class="section-title" id="skills-title" data-motion="section-heading">{locale === 'id' ? 'Keahlian' : 'Skills'}</h2>
+  <dl>
+    {groups.map(({ discipline, tools }) => (
+      <div class="discipline">
+        <dt>{discipline}</dt>
+        <dd><ToolIconList tools={tools} /></dd>
+      </div>
+    ))}
+  </dl>
 </section>
 
 <style>
-  .skills {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-  .skills__content {
-    position: relative;
-    z-index: 1;
-  }
-  .skills__index {
-    border-top: 1px solid var(--line);
-  }
-  .skills__row {
+  h2 { margin-block-end: 16px; }
+
+  dl {
     display: grid;
-    grid-template-columns: minmax(7rem, 12rem) 1fr;
-    align-items: start;
-    gap: var(--space-s) var(--space-m);
-    padding: var(--space-s) 0;
-    border-bottom: 1px solid var(--line);
+    gap: 28px;
+    margin: 0;
   }
-  .skills__row-label {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2xs);
-    padding-top: 0.35em;
+
+  .discipline {
+    display: grid;
+    gap: 2px 12px;
   }
-  .skills__row-num {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-  .skills__row-name {
-    font-family: var(--font-mono);
-    font-size: var(--step-0);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+
+  dt {
     color: var(--ink);
-    line-height: 1.2;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
   }
-  @media (max-width: 720px) {
-    .skills__row {
-      grid-template-columns: 1fr;
-      gap: var(--space-xs);
-    }
-    .skills__row-label {
-      padding-top: 0;
-    }
+
+  dd { min-inline-size: 0; }
+
+  @media (min-width: 640px) {
+    h2 { margin-block-end: 20px; }
+    dl { gap: 12px; }
+    .discipline { grid-template-columns: 132px minmax(0, 1fr); }
   }
 </style>

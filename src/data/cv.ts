@@ -1,5 +1,5 @@
 // Type definitions for the portfolio content model.
-// Data lives in ./cv.data — this file is types only.
+// Data lives in src/i18n/cv — this file is types only.
 
 export interface Profile {
   network: string;
@@ -8,7 +8,9 @@ export interface Profile {
 }
 
 export interface Work {
+  slug: string; // stable, locale-independent URL id
   name: string;
+  logo?: string; // path to an optional organization logo
   position: string;
   location: string;
   startDate: string;
@@ -33,6 +35,9 @@ export interface Project {
   slug: string;       // stable, locale-independent URL id — never derived from name
   name: string;
   description: string;
+  cardDescription?: string;
+  detailSummary?: string;
+  screenshotCaption?: string;
   seoDescription: string;
   date: string;
   role: string;       // ownership signal — recruiters look for this
@@ -43,12 +48,14 @@ export interface Project {
 }
 
 export interface Certificate {
+  slug: string; // stable, locale-independent URL id
   type: 'certification' | 'award';
   name: string;
   issuer: string;
   date: string;
   endDate?: string;
   summary: string;
+  detailSummary?: string;
   image: string; // single certificate/award image, e.g. from /public or a placeholder
   credentialId?: string;
   url?: string;

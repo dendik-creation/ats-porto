@@ -1,219 +1,100 @@
 ---
-import SectionHeader from '../molecules/SectionHeader.astro';
-import SectionIllustration from '../molecules/SectionIllustration.astro';
-import Lightbox from './Lightbox.astro';
-import { getCV, t, resolveLocale } from '../../i18n';
+import { monthYear } from '../../data/format';
+import { getCV, resolveLocale } from '../../i18n';
+import { credentialHref } from '../../i18n/credentials';
+
 const locale = resolveLocale(Astro.currentLocale);
 const { certificates } = getCV(locale);
-const ui = t(locale);
-
-function validity(date: string, endDate?: string): string {
-  const start = date.slice(0, 4);
-  return endDate ? `${start} - ${endDate.slice(0, 4)}` : start;
-}
-
-function latestDate(c: { date: string; endDate?: string }): number {
-  return new Date(c.endDate ?? c.date).getTime();
-}
-
-const sortedCertificates = [...certificates].sort((a, b) => latestDate(b) - latestDate(a));
-
-const galleryItems = sortedCertificates.map((c) => ({
-  src: c.image,
-  alt: ui.certifications.imageAlt(c.name),
-}));
+const groups = [
+  { kind: 'award', label: locale === 'id' ? 'Penghargaan' : 'Awards' },
+  { kind: 'certification', label: locale === 'id' ? 'Sertifikasi' : 'Certifications' },
+].map(({ kind, label }) => ({
+  label,
+  items: certificates.filter((credential) => credential.type === kind),
+})).filter(({ items }) => items.length > 0);
 ---
 
-<section class="certs shell" aria-labelledby="certifications-title">
-  <div class="section-heading-stage">
-    <SectionHeader index="06" id="certifications-title" title={ui.sections.certifications.title} kicker={ui.sections.certifications.kicker} axis="WGHT 500 · OPSZ 40" />
-    <SectionIllustration
-      src="/static/arc/certifications-archive-cabinet.webp"
-      width={1536}
-      height={1024}
-      duration={550}
-      tileMin={8}
-      tileMax={28}
-      artWidth="clamp(300px, 32vw, 480px)"
-      artRight="-1%"
-      artOpacity="0.26"
-      mobileWidth="95vw"
-      mobileRight="-30%"
-      mobileOpacity="0.06"
-    />
-  </div>
-
-  <div class="certs__content">
-    <ol class="certs__grid">
-      {sortedCertificates.map((c, i) => (
-        <li class="certs__card">
-          <div class="certs__top">
-            <span class="certs__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="certs__type" data-type={c.type}>{c.type === 'award' ? ui.certifications.typeAward : ui.certifications.typeCertification}</span>
-          </div>
-          <h3 class="certs__name">{c.name}</h3>
-          <p class="certs__issuer">{c.issuer}</p>
-          <p class="certs__valid label">{validity(c.date, c.endDate)}</p>
-          <p class="certs__summary">{c.summary}</p>
-          {(c.credentialId || c.url) && (
-            <div class="certs__cred">
-              {c.credentialId && <span class="certs__cred-id">{ui.certifications.credentialIdLabel} · {c.credentialId}</span>}
-              {c.url && (
-                <a class="certs__verify" href={c.url} target="_blank" rel="noopener noreferrer">
-                  {ui.certifications.verifyCredential}
-                  <svg viewBox="0 0 24 24" width="0.7em" height="0.7em" aria-hidden="true" focusable="false">
-                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
-              )}
-            </div>
-          )}
-          <button type="button" class="certs__image-trigger" data-lightbox-open aria-label={ui.certifications.openImageAria(c.name)}>
-            <img src={c.image} alt={ui.certifications.imageAlt(c.name)} loading="lazy" decoding="async" />
-          </button>
-        </li>
-      ))}
-    </ol>
-  </div>
+<section id="credentials" aria-labelledby="credentials-title">
+  <h2 class="section-title" id="credentials-title" data-motion="section-heading">{locale === 'id' ? 'Penghargaan & sertifikasi' : 'Awards & certifications'}</h2>
+  {groups.map(({ label, items }) => (
+    <div class="credential-group">
+      <h3>{label}</h3>
+      <ul role="list" data-motion="highlight-list">
+        {items.map(({ slug, name, issuer, date }) => (
+          <li data-motion="highlight-row">
+            <a class="credential-link" href={credentialHref(locale, slug)}>
+              <span class="credential-title">{name}</span>
+              <span class="issuer">{issuer}</span>
+              {date && <time datetime={date}>{monthYear(date, locale)}</time>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
 </section>
 
-<Lightbox items={galleryItems} name={ui.certifications.lightboxName} />
-
 <style>
-  .certs {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
-  .certs__content {
-    position: relative;
-    z-index: 1;
-  }
-  .certs__grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  section {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-l) var(--space-m);
+    gap: 16px;
   }
-  .certs__card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-s);
-  }
-  .certs__top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-s);
-  }
-  .certs__num {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-  .certs__type {
-    font-family: var(--font-mono);
-    font-size: var(--step--0-5);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--faint);
-    border: 1px solid var(--line);
-    padding: 0.2em 0.6em;
-  }
-  .certs__type[data-type='award'] {
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
-  .certs__valid {
-    color: var(--faint);
-  }
-  .certs__name {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-variation-settings: 'opsz' 40, 'wght' 500, var(--wonk-off);
-    line-height: 1.15;
-    margin-top: var(--space-2xs);
-  }
-  .certs__issuer {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--accent-ink);
-    letter-spacing: 0.02em;
-  }
-  .certs__summary {
+
+  h3 {
+    margin: 0 0 12px;
     color: var(--muted);
-    max-width: var(--measure-tight);
-    margin-top: var(--space-2xs);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
   }
-  .certs__cred {
-    display: flex;
-    flex-wrap: wrap;
+
+  ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .credential-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
     align-items: baseline;
-    gap: var(--space-2xs) var(--space-s);
-    margin-top: var(--space-2xs);
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
+    min-block-size: 44px;
+    border-radius: 4px;
+    color: var(--ink);
+    text-decoration: none;
   }
-  .certs__cred-id {
-    color: var(--faint);
-    letter-spacing: 0.02em;
+
+  .credential-title {
+    grid-column: 1 / -1;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 0.2em;
   }
-  .certs__verify {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+
+  .credential-link:hover .credential-title {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .issuer,
+  time {
     color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+    font-size: 14px;
+    line-height: 21px;
   }
-  .certs__verify:hover,
-  .certs__verify:focus-visible {
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
-  .certs__image-trigger {
-    display: block;
-    width: 100%;
-    margin-top: auto;
-    padding-top: var(--space-s);
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-  }
-  .certs__image-trigger img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    transition: border-color var(--dur-1) var(--ease);
-  }
-  .certs__image-trigger:hover img,
-  .certs__image-trigger:focus-visible img {
-    border-color: var(--accent);
-  }
-  .certs__image-trigger:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  @media (max-width: 960px) {
-    .certs__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    .certs__grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-l);
-    }
+
+  time { text-align: end; }
+
+  @media (min-width: 640px) {
+    section { gap: 20px; }
+    .credential-title { grid-column: 1; }
+    .issuer { grid-row: 2; }
+    time { grid-column: 2; grid-row: 1; }
   }
 </style>
