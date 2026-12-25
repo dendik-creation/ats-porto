@@ -2,32 +2,44 @@
 import ExperienceLogo from '../atoms/ExperienceLogo.astro';
 import { monthYear } from '../../data/format';
 import { getCV, resolveLocale, t } from '../../i18n';
-import { experienceHref } from '../../i18n/experience';
+import { experienceHref, volunteerHref } from '../../i18n/experience';
 
+interface Props {
+  kind?: 'work' | 'volunteer';
+}
+
+const { kind = 'work' } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const { work } = getCV(locale);
-const heading = t(locale).sections.experience.title;
+const cv = getCV(locale);
+const isVolunteer = kind === 'volunteer';
+const section = isVolunteer ? 'volunteer' : 'experience';
+const headingId = `${section}-title`;
+const heading = t(locale).sections[section].title;
+const entries = isVolunteer ? cv.volunteer.map(({ organization, ...entry }) => ({ ...entry, name: organization })) : cv.work;
+const entryHref = isVolunteer ? volunteerHref : experienceHref;
 ---
 
-<section aria-labelledby="experience-title">
-  <h2 class="section-title" id="experience-title" data-motion="section-heading">{heading}</h2>
-  <ul role="list" data-motion="experience-list">
-    {work.map(({ slug, name, logo, position, startDate, endDate }) => (
-      <li data-motion="experience-item">
-        <div class="work-logo"><ExperienceLogo src={logo} /></div>
-        <h3>
-          <a data-motion="link" href={experienceHref(locale, slug)}>
-            {name}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-        </h3>
-        <p class="role">{position}</p>
-        <p class="dates">{monthYear(startDate, locale)} – {monthYear(endDate, locale)}</p>
-      </li>
-    ))}
-  </ul>
-</section>
+{entries.length > 0 && (
+  <section aria-labelledby={headingId}>
+    <h2 class="section-title" id={headingId} data-motion="section-heading">{heading}</h2>
+    <ul role="list">
+      {entries.map(({ slug, name, logo, position, startDate, endDate }) => (
+        <li data-motion="experience-item">
+          <div class="work-logo"><ExperienceLogo src={logo} /></div>
+          <h3>
+            <a data-motion="link" href={entryHref(locale, slug)}>
+              {name}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </h3>
+          <p class="role">{position}</p>
+          <p class="dates">{monthYear(startDate, locale)} – {monthYear(endDate, locale)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <style>
   h2 { margin-block-end: 16px; }

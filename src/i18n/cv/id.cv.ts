@@ -13,9 +13,9 @@ export const cv: CV = {
     url: 'https://dendikcreation.dev',
     cvUrl: 'https://drive.google.com/file/d/1IC-G5b8WJTjGduhHqbUdW04bh5lSSKqL/view?usp=sharing',
     summary:
-      'Fullstack developer dengan empat tahun pengalaman membangun produk web dan mobile. Menangani desain database, API, antarmuka pengguna, dan deployment dengan Laravel, Go, Node.js, Vue, Next.js, Astro, dan Flutter. Pengalaman mencakup sistem bisnis, aplikasi layanan publik, dan produk pembelajaran interaktif.',
+      'Selama empat tahun, saya membangun aplikasi web dan mobile untuk bisnis, layanan publik, dan pembelajaran interaktif. Saya biasa mengerjakan database, API, tampilan, sampai proses rilis. Teknologi yang saya pakai antara lain Laravel, Go, Node.js, Vue, Next.js, Astro, dan Flutter.',
     seoDescription:
-      "Dendi' Setiawan adalah fullstack developer dari Indonesia yang berpengalaman membangun produk web dan mobile.",
+      "Dendi' Setiawan adalah fullstack developer dari Indonesia yang membangun aplikasi web dan mobile.",
     location: { city: 'Kudus', countryCode: 'ID', region: 'Jawa Tengah' },
     profiles: [
       { network: 'GitHub', username: 'dendik-creation', url: 'https://github.com/dendik-creation' },
@@ -33,12 +33,12 @@ export const cv: CV = {
     location: 'Jawa Tengah, Indonesia',
     startDate: '2026-03',
     endDate: 'Present',
-    summary: 'Memimpin arsitektur sistem inti, pengembangan platform SaaS, dan infrastruktur DevOps untuk website builder otomatis bagi UMKM Indonesia.',
+    summary: 'Di BI Booster, saya memimpin pengembangan platform SaaS yang membuat website secara otomatis untuk UMKM Indonesia. Saya juga menangani arsitektur inti dan DevOps.',
     highlights: [
-    'Merancang arsitektur inti dengan Next.js, TypeScript, Prisma, PostgreSQL, Redis, dan BullMQ untuk pembuatan website yang terstruktur dan asynchronous.',
-    'Membangun workflow DeepSeek API yang mengubah profil bisnis terstruktur menjadi website statis siap publikasi.',
-    'Mengelola infrastruktur deployment berbasis Docker dan Caddy, termasuk konfigurasi domain, reverse proxy, dan integrasi Cloudflare.',
-    'Menyiapkan job Redis dan BullMQ untuk menjalankan proses pembuatan website.'
+    'Merancang sistem inti agar pembuatan website bisa berjalan lewat job yang terstruktur di latar belakang. Sistem ini memakai Next.js, TypeScript, Prisma, PostgreSQL, Redis, dan BullMQ.',
+    'Memakai DeepSeek API untuk mengubah profil bisnis terstruktur menjadi website statis yang siap tayang.',
+    'Mengelola deployment dengan Docker dan Caddy, termasuk pengaturan domain, reverse proxy, dan Cloudflare.',
+    'Menyiapkan Redis dan BullMQ untuk menjalankan job pembuatan website.'
     ],
     keywords: [
     'Next.js',
@@ -61,10 +61,10 @@ export const cv: CV = {
       location: 'Remote',
       startDate: '2025-07',
       endDate: 'Present',
-      summary: 'Membangun dan merilis aplikasi web serta mobile untuk klien, dari layanan backend dan antarmuka hingga deployment.',
+      summary: 'Saya membuat aplikasi web dan mobile untuk klien. Pekerjaan saya mencakup backend, tampilan, dan proses rilis.',
       highlights: [
-        'Merancang skema database, membangun REST API, dan membuat antarmuka responsif untuk aplikasi klien.',
-        'Men-deploy aplikasi fullstack dengan Node.js, Go, dan teknologi web sesuai kebutuhan proyek.'
+        'Merancang skema database dan membangun REST API. Di sisi frontend, saya membuat tampilan yang menyesuaikan ukuran layar.',
+        'Merilis aplikasi fullstack dengan Node.js, Go, atau teknologi web lain yang sesuai dengan proyek.'
       ],
       keywords: ['Laravel', 'Go', 'Node.js', 'React', 'Vue', 'Flutter', 'Docker', 'Next.js']
     },
@@ -77,11 +77,11 @@ export const cv: CV = {
       startDate: '2024-07',
       endDate: '2025-07',
       summary:
-        'Membangun software bisnis untuk pemasaran produk dan penyaluran dana amal melalui WhatsApp Business.',
+        'Saya membuat software untuk memasarkan produk dan menyalurkan dana amal lewat WhatsApp Business.',
       highlights: [
-        'Merilis kustomisasi template serta integrasi Meta WhatsApp API, Biteship, dan JNE untuk pemesanan dan pengiriman.',
-        'Membangun alur broadcast yang menghubungkan pelanggan dan penjual melalui WhatsApp.',
-        'Menangani model data, REST API, integrasi pihak ketiga, dan antarmuka operator.',
+        'Menyesuaikan template dan menghubungkan Meta WhatsApp API, Biteship, serta JNE untuk menangani pesanan dan pengiriman.',
+        'Membuat fitur broadcast yang menghubungkan pelanggan dengan penjual lewat WhatsApp.',
+        'Mengerjakan model data, REST API, integrasi layanan lain, dan tampilan yang dipakai operator.',
       ],
       keywords: ['Laravel', 'PHP', 'Vue', 'Meta WhatsApp API', 'Biteship', 'JNE Shipping API'],
     },
@@ -93,10 +93,10 @@ export const cv: CV = {
       location: 'Jawa Tengah, Indonesia',
       startDate: '2024-02',
       endDate: '2024-05',
-      summary: 'Mengembangkan aplikasi bisnis yang berjalan berdampingan dengan sistem yang sudah ada.',
+      summary: 'Saya membuat aplikasi bisnis yang bisa dipakai bersama sistem perusahaan yang sudah ada.',
       highlights: [
-        'Membangun aplikasi manajemen data karyawan dengan PowerBuilder dan Oracle, termasuk administrasi database langsung.',
-        'Mengembangkan sistem audit mutu internal dengan Laravel dan React untuk menjalankan serta merangkum audit per pengguna.',
+        'Membuat aplikasi data karyawan dengan PowerBuilder dan mengelola database Oracle-nya secara langsung.',
+        'Membuat sistem audit mutu internal dengan Laravel dan React untuk menjalankan audit dan merangkum hasilnya per pengguna.',
       ],
       keywords: ['Laravel', 'React', 'Oracle', 'PowerBuilder', 'MySQL'],
     },
@@ -108,38 +108,42 @@ export const cv: CV = {
       location: 'Jawa Tengah, Indonesia',
       startDate: '2023-06',
       endDate: '2023-08',
-      summary: 'Mengembangkan aplikasi web untuk kebutuhan bisnis.',
+      summary: 'Saya mengerjakan aplikasi web untuk kebutuhan bisnis, termasuk Pilih Dhewe, aplikasi pemungutan suara.',
       highlights: [
-        'Membangun aplikasi voting Pilih Dhewe dengan integrasi REST API.',
-        'Mengerjakan skema database, API backend, dan panel admin.',
+        'Membuat Pilih Dhewe dan menghubungkannya ke REST API.',
+        'Mengerjakan skema database serta API backend dan panel adminnya.',
       ],
       keywords: ['Laravel', 'PHP', 'MySQL', 'REST API'],
     },
   ],
   volunteer: [
     {
+      slug: 'muria-computer-club',
+      organization: 'Muria Computer Club',
+      logo: '',
+      position: 'Edukator / Juri Lomba',
+      location: 'Kudus, Indonesia',
+      startDate: '2025-05',
+      endDate: 'Present',
+      summary: 'Saya mengajar pengembangan web dan mendampingi anggota klub saat mereka praktik.',
+      highlights: [
+        'Mengadakan pelatihan Laravel.',
+        'Mendampingi anggota saat mencoba alur kerja pengembangan dan menyusun struktur aplikasinya.',
+        'Menjadi juri lomba "Vibe Coding" untuk mahasiswa tahun pertama yang membuat proyek dengan Google AI Studio.'
+      ]
+    },
+    {
+      slug: 'pemburu-lomba-skadaku',
       organization: 'Pemburu Lomba Skadaku',
+      logo: '',
       position: 'Pemburu',
       location: 'Kudus, Indonesia',
       startDate: '2023-02',
       endDate: '2024-07',
-      summary: 'Mengikuti lomba teknologi untuk mengembangkan pengalaman teknis dan pemahaman industri.',
-    highlights: [
-        'Mengikuti lomba teknologi yang relevan dengan praktik industri.',
-        'Berbagi pengalaman dan pengetahuan lomba dengan rekan.'
-      ]
-    },
-    {
-      organization: 'Muria Computer Club',
-      position: 'Edukator / Juri Lomba ',
-      location: 'Kudus, Indonesia',
-      startDate: '2025-05',
-      endDate: 'Present',
-      summary: 'Mengajar dan membimbing anggota dalam pengembangan web praktis.',
+      summary: 'Saya ikut lomba teknologi untuk mengasah kemampuan teknis dan mengenal cara kerja di industri.',
       highlights: [
-        'Mengadakan sesi pelatihan Laravel.',
-        'Membimbing anggota melalui praktik alur kerja pengembangan dan arsitektur perangkat lunak.',
-        'Berperan sebagai juri kompetisi "Vibe Coding", tempat mahasiswa tahun pertama mengembangkan proyek dengan Google AI Studio.'
+        'Ikut lomba dengan tantangan yang dekat dengan praktik industri.',
+        'Berbagi pengalaman dan hal yang saya pelajari dari lomba dengan rekan.'
       ]
     }
   ],
@@ -156,11 +160,11 @@ export const cv: CV = {
       slug: 'get-the-matrix',
       isPin: false,
       name: 'Get The Matrix',
-      cardDescription: 'Latihan matriks interaktif untuk web dan mobile.',
+      cardDescription: 'Latihan matriks singkat untuk web dan mobile.',
       description:
-        'Proyek pembelajaran oleh tiga orang yang mengubah materi matriks menjadi latihan interaktif singkat untuk web dan mobile.',
+        'Kami bertiga mengubah materi matriks jadi latihan interaktif singkat yang bisa dicoba lewat web atau ponsel.',
       seoDescription:
-        'Get The Matrix adalah game pembelajaran matriks untuk web dan mobile yang dibuat dengan Construct 3 oleh tim tiga orang.',
+        'Get The Matrix berisi latihan matriks untuk web dan mobile. Game ini kami buat bertiga dengan Construct 3.',
       date: '2022-11',
       role: 'Programmer Game',
       images: [
@@ -176,12 +180,12 @@ export const cv: CV = {
       isPin: false,
       name: 'Gamelaneka',
       cardDescription: 'Kenali dan dengarkan gamelan Jawa.',
-      detailSummary: 'Pengenalan interaktif alat musik dan bunyi gamelan Jawa.',
-      screenshotCaption: 'Pustaka ini menampilkan bunyi dan informasi tentang setiap alat musik.',
+      detailSummary: 'Kenali gamelan Jawa lewat bunyi alat musiknya.',
+      screenshotCaption: 'Pilih alat musik untuk mendengarkan bunyinya dan membaca keterangannya.',
       description:
-        'Siswa dapat mendengarkan bunyi bonang, demung, dan gambang serta membaca sejarah gamelan Jawa. Latihan mencocokkan gambar membantu mereka mengenali setiap alat musik.',
+        'Siswa bisa mendengarkan bunyi bonang, demung, dan gambang sambil mengenal sejarah gamelan Jawa. Mereka juga bisa mencoba latihan mencocokkan gambar untuk mengenali alat musiknya.',
       seoDescription:
-        'Gamelaneka adalah aplikasi pembelajaran interaktif tentang gamelan Jawa dengan audio instrumen dan materi sejarah.',
+        'Gamelaneka mengenalkan gamelan Jawa lewat bunyi alat musik, bacaan tentang sejarah gamelan, dan latihan mencocokkan gambar.',
       date: '2023-11',
       role: 'Desain & Build Interaktif',
       keywords: ['Construct 3', 'Figma', 'Adobe Illustrator', 'Interactive Audio', 'Multimedia Learning'],
@@ -197,11 +201,11 @@ export const cv: CV = {
       slug: 'audit-mutu-internal-system',
       isPin: false,
       name: 'Audit Mutu Internal System',
-      cardDescription: 'Aplikasi web untuk menjalankan audit per pengguna dan meninjau hasilnya.',
+      cardDescription: 'Jalankan audit internal dan lihat hasilnya per pengguna.',
       description:
-        'Sistem audit mutu internal untuk menjalankan audit per pengguna dan meninjau hasilnya, dibangun dengan Laravel, React, Oracle, dan REST API.',
+        'Saya membangun sistem ini dengan Laravel, React, Oracle, dan REST API. Pengguna bisa menjalankan audit mutu internal dan meninjau hasilnya per pengguna.',
       seoDescription:
-        'Audit Mutu Internal System adalah aplikasi Laravel dan React untuk pelaksanaan audit mutu internal per pengguna.',
+        'Audit Mutu Internal System membantu menjalankan audit mutu internal dan meninjau hasil per pengguna. Aplikasi ini dibuat dengan Laravel dan React.',
       date: '2024-05',
       role: 'Fullstack, Laravel + React',
       keywords: [
@@ -216,11 +220,11 @@ export const cv: CV = {
       slug: 'family-care-stunting',
       isPin: false,
       name: 'Family Care Stunting',
-      cardDescription: 'Aplikasi asesmen stunting dan pembelajaran bagi keluarga.',
+      cardDescription: 'Asesmen stunting dan materi belajar untuk keluarga.',
       description:
-        'Aplikasi kesehatan masyarakat untuk pencatatan dan penilaian data terkait stunting, dengan modul pembelajaran digital bagi keluarga.',
+        'Aplikasi ini membantu pengguna mencatat dan menilai data stunting. Keluarga juga bisa membuka modul belajar digital di aplikasi yang sama.',
       seoDescription:
-        'Family Care Stunting adalah aplikasi Flutter dan Laravel untuk pencatatan asesmen dan distribusi modul pembelajaran.',
+        'Family Care Stunting adalah aplikasi kesehatan masyarakat untuk mencatat asesmen stunting dan membagikan modul belajar ke keluarga. Aplikasi ini memakai Flutter dan Laravel.',
       date: '2024-09',
       role: 'Solo Fullstack, mobile + backend',
       keywords: ['Laravel', 'MySQL', 'PHP', 'Flutter', 'Public Health Tracking'],
@@ -236,11 +240,11 @@ export const cv: CV = {
       slug: 'tree-smart-coach',
       isPin: true,
       name: 'Tree Smart Coach',
-      cardDescription: 'Pemantauan sekolah untuk pengawas madrasah.',
+      cardDescription: 'Catatan dan tindak lanjut untuk pengawas madrasah.',
       description:
-        'Sistem monitoring untuk Kemenag Kudus yang membantu pengawas madrasah mencatat tinjauan dan menindaklanjuti data sekolah.',
+        'Saya membuat Tree Smart Coach untuk Kemenag Kudus. Pengawas madrasah bisa mencatat hasil tinjauan dan menindaklanjuti data sekolah lewat aplikasi ini.',
       seoDescription:
-        'Tree Smart Coach adalah sistem monitoring Laravel dan Flutter untuk pengawasan madrasah di Kemenag Kudus.',
+        'Tree Smart Coach membantu pengawas madrasah Kemenag Kudus mencatat tinjauan dan tindak lanjut. Aplikasi ini memakai Laravel dan Flutter.',
       date: '2024-10',
       role: 'Solo Fullstack, Laravel API + Flutter app',
       keywords: ['Laravel', 'MySQL', 'PHP', 'Flutter', 'FCM', 'Pusher', 'Digital Reporting'],
@@ -258,9 +262,9 @@ export const cv: CV = {
       name: 'SNUMAKU PKWU',
       cardDescription: 'Belajar kewirausahaan untuk siswa SMK.',
       description:
-        'Aplikasi pembelajaran di Google Play untuk kelas kewirausahaan SMK, mencakup perencanaan, validasi, produksi, dan pemasaran.',
+        'Siswa SMK bisa belajar kewirausahaan dari perencanaan dan validasi sampai produksi dan pemasaran. Aplikasinya tersedia di Google Play untuk dipakai di kelas.',
       seoDescription:
-        'SNUMAKU PKWU adalah aplikasi Google Play untuk pembelajaran kewirausahaan SMK yang dibangun dengan Godot.',
+        'SNUMAKU PKWU membantu siswa SMK belajar kewirausahaan. Aplikasi ini dibuat dengan Godot dan tersedia di Google Play.',
       date: '2025-12',
       role: 'Lead Developer Interaktif',
       keywords: ['Godot', 'Figma', 'UI/UX Design', 'Interactive Multimedia'],
@@ -276,13 +280,13 @@ export const cv: CV = {
       slug: 'keras',
       isPin: true,
       name: 'KeRaS.',
-      cardDescription: 'Penyusun jadwal kuliah.',
-      detailSummary: 'Penyusun jadwal kuliah untuk merencanakan semester sebelum pengisian KRS dibuka.',
-      screenshotCaption: 'Daftar mata kuliah dan jadwal mingguan dalam satu tampilan.',
+      cardDescription: 'Susun jadwal kuliah sebelum pengisian KRS dibuka.',
+      detailSummary: 'Rencanakan jadwal mingguan sebelum masuk masa pengisian KRS.',
+      screenshotCaption: 'Daftar mata kuliah ada di sebelah jadwal mingguan.',
       description:
-        'Mahasiswa dapat melihat pilihan kelas dan menyusunnya di jadwal mingguan sebelum mengirim permintaan KRS. KeRaS adalah PWA open-source yang membaca data kuliah dari portal kampus dan berjalan tanpa database aplikasi.',
+        'Mahasiswa bisa melihat pilihan kelas dan menyusunnya di jadwal mingguan sebelum mengirim permintaan KRS. KeRaS adalah PWA open-source yang mengambil data mata kuliah dari portal kampus lewat scraping dan berjalan tanpa database sendiri.',
       seoDescription:
-        'KeRaS adalah PWA open-source untuk pengisian KRS dengan scraping portal tanpa database aplikasi.',
+        'KeRaS membantu mahasiswa menyusun jadwal KRS. PWA open-source ini membaca data dari portal kampus dan berjalan tanpa database sendiri.',
       date: '2026-01',
       role: 'Kreator & Lead Engineer',
       keywords: [
@@ -308,12 +312,12 @@ export const cv: CV = {
       isPin: true,
       name: 'Bi Booster',
       cardDescription: 'Pembuat website untuk UMKM.',
-      detailSummary: 'Pembuat website untuk UMKM Indonesia.',
-      screenshotCaption: 'Editor menampilkan situs yang dihasilkan berdampingan dengan kontrol tata letak.',
+      detailSummary: 'Bi Booster membantu UMKM Indonesia membuat website dari profil usaha.',
+      screenshotCaption: 'Website yang dibuat tampil di sebelah pengaturan tata letak.',
       description:
-        'Aplikasi ini menggunakan LLM untuk mengubah profil bisnis terstruktur menjadi situs statis secara bertahap. Saya merancang sistem inti dan mengerjakan alur pembuatan situs, orkestrasi job, serta infrastruktur deployment.',
+        'Bi Booster memakai LLM untuk mengubah profil usaha terstruktur menjadi website statis secara bertahap. Saya merancang sistem inti, lalu mengerjakan alur pembuatan website, pengaturan job di latar belakang, dan infrastruktur deployment.',
       seoDescription:
-        'Bi Booster adalah SaaS pembuat website untuk UMKM Indonesia dengan profil bisnis terstruktur dan alur kerja LLM.',
+        'Bi Booster adalah platform SaaS untuk UMKM Indonesia yang memakai LLM untuk membuat website statis dari profil usaha terstruktur.',
       date: '2026-03',
       role: 'Arsitek Core System & DevOps',
       keywords: [
@@ -342,9 +346,9 @@ export const cv: CV = {
       "slug": "anatoquest",
       "isPin": false,
       "name": "AnatoQuest - Penjelajah Tubuh Manusia",
-      "cardDescription": "Game anatomi dan fisiologi untuk siswa SMK bidang kesehatan.",
-      "description": "Game edukasi web untuk membantu siswa SMK Kelas X program Layanan Kesehatan mempelajari anatomi, fisiologi, dan hubungan antara struktur dan fungsi tubuh. Siswa dapat merasakan menggabungkan eksplorasi organ, visualisasi proses tubuh, studi kasus, aktivitas interaktif, kuis, serta umpan balik langsung.",
-      "seoDescription": "AnatoQuest adalah game edukasi anatomi dan fisiologi berbasis web yang dirancang dengan pengalaman belajar interaktif, studi kasus, dan visualisasi organ untuk siswa SMK bidang Layanan Kesehatan.",
+      "cardDescription": "Game web tentang anatomi dan cara kerja tubuh.",
+      "description": "Di game web ini, siswa kelas X SMK Layanan Kesehatan bisa menjelajahi organ dan melihat cara kerjanya. Studi kasus dan aktivitas interaktif membantu siswa memahami hubungan antara bentuk organ dan fungsinya. Kuis langsung memberi umpan balik.",
+      "seoDescription": "AnatoQuest membantu siswa SMK Layanan Kesehatan belajar anatomi dan fisiologi lewat visualisasi organ, studi kasus, dan aktivitas interaktif.",
       "date": "2026-09",
       "role": "Solo Game Design and Developer",
       "images": [
@@ -368,10 +372,10 @@ export const cv: CV = {
       "isPin": false,
       "name": "E-DrawLab - Desain CAD Elektronika",
       "cardDescription": "Lab virtual untuk desain sirkuit dan PCB.",
-      "detailSummary": "Lab virtual untuk mempelajari bagaimana rangkaian menjadi papan sirkuit.",
-      "screenshotCaption": "Pengaturan ukuran dan ruang bebas papan di simulator casing.",
-      "description": "Konsep laboratorium maya interaktif untuk pembelajaran gambar teknik elektronika dan desain CAD. Pengalaman belajar dirancang dalam tiga tahap berurutan: menyusun skema rangkaian, merancang jalur PCB, lalu memeriksa kecocokan desain casing 3D.",
-      "seoDescription": "E-DrawLab adalah proyek laboratorium maya untuk pembelajaran CAD elektronika yang menghubungkan desain skema, jalur PCB, dan casing melalui simulasi interaktif dan umpan balik langsung.",
+      "detailSummary": "Ikuti proses dari gambar rangkaian sampai mengecek apakah papan muat di casing.",
+      "screenshotCaption": "Atur ukuran papan dan cek ruang yang tersisa di simulator casing.",
+      "description": "E-DrawLab adalah konsep lab virtual interaktif untuk belajar gambar teknik elektronika dan CAD. Mulai dari menggambar skema rangkaian, lanjut merancang jalur PCB, lalu cek apakah papan muat di model casing 3D.",
+      "seoDescription": "E-DrawLab adalah lab virtual CAD elektronika untuk menggambar skema, merancang jalur PCB, dan mengecek casing 3D dengan umpan balik langsung.",
       "date": '2026-07',
       "role": 'Game Developer',
       "images": [
@@ -392,9 +396,9 @@ export const cv: CV = {
       "slug": "sterilab",
       "isPin": false,
       "name": "SteriLab",
-      "cardDescription": "Lab virtual untuk berlatih mikrobiologi pangan.",
-      "description": "Laboratorium maya berbasis web untuk siswa SMK Kelas X bidang Agribisnis Pengolahan Hasil Pertanian. Siswa berperan sebagai analis mikrobiologi pangan, berlatih prosedur laboratorium melalui tahapan interaktif, meninjau bukti simulasi, lalu mengambil keputusan berdasarkan bukti.",
-      "seoDescription": "SteriLab adalah laboratorium maya interaktif untuk pembelajaran mikrobiologi pangan, teknik aseptik, keselamatan kerja, dan pengelolaan limbah laboratorium.",
+      "cardDescription": "Latihan mikrobiologi pangan di lab virtual.",
+      "description": "Di lab online ini, siswa kelas X SMK bidang Agribisnis Pengolahan Hasil Pertanian berperan sebagai analis mikrobiologi pangan. Mereka mencoba prosedur lab lewat simulasi, memeriksa bukti, lalu mengambil keputusan dari hasil yang mereka temukan.",
+      "seoDescription": "SteriLab adalah lab virtual untuk belajar mikrobiologi pangan. Siswa bisa berlatih teknik aseptik dan belajar tentang keselamatan kerja serta penanganan limbah lab.",
       "date": '2026-08',
       "role": 'Game Developer',
       "images": [
@@ -413,23 +417,23 @@ export const cv: CV = {
     }
   ],
   certificates: [
-    { slug: 'aws-club-competition', type: 'award', name: 'Juara 1, Kompetisi AWS Club', issuer: 'Jawa Tengah', date: '2023-11', detailSummary: 'Juara pertama untuk proyek website sekolah di Jawa Tengah.', summary: 'Membangun website profil sekolah untuk kegiatan dan administrasi dengan WordPress, lalu mengonversinya menjadi situs statis melalui plugin WordPress.', image: '/static/certifications/awards/1st_aws_project.webp' },
-    { slug: 'lks-web-technologies', type: 'award', name: 'Juara 3, LKS Web Technologies', issuer: 'Kabupaten Batang', date: '2023-05', detailSummary: 'Juara ketiga dalam Lomba Kompetensi Siswa tingkat Jawa Tengah.', summary: 'Kompetisi web technologies tingkat provinsi yang mencakup tugas HTML5, CSS, JavaScript, dan PHP native, game clone Plants vs. Zombies, serta REST API pencari kerja dengan Laravel dan Vue.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
-    { slug: 'aws-cloud-gen-ai', type: 'certification', name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026-04-16', endDate: '2029-04-16', detailSummary: 'Penyelesaian kelas Dicoding tentang dasar cloud AWS dan AI generatif.', summary: 'Dasar-dasar AWS Cloud dan prompt engineering AI generatif.', credentialId: '53XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
-    { slug: 'spec-driven-development-kiro', type: 'certification', name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026-04-13', endDate: '2029-04-13', detailSummary: 'Penyelesaian kelas Dicoding tentang pengembangan backend berbasis spesifikasi.', summary: 'Desain dan dokumentasi API backend berbasis spec dengan alat pengembangan modern.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
-    { slug: 'microsoft-office-specialist-excel', type: 'certification', name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Pemodelan spreadsheet tingkat lanjut dan analisis data.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
-    { slug: 'junior-web-programmer', type: 'certification', name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'Sertifikasi nasional dalam administrasi database dengan framework Django.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
-    { slug: 'aws-cloud-practitioner-essentials', type: 'certification', name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Layanan inti AWS, skema harga, dan model shared-responsibility.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
-    { slug: 'aws-technical-essentials', type: 'certification', name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Praktik langsung dengan EC2, VPC, dan DynamoDB untuk compute, networking, dan managed data store.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
-    { slug: 'architecting-on-aws', type: 'certification', name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'Pola arsitektur cloud untuk merancang dan melakukan troubleshooting solusi di ekosistem AWS.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
-    { slug: 'certificate-of-laziness', type: 'certification', name: 'Sertifikat Kemalasan', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'Penghargaan atas aktivitas Facebook selama periode kerja kritis, alih-alih menyelesaikan tugas yang diberikan.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
+    { slug: 'aws-club-competition', type: 'award', isPin: true, name: 'Juara 1, Kompetisi AWS Club', issuer: 'Jawa Tengah', date: '2023-11', detailSummary: 'Juara pertama untuk proyek website sekolah di Jawa Tengah.', summary: 'Saya membuat website profil sekolah dengan WordPress untuk kegiatan dan administrasi. Setelah itu, saya memakai plugin untuk menjadikannya website statis.', image: '/static/certifications/awards/1st_aws_project.webp' },
+    { slug: 'lks-web-technologies', type: 'award', isPin: true, name: 'Juara 3, LKS Web Technologies', issuer: 'Kabupaten Batang', date: '2023-05', detailSummary: 'Juara ketiga di Lomba Kompetensi Siswa tingkat Jawa Tengah.', summary: 'Tugas lombanya memakai HTML5, CSS, JavaScript, dan PHP native. Ada juga pembuatan versi ulang Plants vs. Zombies dan REST API untuk pencari kerja dengan Laravel dan Vue.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
+    { slug: 'aws-cloud-gen-ai', type: 'certification', isPin: true, name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026-04-16', endDate: '2029-04-16', detailSummary: 'Menyelesaikan kelas Dicoding tentang dasar AWS Cloud dan AI generatif.', summary: 'Di kelas ini, saya belajar dasar AWS Cloud dan cara menulis prompt untuk AI generatif.', credentialId: '53XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
+    { slug: 'spec-driven-development-kiro', type: 'certification', isPin: true, name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026-04-13', endDate: '2029-04-13', detailSummary: 'Menyelesaikan kelas Dicoding tentang cara mengembangkan backend dari spesifikasi.', summary: 'Kelas ini membahas cara memakai spesifikasi dan alat pengembangan untuk merancang serta mendokumentasikan API backend.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
+    { slug: 'microsoft-office-specialist-excel', type: 'certification', isPin: true, name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Membuat model spreadsheet tingkat lanjut dan menganalisis data di Excel.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
+    { slug: 'junior-web-programmer', type: 'certification', isPin: true, name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'Sertifikasi nasional yang mencakup administrasi database dengan Django.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
+    { slug: 'aws-cloud-practitioner-essentials', type: 'certification', isPin: false, name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Dasar layanan dan harga AWS, termasuk pembagian tanggung jawab antara AWS dan pengguna.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
+    { slug: 'aws-technical-essentials', type: 'certification', isPin: false, name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Praktik langsung memakai EC2 untuk komputasi, VPC untuk jaringan, dan DynamoDB untuk penyimpanan data terkelola.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
+    { slug: 'architecting-on-aws', type: 'certification', isPin: false, name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'Belajar memakai pola arsitektur AWS untuk merancang sistem cloud dan mencari sumber masalahnya saat terjadi gangguan.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
+    { slug: 'certificate-of-laziness', type: 'certification', isPin: false, name: 'Sertifikat Kemalasan', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'Karena tetap aktif di Facebook saat seharusnya mengerjakan tugas penting.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
   ],
   languages: [
     { name: 'Bahasa Indonesia', level: 'Penutur asli' },
     {
       name: 'Bahasa Inggris',
       level: 'Profesional, formal',
-      note: 'Membaca, menulis, dan berkomunikasi dengan nyaman dalam konteks formal dan teknis; kefasihan percakapan sedang berkembang.',
+      note: 'Saya nyaman membaca, menulis, dan berkomunikasi dalam bahasa Inggris untuk urusan formal dan teknis. Saya masih melatih percakapan sehari-hari.',
     },
   ],
 };

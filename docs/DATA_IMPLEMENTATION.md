@@ -4,7 +4,7 @@ Edit [`en.cv.ts`](../src/i18n/cv/en.cv.ts) and [`id.cv.ts`](../src/i18n/cv/id.cv
 
 ## From CV to page
 
-Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n/index.ts) for the page's content, and `t(locale)` for UI copy. Each project, experience, and credential route generates its localized pages from the matching collection and passes one typed record to the detail template. Derive lists, details, and discovery output from the same records.
+Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n/index.ts) for the page's content, and `t(locale)` for UI copy. Each project, experience, volunteer, and credential route generates its localized pages from the matching collection and passes one typed record to the detail template. Derive lists, details, and discovery output from the same records.
 
 | Collection | Rendering |
 | --- | --- |
@@ -12,17 +12,20 @@ Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n
 | `projects` | [`Projects.astro`](../src/components/organisms/Projects.astro) includes only `isPin: true` in Selected Work, newest first. The [archive](../src/components/templates/ProjectsIndex.astro) includes every project: cards with covers first, then a separate list of rows without covers. Each group is newest first. [`ProjectDetail.astro`](../src/components/templates/ProjectDetail.astro) uses the same record for the summary, evidence, stack, date, and external actions. |
 | `work` | [`Experience.astro`](../src/components/organisms/Experience.astro) uses the CV order. The list shows the organization, position, and period. The [detail](../src/components/templates/ExperienceDetail.astro) adds location, summary, contributions, and `keywords` as the technology stack. An omitted or blank `logo` leaves the reserved box empty. |
 | `skills` | [`Skills.astro`](../src/components/organisms/Skills.astro) presents selected tools found in the localized `skills`, `work`, and `projects` keywords. The showcase is a selection and grouping of those terms. |
-| `certificates` | [Awards and certifications](../src/components/organisms/Certifications.astro) are grouped by `type` and retain their CV order within each group. The [detail](../src/components/templates/CredentialDetail.astro) shows the image, issuer, and available dates or credential ID. Supply `url` only when there is a destination for the action. |
+| `volunteer` | Uses the same list and detail templates as Experience, in CV order. In the list, `organization`, `position`, and the period are shown. The detail adds location, summary, and contributions from `highlights`. Leave `logo` empty until an asset is available; the reserved box appears on both surfaces. |
+| `certificates` | [Awards and certifications](../src/components/organisms/Certifications.astro) uses the same list on home and in the archive. The homepage shows only `isPin: true`; the archive includes every entry. Both display awards first and certifications second, newest by issue date within each group. Entries known only by year follow month-specific entries from that year. The [detail](../src/components/templates/CredentialDetail.astro) shows the image, issuer, and available dates or credential ID. Supply `url` only when there is a destination for the action. |
 
-`volunteer` and `languages` do not have their own homepage sections. Language data is also used in the profile's structured metadata.
+`languages` has no separate homepage section. It is used in the profile's structured metadata.
 
 ## Publishing rules
 
-1. Publish both locale records together. Use the same unique lowercase, hyphenated `slug` for the same project, role, or credential. Preserve existing slugs when names change. The [locale registry](../src/i18n/index.ts) checks uniqueness and matching slug order for all three collections.
-2. Set `isPin` to the same boolean in both project records. Pinning is the only Selected Work membership rule; having a cover is not a requirement. Pin parity is an editorial rule, separate from the slug check.
+1. Publish both locale records together. Use the same unique lowercase, hyphenated `slug` for the same project, work experience, volunteer role, or credential. Preserve existing slugs when names change. The [locale registry](../src/i18n/index.ts) checks uniqueness and matching slug order for all four collections.
+2. Set `isPin` to the same boolean in both locale records for each project and credential. Pinning is the only membership rule for Selected Work and the homepage credential list. Pin parity is an editorial rule, separate from the slug check.
 3. Write the copy for each audience. Keep proper names, tool names, URLs, and credential identifiers intact where appropriate. Translate the meaning, then read each version on its own. State what the product does and what Dendi contributed before listing tools. Keep `cardDescription` short, use `description` for detail, and give `seoDescription` a factual summary that stands alone.
 4. Keep asset paths and optional fields intentional. Store local assets in `public/` and reference them with site paths such as `/projects/keras/1.webp`. The [cover helper](../src/components/molecules/project-cover.ts) uses a project-specific cover index when present, then falls back to the first nonblank image. `cardDescription` falls back to `description`; `detailSummary` is optional. Supply `links.live`, `links.repo`, or `links.playStore` only when real destinations exist. [`projectLinks()`](../src/data/format.ts) filters out blank links.
-5. Keep date precision as supplied. Projects use `YYYY-MM` by default; experience uses month precision and the shared `Present` value for an ongoing role. Credentials can use a year, month, or known full date. Render dates through the locale formatter where possible.
+5. Keep date precision as supplied. Projects use `YYYY-MM` by default; work and volunteer roles use month precision and the shared `Present` value for an ongoing role. Credentials can use a year, month, or known full date. Render dates through the locale formatter where possible.
+
+Do not use em dashes (`U+2014`) in project documentation or public copy in either language. This includes CV entries, interface labels, accessibility text, and generated metadata. Use a period, comma, or colon where it reads naturally, or a plain hyphen (`-`) for a short separator. Check rendered pages and discovery output for the character and its encoded forms.
 
 Example card copy for the same project:
 

@@ -25,7 +25,7 @@ const projects: ProjectsStrings = {
   all: {
     title: 'All projects',
     kicker: (count) => `${count} projects, in full`,
-    seoDescription: "Every project Dendi' Setiawan has shipped — web, mobile, and interactive builds, with screenshots and stack details.",
+    seoDescription: "Web, mobile, and interactive projects by Dendi' Setiawan, with descriptions, technologies used, and screenshots where available.",
     backHome: 'Back to home',
   },
 };

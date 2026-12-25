@@ -1,5 +1,5 @@
 // Type definitions for the portfolio content model.
-// Data lives in src/i18n/cv — this file is types only.
+// This file defines types. Data lives in src/i18n/cv.
 
 export interface Profile {
   network: string;
@@ -17,7 +17,7 @@ export interface Work {
   endDate: string;
   summary: string;
   highlights: string[];
-  keywords: string[]; // stack used in the role — surfaces backend/frontend/API/etc.
+  keywords: string[]; // technologies used in the role
 }
 
 export interface SkillGroup {
@@ -32,7 +32,7 @@ export interface ProjectLinks {
 }
 
 export interface Project {
-  slug: string;       // stable, locale-independent URL id — never derived from name
+  slug: string;       // stable, locale-independent URL ID, independent of the project name
   name: string;
   description: string;
   cardDescription?: string;
@@ -40,7 +40,7 @@ export interface Project {
   screenshotCaption?: string;
   seoDescription: string;
   date: string;
-  role: string;       // ownership signal — recruiters look for this
+  role: string;       // Dendi's responsibility on the project
   keywords: string[];
   links?: ProjectLinks; // any empty/omitted URL is never rendered
   images?: string[];    // paths into /public, e.g. '/projects/bi-booster/01.jpg'
@@ -50,6 +50,7 @@ export interface Project {
 export interface Certificate {
   slug: string; // stable, locale-independent URL id
   type: 'certification' | 'award';
+  isPin: boolean; // true = shown in Awards & certifications on the homepage
   name: string;
   issuer: string;
   date: string;
@@ -62,7 +63,9 @@ export interface Certificate {
 }
 
 export interface Volunteer {
+  slug: string; // stable, locale-independent URL id
   organization: string;
+  logo?: string;
   position: string;
   location: string;
   startDate: string;
@@ -80,7 +83,7 @@ export interface Language {
 export interface CV {
   basics: {
     name: string;
-    siteName: string; // brand/site name for Google Site Name & WebSite schema — distinct from the person's name
+    siteName: string; // the portfolio brand name used in search and WebSite schema
     label: string;
     email: string;
     url: string;

@@ -2,11 +2,18 @@
   :root[data-motion-pending] :is(
     [data-motion="avatar-entrance"],
     [data-motion="intro"],
+    [data-motion="detail-intro"],
     [data-motion="social-item"],
     [data-motion="selected-work"] [data-motion="section-heading"],
     [data-motion="selected-work"] li:first-child > [data-motion="project"]:not(:focus-within) > div
   ):not(:focus-within) {
     opacity: 0;
+  }
+
+  @media (min-width: 640px) {
+    :root[data-motion-pending] [data-motion="selected-work"] li:nth-child(2) > [data-motion="project"]:not(:focus-within) > div {
+      opacity: 0;
+    }
   }
 }
 

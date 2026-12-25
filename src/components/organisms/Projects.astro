@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import ProjectGrid from '../molecules/ProjectGrid.astro';
+import SectionHeading from '../molecules/SectionHeading.astro';
 import { getCV, resolveLocale } from '../../i18n';
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -10,46 +11,22 @@ const projects = getCV(locale).projects
 ---
 
 <section data-motion="selected-work" aria-labelledby="projects-title">
-  <header class="work-heading">
-    <h2 class="section-title" id="projects-title" data-motion="section-heading">{locale === 'id' ? 'Karya pilihan' : 'Selected work'}</h2>
-    <a data-motion="link" href={getRelativeLocaleUrl(locale, '/projects')}>
-      <span data-motion="link-text">{locale === 'id' ? 'Lihat arsip' : 'View archive'}</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-  </header>
+  <SectionHeading
+    id="projects-title"
+    title={locale === 'id' ? 'Karya pilihan' : 'Selected work'}
+    href={getRelativeLocaleUrl(locale, '/projects')}
+    label={locale === 'id' ? 'Lihat arsip' : 'View archive'}
+  />
   <ProjectGrid projects={projects} />
 </section>
 
 <style>
-  .work-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 12px;
-    margin-block-end: 32px;
+  section {
+    display: grid;
+    gap: 32px;
   }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-block-size: 44px;
-    color: var(--muted);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    text-underline-offset: 0.2em;
-  }
-
-  svg { flex: none; }
-  a:hover { color: var(--ink); }
-  :global(:root:not([data-motion-active])) a:hover { text-decoration: underline; }
 
   @media (max-width: 639px) {
-    .work-heading { margin-block-end: 24px; }
+    section { gap: 24px; }
   }
 </style>

@@ -11,9 +11,9 @@ export const cv: CV = {
     url: 'https://dendikcreation.dev',
     cvUrl: 'https://drive.google.com/file/d/1IC-G5b8WJTjGduhHqbUdW04bh5lSSKqL/view?usp=sharing',
     summary:
-      'Fullstack developer with four years of experience building web and mobile products. Works across database design, APIs, user interfaces, and deployment with Laravel, Go, Node.js, Vue, Next.js, Astro, and Flutter. Experience includes business systems, public-service applications, and interactive learning products.',
+      "I've spent four years building web and mobile apps, including business tools, public service apps, and interactive learning projects. I work across databases, APIs, interfaces, and deployment. My toolkit includes Laravel, Go, Node.js, Vue, Next.js, Astro, and Flutter.",
     seoDescription:
-      "Dendi' Setiawan is a fullstack developer in Indonesia with experience building web and mobile products.",
+      "Dendi' Setiawan is a fullstack developer who builds web and mobile apps in Indonesia.",
     location: { city: 'Kudus', countryCode: 'ID', region: 'Central Java' },
     profiles: [
       { network: 'GitHub', username: 'dendik-creation', url: 'https://github.com/dendik-creation' },
@@ -31,12 +31,12 @@ export const cv: CV = {
     location: 'Central Java, Indonesia',
     startDate: '2026-03',
     endDate: 'Present',
-    summary: 'Lead core system architecture, SaaS platform development, and DevOps infrastructure for an automated website builder for Indonesian SMEs.',
+    summary: 'I lead development of a SaaS platform that automates website creation for small and midsize businesses in Indonesia. I look after the core architecture and DevOps.',
     highlights: [
-    'Designed the core architecture with Next.js, TypeScript, Prisma, PostgreSQL, Redis, and BullMQ for structured, asynchronous website generation.',
-    'Built a DeepSeek API workflow that turns structured business profiles into publishable static websites.',
-    'Manage Docker- and Caddy-based deployment infrastructure, including domain configuration, reverse proxy, and Cloudflare integration.',
-    'Set up Redis and BullMQ jobs to run website-generation workflows.'
+    'Designed the core system so websites can be generated in structured background jobs. It uses Next.js, TypeScript, Prisma, PostgreSQL, Redis, and BullMQ.',
+    'Used the DeepSeek API to turn structured business profiles into static sites ready to publish.',
+    'Manage deployments with Docker and Caddy, including domain setup, reverse proxying, and Cloudflare.',
+    'Set up Redis and BullMQ to run the jobs that generate websites.'
     ],
     keywords: [
     'Next.js',
@@ -60,10 +60,10 @@ export const cv: CV = {
       location: 'Remote',
       startDate: '2025-07',
       endDate: 'Present',
-      summary: 'Develop and release web and mobile applications for clients, from backend services and user interfaces through deployment.',
+      summary: 'I build and ship web and mobile apps for clients. I work on the backend, the screens people use, and deployment.',
       highlights: [
-        'Design database schemas, build REST APIs, and create responsive interfaces for client applications.',
-        'Deploy fullstack applications with Node.js, Go, and web technologies suited to each project.'
+        'Design database schemas and build REST APIs. On the frontend, I build interfaces that adapt to different screen sizes.',
+        'Deploy fullstack apps with Node.js, Go, or other web tools that fit the project.'
       ],
       keywords: ['Laravel', 'Go', 'Node.js', 'React', 'Vue', 'Flutter', 'Docker', 'Next.js']
     },
@@ -76,11 +76,11 @@ export const cv: CV = {
       startDate: '2024-07',
       endDate: '2025-07',
       summary:
-        'Built business software for product marketing and charitable-fund distribution through WhatsApp Business.',
+        'I built tools for marketing products and distributing charitable funds through WhatsApp Business.',
       highlights: [
-        'Delivered template customizations and integrations with Meta WhatsApp API, Biteship, and JNE for ordering and shipping.',
-        'Built a broadcast workflow that connects customers with sellers through WhatsApp.',
-        'Handled data models, REST APIs, third-party integrations, and interfaces for operators.',
+        "Customized templates and connected Meta's WhatsApp API, Biteship, and JNE to handle orders and shipping.",
+        'Built a WhatsApp broadcast flow that connects customers with sellers.',
+        'Worked on data models, REST APIs, integrations with external services, and the screens operators use.',
       ],
       keywords: ['Laravel', 'PHP', 'Vue', 'Meta WhatsApp API', 'Biteship', 'JNE Shipping API'],
     },
@@ -92,10 +92,10 @@ export const cv: CV = {
       location: 'Central Java, Indonesia',
       startDate: '2024-02',
       endDate: '2024-05',
-      summary: 'Developed business applications that work alongside existing systems.',
+      summary: "I built business apps that worked alongside the company's existing systems.",
       highlights: [
-        'Built an employee data-management application with PowerBuilder and Oracle, including direct database administration.',
-        'Developed an internal quality-audit system with Laravel and React for conducting and summarizing audits by user.',
+        'Built a PowerBuilder app for employee records and administered its Oracle database.',
+        'Built an internal quality audit system with Laravel and React to run audits and summarize results by user.',
       ],
       keywords: ['Laravel', 'React', 'Oracle', 'PowerBuilder', 'MySQL'],
     },
@@ -107,9 +107,9 @@ export const cv: CV = {
       location: 'Central Java, Indonesia',
       startDate: '2023-06',
       endDate: '2023-08',
-      summary: 'Developed web applications for business use.',
+      summary: 'I worked on web apps for the business, including Pilih Dhewe, a voting app.',
       highlights: [
-        'Built the Pilih Dhewe voting application with a REST API integration.',
+        'Built Pilih Dhewe and connected it to a REST API.',
         'Worked on the database schema, backend API, and administrative panel.',
       ],
       keywords: ['Laravel', 'PHP', 'MySQL', 'REST API'],
@@ -117,29 +117,33 @@ export const cv: CV = {
   ],
   volunteer: [
     {
+      slug: 'muria-computer-club',
       organization: 'Muria Computer Club',
+      logo: '',
       position: 'Educator / Competition Judge',
       location: 'Kudus, Indonesia',
       startDate: '2025-05',
       endDate: 'Present',
-      summary: 'Teach and mentor members in practical web development.',
+      summary: 'I teach web development and help club members learn by building things.',
       highlights: [
         'Run Laravel training sessions.',
-        'Guide members through hands-on development workflows and software architecture.',
-        'Serve as a judge for the "Vibe Coding" competition, where first-year university students develop projects with Google AI Studio.'
+        'Help members practice development workflows and work out how to structure their apps.',
+        'Judge "Vibe Coding," a competition where first-year university students build projects with Google AI Studio.'
       ]
     },
     {
-    organization: 'Pemburu Lomba Skadaku',
-    position: 'Competition Participant',
-    location: 'Kudus, Indonesia',
-    startDate: '2023-02',
-    endDate: '2024-07',
-    summary: 'Took part in technology competitions to develop technical and industry experience.',
-    highlights: [
-    'Joined technology competitions relevant to industry practices.',
-    'Shared competition experience and knowledge with peers.'
-    ]
+      slug: 'pemburu-lomba-skadaku',
+      organization: 'Pemburu Lomba Skadaku',
+      logo: '',
+      position: 'Competition Participant',
+      location: 'Kudus, Indonesia',
+      startDate: '2023-02',
+      endDate: '2024-07',
+      summary: 'I entered technology competitions to sharpen my skills and learn how people work in the industry.',
+      highlights: [
+        'Competed in events that drew on industry practices.',
+        'Shared what I learned from the competitions with peers.'
+      ]
     }
   ],
   skills: [
@@ -155,11 +159,11 @@ export const cv: CV = {
       slug: 'get-the-matrix',
       isPin: false,
       name: 'Get The Matrix',
-      cardDescription: 'Interactive matrix lessons for web and mobile.',
+      cardDescription: 'Short, interactive matrix exercises for web and mobile.',
       description:
-        'A three-person learning project that turns matrix lessons into short interactive exercises for web and mobile.',
+        'Our team of three turned matrix lessons into short exercises you can work through on the web or on a mobile device.',
       seoDescription:
-        'Get The Matrix is a math-learning game for web and mobile, built in Construct 3 by a three-person team.',
+        'Get The Matrix is a web and mobile game for learning matrices. Our team of three built it with Construct 3.',
       date: '2022-11',
       role: 'Game Programmer',
       images: [
@@ -174,13 +178,13 @@ export const cv: CV = {
       slug: 'gamelaneka',
       isPin: false,
       name: 'Gamelaneka',
-      cardDescription: 'Explore and hear Javanese gamelan.',
-      detailSummary: 'An interactive introduction to the instruments and sounds of Javanese gamelan.',
-      screenshotCaption: 'The instrument library lets learners listen to and explore each instrument.',
+      cardDescription: 'Listen to the instruments of Javanese gamelan.',
+      detailSummary: 'Get to know Javanese gamelan by listening to its instruments.',
+      screenshotCaption: 'Choose an instrument in the library to hear how it sounds.',
       description:
-        'Learners can listen to the bonang, demung, and gambang and read about the history of Javanese gamelan. A matching exercise helps them recognize the instruments by sight.',
+        'Listen to the bonang, demung, and gambang, then read about the history of Javanese gamelan. Try the matching exercise to see which instruments you can recognize by sight.',
       seoDescription:
-        'Gamelaneka is an interactive learning app introducing Javanese gamelan with instrument audio and historical material.',
+        'Listen to Javanese gamelan instruments in Gamelaneka. Read about gamelan history and try a matching exercise.',
       date: '2023-11',
       role: 'Design & Interactive Build',
       keywords: ['Construct 3', 'Figma', 'Adobe Illustrator', 'Interactive Audio', 'Multimedia Learning'],
@@ -196,11 +200,11 @@ export const cv: CV = {
       slug: 'audit-mutu-internal-system',
       isPin: false,
       name: 'Audit Mutu Internal System',
-      cardDescription: 'A web app for running and reviewing per-user audits.',
+      cardDescription: 'Run internal audits and review results by user.',
       description:
-        'An internal quality-audit system for conducting per-user audits and reviewing results, built with Laravel, React, Oracle, and REST APIs.',
+        'I built this internal quality audit system with Laravel, React, Oracle, and REST APIs. It lets users run audits and review results by user.',
       seoDescription:
-        'Audit Mutu Internal System is a Laravel and React application for conducting user-level internal quality audits.',
+        'Audit Mutu Internal System is a Laravel and React app for running internal quality audits and reviewing results by user.',
       date: '2024-05',
       role: 'Fullstack, Laravel + React',
       keywords: [
@@ -215,11 +219,11 @@ export const cv: CV = {
       slug: 'family-care-stunting',
       isPin: false,
       name: 'Family Care Stunting',
-      cardDescription: 'A stunting assessment and family learning app.',
+      cardDescription: 'Stunting assessments and learning resources for families.',
       description:
-        'A public-health app for recording and assessing stunting-related data, with digital learning modules for families.',
+        'The app helps users record data and make stunting assessments. It also gives families digital learning modules they can work through.',
       seoDescription:
-        'Family Care Stunting is a Flutter and Laravel public-health app for recording assessments and sharing learning modules.',
+        'Family Care Stunting is a public health app built with Flutter and Laravel. Record stunting assessments and share learning modules with families.',
       date: '2024-09',
       role: 'Solo Fullstack, mobile + backend',
       keywords: ['Laravel', 'MySQL', 'PHP', 'Flutter', 'Public Health Tracking'],
@@ -235,11 +239,11 @@ export const cv: CV = {
       slug: 'tree-smart-coach',
       isPin: true,
       name: 'Tree Smart Coach',
-      cardDescription: 'School monitoring for madrasah supervisors.',
+      cardDescription: 'Track reviews and follow-ups at madrasahs.',
       description:
-        'A monitoring system for Kemenag Kudus that lets madrasah supervisors record reviews and follow up on school data.',
+        'I built Tree Smart Coach for Kemenag Kudus. It gives madrasah supervisors a place to record reviews and follow up on school data.',
       seoDescription:
-        'Tree Smart Coach is a Laravel and Flutter monitoring system for madrasah supervision at Kemenag Kudus.',
+        'Tree Smart Coach helps Kemenag Kudus supervise madrasahs. Supervisors can record reviews and follow up in an app built with Laravel and Flutter.',
       date: '2024-10',
       role: 'Solo Fullstack, Laravel API + Flutter app',
       keywords: ['Laravel', 'MySQL', 'PHP', 'Flutter', 'FCM', 'Pusher', 'Digital Reporting'],
@@ -257,9 +261,9 @@ export const cv: CV = {
       name: 'SNUMAKU PKWU',
       cardDescription: 'Entrepreneurship lessons for vocational students.',
       description:
-        'A Google Play learning app for vocational entrepreneurship classes, covering planning, validation, production, and marketing.',
+        'This app is for vocational entrepreneurship classes. Students work through planning and validation before moving on to production and marketing. It is available on Google Play.',
       seoDescription:
-        'SNUMAKU PKWU is a Google Play learning app for vocational entrepreneurship lessons, built with Godot.',
+        'SNUMAKU PKWU teaches entrepreneurship to vocational students. Built with Godot, the app is available on Google Play.',
       date: '2025-12',
       role: 'Lead Interactive Developer',
       keywords: ['Godot', 'Figma', 'UI/UX Design', 'Interactive Multimedia'],
@@ -275,13 +279,13 @@ export const cv: CV = {
       slug: 'keras',
       isPin: true,
       name: 'KeRaS.',
-      cardDescription: 'Course scheduler for students.',
-      detailSummary: 'A course scheduler for planning a semester before registration opens.',
-      screenshotCaption: 'The course list and the weekly timetable in the same workspace.',
+      cardDescription: 'Plan your course schedule before registration opens.',
+      detailSummary: 'Put together your weekly timetable before course registration opens.',
+      screenshotCaption: 'The course list sits next to the weekly timetable.',
       description:
-        'Students browse course sections and lay them out on a weekly timetable before submitting registration requests. KeRaS is an open-source progressive web app that reads course data from the campus portal and runs without an application database.',
+        "Students can browse course sections and see how they fit into a weekly timetable before submitting registration requests. KeRaS is an open-source PWA. It reads course data from the campus portal and doesn't need its own database.",
       seoDescription:
-        'KeRaS is an open-source PWA for course registration, with portal scraping and no application database.',
+        'KeRaS helps students plan course schedules. The open-source PWA scrapes course data from the campus portal and runs without its own database.',
       date: '2026-01',
       role: 'Creator & Lead Engineer',
       keywords: [
@@ -307,12 +311,12 @@ export const cv: CV = {
       isPin: true,
       name: 'Bi Booster',
       cardDescription: 'Website builder for small businesses.',
-      detailSummary: 'A website builder for small businesses in Indonesia.',
-      screenshotCaption: 'The editor shows the generated site alongside its layout controls.',
+      detailSummary: 'Bi Booster helps small businesses in Indonesia build a website from a business profile.',
+      screenshotCaption: 'The editor puts the generated site next to its layout controls.',
       description:
-        'The site builder starts with a structured business profile and uses an LLM to generate a static website in stages. I designed the core system and worked on the generation pipeline, job orchestration, and deployment infrastructure.',
+        'The builder takes a structured business profile and uses an LLM to generate a static website in stages. I designed the core system and worked on how it generates sites, coordinates background jobs, and handles deployment.',
       seoDescription:
-        'Bi Booster is a SaaS website builder for Indonesian small businesses, using structured business profiles and an LLM workflow.',
+        'Bi Booster is a SaaS website builder for Indonesian small businesses. It uses an LLM to turn structured profiles into static sites.',
       date: '2026-03',
       role: 'Core Systems & DevOps Architect',
       keywords: [
@@ -341,9 +345,9 @@ export const cv: CV = {
        "slug": "anatoquest",
        "isPin": false,
        "name": "AnatoQuest - Human Body Explorer",
-       "cardDescription": "An anatomy and physiology game for vocational healthcare students.",
-       "description": "A web-based educational game designed to help Grade 10 vocational healthcare students learn anatomy, physiology, and the relationship between body structures and their functions. Students can enjoy an experience that combines organ exploration, physiological visualization, case studies, interactive activities, quizzes, and immediate feedback.",
-       "seoDescription": "AnatoQuest is a web-based anatomy and physiology learning game featuring interactive activities, case studies, and organ visualizations for vocational healthcare students.",
+       "cardDescription": "A browser game about anatomy and how the body works.",
+       "description": "In this browser game, Grade 10 vocational healthcare students explore organs and see how they work. Case studies and interactive activities help students connect each body part's structure with what it does. Quizzes give feedback right away.",
+       "seoDescription": "AnatoQuest helps vocational healthcare students learn anatomy and physiology through organ visuals, case studies, and interactive activities.",
        "date": '2026-09',
        "role": "Solo Game Design & Developer",
         "images": [
@@ -367,10 +371,10 @@ export const cv: CV = {
        "isPin": false,
        "name": "E-DrawLab - Electronics CAD Design",
        "cardDescription": "Virtual lab for circuit and PCB design.",
-       "detailSummary": "A virtual lab for learning how a circuit becomes a physical board.",
-       "screenshotCaption": "Adjusting board dimensions and clearance in the enclosure simulator.",
-       "description": "An interactive virtual-lab concept for learning electronics technical drawing and CAD design. The learning experience is organized into three connected stages: building a circuit schematic, designing PCB traces, and checking a 3D enclosure against the design.",
-       "seoDescription": "E-DrawLab is a virtual-lab project for electronics CAD education, connecting schematic design, PCB routing, and enclosure modeling through interactive simulations and immediate feedback.",
+       "detailSummary": "Follow a circuit from its schematic to a board layout in a virtual lab.",
+       "screenshotCaption": "Set the board dimensions and check the clearance in the enclosure simulator.",
+       "description": "This virtual lab concept teaches electronics drawing and CAD in three steps. Start with a circuit schematic, route the traces on a PCB, then check how the board fits in a 3D enclosure model.",
+       "seoDescription": "E-DrawLab is a virtual electronics CAD lab for building schematics, routing PCB traces, and checking 3D enclosures with immediate feedback.",
        "date": '2026-07',
        "role": "Game Developer",
         "images": [
@@ -391,9 +395,9 @@ export const cv: CV = {
        "slug": "sterilab",
        "isPin": false,
        "name": "SteriLab",
-       "cardDescription": "A virtual lab for practising food microbiology.",
-       "description": "A web-based virtual laboratory for Grade 10 vocational students in agribusiness and agricultural product processing. Learners take on the role of food microbiology analysts, practise laboratory procedures through interactive stages, review simulated evidence, and make an evidence-based decision.",
-       "seoDescription": "SteriLab is an interactive virtual lab for learning food microbiology, aseptic technique, laboratory safety, and laboratory waste management.",
+       "cardDescription": "Practice food microbiology in a virtual lab.",
+       "description": "Grade 10 vocational students in agribusiness and agricultural product processing play the role of food microbiology analysts. In this online lab, they work through simulated procedures, review the evidence, and decide what to do based on what they find.",
+       "seoDescription": "SteriLab is a virtual lab for food microbiology where students practice aseptic technique and learn about lab safety and waste handling.",
        "date": '2026-08',
        "role": 'Game Developer',
         "images": [
@@ -412,23 +416,23 @@ export const cv: CV = {
      }
   ],
   certificates: [
-    { slug: 'aws-club-competition', type: 'award', name: '1st Place, AWS Club Competition', issuer: 'Central Java', date: '2023-11', detailSummary: 'First place for a school website project in Central Java.', summary: 'Built a school-profile website for activities and administration with WordPress, then converted it to a static site using a WordPress plugin.', image: '/static/certifications/awards/1st_aws_project.webp' },
-    { slug: 'lks-web-technologies', type: 'award', name: '3rd Place, LKS Web Technologies', issuer: 'Batang City', date: '2023-05', detailSummary: 'Third place in the Central Java provincial student competition.', summary: 'Provincial web technologies competition involving native HTML5, CSS, JavaScript, and PHP tasks, a Plants vs. Zombies clone, and a Laravel and Vue job-seeker REST API.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
-    { slug: 'aws-cloud-gen-ai', type: 'certification', name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026-04-16', endDate: '2029-04-16', detailSummary: 'Dicoding course completion in AWS cloud and generative AI fundamentals.', summary: 'AWS Cloud fundamentals and generative-AI prompt engineering.', credentialId: '53XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
-    { slug: 'spec-driven-development-kiro', type: 'certification', name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026-04-13', endDate: '2029-04-13', detailSummary: 'Dicoding course completion in specification-driven backend development.', summary: 'Spec-driven backend API design and documentation with modern development tools.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
-    { slug: 'microsoft-office-specialist-excel', type: 'certification', name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Advanced spreadsheet modeling and data analysis.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
-    { slug: 'junior-web-programmer', type: 'certification', name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'National certification in database administration with the Django framework.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
-    { slug: 'aws-cloud-practitioner-essentials', type: 'certification', name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Core AWS services, pricing, and the shared-responsibility model.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
-    { slug: 'aws-technical-essentials', type: 'certification', name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Hands-on work with EC2, VPC, and DynamoDB for compute, networking, and managed data storage.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
-    { slug: 'architecting-on-aws', type: 'certification', name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'AWS architecture patterns for designing and troubleshooting cloud solutions.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
-    { slug: 'certificate-of-laziness', type: 'certification', name: 'Certificate of Laziness', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'Recognition for maintaining Facebook activity during critical work periods instead of completing assigned work.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
+    { slug: 'aws-club-competition', type: 'award', isPin: true, name: '1st Place, AWS Club Competition', issuer: 'Central Java', date: '2023-11', detailSummary: 'First place for a school website project in Central Java.', summary: 'I built a school profile site in WordPress for activities and administration, then used a plugin to make the site static.', image: '/static/certifications/awards/1st_aws_project.webp' },
+    { slug: 'lks-web-technologies', type: 'award', isPin: true, name: '3rd Place, LKS Web Technologies', issuer: 'Batang City', date: '2023-05', detailSummary: 'Third place in the Central Java provincial student competition.', summary: 'The provincial competition included tasks with plain HTML5, CSS, JavaScript, and PHP. It also covered a Plants vs. Zombies clone and a REST API for job seekers built with Laravel and Vue.', image: '/static/certifications/awards/3rd_province_web_tech.webp' },
+    { slug: 'aws-cloud-gen-ai', type: 'certification', isPin: true, name: 'Belajar Dasar Cloud dan Gen AI di AWS', issuer: 'Dicoding', date: '2026-04-16', endDate: '2029-04-16', detailSummary: 'Completed a Dicoding course on AWS Cloud and generative AI basics.', summary: 'The course covered AWS Cloud fundamentals and how to write prompts for generative AI.', credentialId: '53XE1QNMVZRN', url: 'https://www.dicoding.com/certificates/53XE1QNMVZRN', image: '/static/certifications/certificate/dicoding_cloud_gen_ai.webp' },
+    { slug: 'spec-driven-development-kiro', type: 'certification', isPin: true, name: 'Spec-Driven Development dengan Kiro', issuer: 'Dicoding', date: '2026-04-13', endDate: '2029-04-13', detailSummary: 'Completed a Dicoding course on building backends from a specification.', summary: 'The course covered how to start from a spec, then use development tools to design and document backend APIs.', credentialId: 'GRX5WOM4KZ0M', url: 'https://www.dicoding.com/certificates/GRX5WOM4KZ0M', image: '/static/certifications/certificate/dicoding_kiro_sdd.webp' },
+    { slug: 'microsoft-office-specialist-excel', type: 'certification', isPin: true, name: 'Microsoft Office Specialist - Excel 2019', issuer: 'Microsoft', date: '2026', summary: 'Advanced spreadsheet modeling and data analysis.', credentialId: 'wNMEx-2FNW', url: 'https://www.certiport.com/portal/pages/credentialverification.aspx', image: '/static/certifications/certificate/microsoft_office_specialsit.webp' },
+    { slug: 'junior-web-programmer', type: 'certification', isPin: true, name: 'Junior Web Programmer (BNSP)', issuer: 'LSP Teknologi Digital', date: '2023-11', endDate: '2026-11', summary: 'National certification covering database administration with Django.', credentialId: '11843220', url: 'https://drive.google.com/file/d/1YCEHNxRW3Ozu3bG5S3soIc36eec1U09N/view', image: '/static/certifications/certificate/lsp_juniorweb.webp' },
+    { slug: 'aws-cloud-practitioner-essentials', type: 'certification', isPin: false, name: 'AWS Cloud Practitioner Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'The basics of AWS services and pricing, including what AWS manages and what customers are responsible for.', credentialId: '', url: 'https://drive.google.com/file/d/1kmqZlREcC-7_XKkVaYcYs3e3anfZKHgw/view?usp=sharing', image: '/static/certifications/certificate/aws_cloud_practitioner_essentials.webp' },
+    { slug: 'aws-technical-essentials', type: 'certification', isPin: false, name: 'AWS Technical Essentials', issuer: 'AWS Training', date: '2023-06', summary: 'Hands-on practice with EC2 for compute, VPC for networking, and DynamoDB for managed data storage.', credentialId: '', url: 'https://drive.google.com/file/d/1DPSi0J1MBvLrQ0gFh8OZwuhHBeR0Gs7H/view?usp=sharing', image: '/static/certifications/certificate/aws_technical_essentials.webp' },
+    { slug: 'architecting-on-aws', type: 'certification', isPin: false, name: 'Architecting on AWS', issuer: 'AWS Training', date: '2023-06', summary: 'How to use AWS architecture patterns to design cloud systems and figure out what to check when they break.', credentialId: '', url: 'https://drive.google.com/file/d/1_AzOVgRNSHhYFN_Hrnxm8Be1X5wKlBHA/view?usp=sharing', image: '/static/certifications/certificate/aws_architecting.webp' },
+    { slug: 'certificate-of-laziness', type: 'certification', isPin: false, name: 'Certificate of Laziness', issuer: 'Ingin Menjadi Programmer Handal Namun Enggan Ngoding', date: '2025-07', summary: 'For staying active on Facebook when I was supposed to be getting important work done.', image: '/static/certifications/certificate/imphnen_lazy.webp' },
   ],
   languages: [
     { name: 'Indonesian', level: 'Native' },
     {
       name: 'English',
       level: 'Professional, formal',
-      note: 'Reads, writes, and communicates comfortably in formal and technical contexts; conversational fluency developing.',
+      note: "I'm comfortable reading, writing, and communicating in English in formal and technical settings. I'm still building fluency in everyday conversation.",
     },
   ],
 };

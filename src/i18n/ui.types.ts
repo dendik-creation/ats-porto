@@ -1,5 +1,4 @@
-// Shared shape every locale's UI-string bundle must satisfy — a missing
-// translation is a TypeScript error, not a silent English fallback.
+// Each locale's UI bundle must have the same shape. A missing translation is a TypeScript error.
 
 export interface NavStrings {
   label: string;
@@ -52,9 +51,20 @@ export interface ExperienceStrings {
 
 export interface VolunteerStrings {
   currentAria: string;
+  back: string;
+  details: string;
 }
 
 export interface CertificationsStrings {
+  list: {
+    title: string;
+    awards: string;
+    certifications: string;
+    viewAll: string;
+    backHome: string;
+    backToArchive: string;
+    seoDescription: string;
+  };
   credentialIdLabel: string;
   verifyCredential: string;
   typeCertification: string;

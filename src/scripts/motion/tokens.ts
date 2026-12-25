@@ -30,6 +30,7 @@ export const ease = {
 export const scale = { avatarInitial: 0.90, avatarHover: 1.04, previewInitial: 1.035, previewHover: 1.025, pressed: 0.98, mobilePreview: 1.015, themeIcon: 0.75 } as const;
 export const rotation = { themeIcon: 30 } as const;
 export const at = { intro: 0.10, social: 0.30, heading: 0.45, project: 0.55, projectTitle: 0.40, projectDescription: 0.48 } as const;
+export const revealFraction = 0.5;
 
 export const finePointer = '(hover: hover) and (pointer: fine)';
 export const desktopPointer = `(min-width: 1024px) and ${finePointer}`;

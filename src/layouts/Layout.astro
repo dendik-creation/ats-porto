@@ -10,9 +10,10 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  motionEntrance?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, motionEntrance = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const isIndonesian = locale === 'id';
 const alternateLocale = isIndonesian ? 'en' : 'id';
@@ -29,7 +30,7 @@ const languagePath = noindex
 ---
 
 <!doctype html>
-<html lang={locale} data-motion-home={isHome || undefined}>
+<html lang={locale} data-motion-entrance={isHome || motionEntrance || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,7 +50,7 @@ const languagePath = noindex
       } catch {}
       const motionRoot = document.documentElement;
       const navigation = performance.getEntriesByType('navigation')[0];
-      if (motionRoot.hasAttribute('data-motion-home') && !location.hash
+      if (motionRoot.hasAttribute('data-motion-entrance') && !location.hash
         && navigation?.type !== 'back_forward' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         motionRoot.setAttribute('data-motion-pending', '');
         const finish = () => {
@@ -81,7 +82,7 @@ const languagePath = noindex
         <div class="footer-meta">
           <small>© {new Date().getUTCFullYear()} {basics.name}</small>
           <div class="footer-controls">
-            <a class="language-switch" href={languagePath} hreflang={alternateLocale} aria-label={isIndonesian ? 'EN — Ganti ke bahasa Inggris' : 'ID — Switch to Indonesian'}>
+            <a class="language-switch" href={languagePath} hreflang={alternateLocale} aria-label={isIndonesian ? 'EN: Ganti ke bahasa Inggris' : 'ID: Switch to Indonesian'}>
               {alternateLocale.toUpperCase()}
             </a>
             <button type="button" data-theme-toggle data-motion="theme-toggle" aria-label={ui.nav.darkMode} hidden>

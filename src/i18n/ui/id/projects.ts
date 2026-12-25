@@ -25,7 +25,7 @@ const projects: ProjectsStrings = {
   all: {
     title: 'Semua proyek',
     kicker: (count) => `${count} proyek, lengkap`,
-    seoDescription: "Semua proyek yang telah dirilis Dendi' Setiawan — build web, mobile, dan interaktif, lengkap dengan tangkapan layar dan detail teknologi.",
+    seoDescription: "Arsip proyek web, mobile, dan interaktif Dendi' Setiawan. Lihat deskripsi, teknologi yang digunakan, dan tangkapan layar jika tersedia.",
     backHome: 'Kembali ke beranda',
   },
 };

@@ -1,8 +1,8 @@
 ---
 import { getCV, t, type Locale } from '../../i18n';
 import type { Certificate } from '../../data/cv';
-import { credentialHref } from '../../i18n/credentials';
-import { experienceHref } from '../../i18n/experience';
+import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
+import { experienceHref, volunteerHref } from '../../i18n/experience';
 import { groupProjectsForArchive } from '../molecules/project-cover';
 import { pagePath, projectPath, rssPath, rssTitle } from './discovery';
 
@@ -28,16 +28,19 @@ const enUrl = absolute(barePath);
 const idUrl = absolute(pagePath('id', barePath));
 const home = barePath === '/';
 const projectsIndex = barePath === '/projects/';
+const credentialsIndex = barePath === credentialsHref('en');
 const project = cv.projects.find(({ slug }) => projectPath('en', slug) === barePath);
 const credential = certificates.find(({ slug }) => credentialHref('en', slug) === barePath);
 const experience = cv.work.find(({ slug }) => experienceHref('en', slug) === barePath);
-const hasTranslations = home || projectsIndex || Boolean(project || credential || experience);
+const volunteer = cv.volunteer.find(({ slug }) => volunteerHref('en', slug) === barePath);
+const role = experience ?? volunteer;
+const hasTranslations = home || projectsIndex || credentialsIndex || Boolean(project || credential || role);
 
 const defaultImage = '/og.webp';
 const socialImagePath = project?.images?.[0] ?? credential?.image ?? defaultImage;
 const socialImage = absolute(socialImagePath);
 const imageAlt = socialImagePath === defaultImage
-  ? `${basics.name} — ${basics.label}`
+  ? `${basics.name}, ${basics.label}`
   : project
     ? ui.projects.screenshotAlt(project.name, 1, project.images?.length ?? 1)
     : credential?.name;
@@ -73,6 +76,7 @@ const credentialSchema = (entry: Certificate) => {
 
 let schema;
 if (home) {
+  const pinnedCredentials = certificates.filter(({ isPin }) => isPin === true);
   schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -102,27 +106,28 @@ if (home) {
           sameAs: basics.profiles.map(({ url }) => url),
           knowsAbout: [...new Set(cv.skills.flatMap(({ keywords }) => keywords))],
           knowsLanguage: cv.languages.map(({ name }) => name),
-          hasCredential: certificates.filter(({ type }) => type === 'certification').map(credentialSchema),
-          award: certificates.filter(({ type }) => type === 'award').map(({ name, issuer }) => `${name} — ${issuer}`),
+          hasCredential: pinnedCredentials.filter(({ type }) => type === 'certification').map(credentialSchema),
+          award: pinnedCredentials.filter(({ type }) => type === 'award').map(({ name, issuer }) => `${name} (${issuer})`),
         },
       },
     ],
   };
-} else if (projectsIndex) {
-  const { cards, rows } = groupProjectsForArchive(cv.projects);
-  const projects = [...cards, ...rows];
+} else if (projectsIndex || credentialsIndex) {
+  const groups = projectsIndex ? groupProjectsForArchive(cv.projects) : groupCredentials(certificates);
+  const items = Object.values(groups).flat();
+  const itemHref = projectsIndex ? projectPath : credentialHref;
   schema = {
     '@context': 'https://schema.org',
     ...schemaPage,
     '@type': 'CollectionPage',
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: projects.length,
-      itemListElement: projects.map(({ slug, name }, index) => ({
+      numberOfItems: items.length,
+      itemListElement: items.map(({ slug, name }, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         name,
-        url: absolute(projectPath(locale, slug)),
+        url: absolute(itemHref(locale, slug)),
       })),
     },
   };
@@ -144,19 +149,19 @@ if (home) {
       contributor: person,
     },
   };
-} else if (experience) {
+} else if (role) {
   schema = {
     '@context': 'https://schema.org',
     ...schemaPage,
     '@type': 'WebPage',
     about: person,
-    keywords: experience.keywords,
+    keywords: experience?.keywords,
     mainEntity: {
       '@id': `${canonical}#role`,
       '@type': 'Role',
-      name: `${experience.position} · ${experience.name}`,
-      roleName: experience.position,
-      description: experience.summary,
+      name: `${role.position} · ${'organization' in role ? role.organization : role.name}`,
+      roleName: role.position,
+      description: role.summary,
     },
   };
 } else if (credential) {
@@ -168,7 +173,7 @@ if (home) {
       '@type': 'ImageObject',
       contentUrl: absolute(credential.image),
     },
-    about: credential.type === 'award' ? { ...person, award: `${credential.name} — ${credential.issuer}` } : person,
+    about: credential.type === 'award' ? { ...person, award: `${credential.name} (${credential.issuer})` } : person,
     mainEntity: credential.type === 'certification' ? credentialSchema(credential) : undefined,
   };
 }

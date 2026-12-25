@@ -4,11 +4,11 @@ Use the [FigCraft portfolio file](../.design/dendik-creation-portfolio.figcraft)
 
 ## Reading flow
 
-The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Awards & certifications, footer. Keep the introduction short; let the work and its evidence carry the page.
+The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Volunteer, Awards & certifications, footer. Keep the introduction short; let the work and its evidence carry the page.
 
 Keep site navigation in the footer with Visitors, the localized RSS feed, and `llms.txt`. Place the EN/ID link beside the theme toggle. The language switch leads to the equivalent page. Contact links belong in the introduction and detail actions next to the content they refer to.
 
-Project cards and compact rows open the localized project detail. Pinned project details lead back to Selected Work; other project details lead back to the archive. Experience and credential details lead back to their sections on the localized homepage. In the Experience list, only the organization name links to the detail; the job title, dates, and logo stay outside the link.
+Project cards and compact rows open the localized project detail. Pinned project and credential details lead back to their homepage sections; other entries lead back to their archives. Experience and Volunteer detail pages lead back to their sections on the localized homepage. In both lists, only the organization name links to the detail; the position, dates, and logo stay outside the link.
 
 ## Layout and typography
 
@@ -37,12 +37,15 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 - Crop real product screenshots into 5:4 card previews. Keep project-specific compositions inside the preview and preserve the card's outer dimensions on interaction.
 - Below the project card grid in the archive, use a separate one-column list of [Compact Project Rows](figcraft://node/404) for projects without images. At 640 px and up, put `/` between the title and description. Below 640 px, stack the text without the separator.
-- Place a reserved square logo box to the left of the organization and position on both Experience surfaces. Leave the box empty when the logo is missing.
+- The homepage shows pinned awards and certifications with a View all link. The archive uses the same row design and keeps awards above certifications.
+- Place a reserved square logo box to the left of the organization and position on the Experience and Volunteer lists and their detail pages. Leave the box empty when the logo is missing.
 - Use [`ImageViewer.astro`](../src/components/molecules/ImageViewer.astro) for project screenshots and credential images. Leave certificates uncropped. Keep the image link usable without JavaScript; with JavaScript, open the viewer in the page and return focus to its trigger on close.
 - Use [`ToolIconList.astro`](../src/components/molecules/ToolIconList.astro) in Skills and in project and experience details. FigCraft can use a labeled placeholder for a technology mark. [`BrandIcon.astro`](../src/components/atoms/BrandIcon.astro) supplies the artwork and native brand colors; FigCraft still governs placement, size, and spacing. Show the name on hover, keyboard focus, or tap. Use readable text when the mark is unavailable.
 
 ## Motion and accessibility
 
 Use the existing motion hooks and tokens for the masked introduction, one-time project and section reveals, and directional link underlines. Animate only the card's inner preview and arrow on hover. Restrict magnetic motion to fine-pointer desktop devices. Keep content usable before the motion bundle runs, on deep links, and when reduced motion is enabled.
+
+On entry, reveal only the eligible cards in the first Selected Work row. Scroll reveals start per element once half its height is in view, or half the viewport for taller elements. Experience, Volunteer, and credential rows have their own triggers so rows below the fold wait their turn. Volunteer details use a short entrance for the heading and summary.
 
 Keep a 2 px keyboard focus ring with a 3 px offset. Before shipping a visual change, check both themes and locales at narrow and wide widths. Verify that labels wrap without overflow, the viewer closes with Escape and restores focus, and tool names remain available on keyboard and touch.

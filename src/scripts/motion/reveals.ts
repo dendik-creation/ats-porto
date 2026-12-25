@@ -1,12 +1,18 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { at, distance, duration, ease, motionSelector, scale, stagger } from './tokens';
+import { at, distance, duration, ease, motionSelector, revealFraction, scale, stagger } from './tokens';
 
 const inView = (element: HTMLElement) => {
   const { top, bottom } = element.getBoundingClientRect();
   return top < innerHeight && bottom > 0;
 };
+
+const revealDepth = (height: number) => Math.ceil(Math.min(height, innerHeight) * revealFraction);
+
+function readyToReveal({ top, height }: DOMRect) {
+  return top + revealDepth(height) <= innerHeight;
+}
 
 export function setupReveals(entrance: boolean, seen: WeakSet<HTMLElement>) {
   const context = gsap.context(() => {});
@@ -53,9 +59,10 @@ export function setupReveals(entrance: boolean, seen: WeakSet<HTMLElement>) {
         fade(timeline, all('project-description', card), distance.md, duration.metadata, position + at.projectDescription);
       }
 
-      function onScroll(trigger: HTMLElement, threshold: number, build: (timeline: gsap.core.Timeline) => void) {
+      function onScroll(trigger: HTMLElement, build: (timeline: gsap.core.Timeline) => void) {
         if (seen.has(trigger)) return;
-        if (trigger.getBoundingClientRect().top < innerHeight) {
+        const bounds = trigger.getBoundingClientRect();
+        if (readyToReveal(bounds) || (!entrance && bounds.top < innerHeight)) {
           seen.add(trigger);
           return;
         }
@@ -67,8 +74,10 @@ export function setupReveals(entrance: boolean, seen: WeakSet<HTMLElement>) {
         build(timeline);
         pending.set(trigger, timeline);
         ScrollTrigger.create({
-          trigger, animation: timeline, start: `clamp(top ${threshold}%)`, once: true,
+          trigger, animation: timeline, once: true,
+          start: () => `clamp(top bottom-=${revealDepth(trigger.offsetHeight)}px)`,
           toggleActions: 'play none none none',
+          onLeave: () => { timeline.progress(1); },
         });
       }
 
@@ -79,6 +88,7 @@ export function setupReveals(entrance: boolean, seen: WeakSet<HTMLElement>) {
 
       if (entrance) {
         const timeline = gsap.timeline();
+        fade(timeline, visible('detail-intro'), distance.md, duration.medium);
         const [avatar] = visible('avatar-entrance');
         if (avatar) {
           timeline.fromTo(avatar, { opacity: 0, scale: scale.avatarInitial, y: travel(distance.avatar) }, {
@@ -115,40 +125,37 @@ export function setupReveals(entrance: boolean, seen: WeakSet<HTMLElement>) {
         const socials = visible('social-item');
         fade(timeline, socials, distance.md, duration.medium, at.social, mobile ? stagger.fast : stagger.normal);
         for (const item of socials) pending.set(item, timeline);
-        if (workHeading && inView(workHeading)) {
+        if (workHeading && readyToReveal(workHeading.getBoundingClientRect())) {
           fade(timeline, [workHeading], distance.lg, duration.metadata, at.heading);
           seen.add(workHeading);
         }
-        const first = workCards[0] && inView(workCards[0]) ? workCards[0] : undefined;
-        if (first) {
-          project(timeline, first, at.project);
-          seen.add(first);
-          pending.set(first, timeline);
+        const firstRowTop = workCards[0]?.getBoundingClientRect().top;
+        const firstRow = workCards.filter((card) => {
+          const bounds = card.getBoundingClientRect();
+          return bounds.top === firstRowTop && readyToReveal(bounds);
+        });
+        for (const card of firstRow) {
+          project(timeline, card, at.project);
+          seen.add(card);
+          pending.set(card, timeline);
         }
         timeline.eventCallback('onComplete', () => {
           for (const item of socials) pending.delete(item);
-          if (first) pending.delete(first);
+          for (const card of firstRow) pending.delete(card);
         });
       }
 
       for (const heading of headings) {
-        onScroll(heading, 88, (timeline) => fade(timeline, [heading], distance.lg, duration.fade));
+        onScroll(heading, (timeline) => fade(timeline, [heading], distance.lg, duration.fade));
       }
       for (const card of workCards) {
-        onScroll(card, 85, (timeline) => project(timeline, card));
+        onScroll(card, (timeline) => project(timeline, card));
       }
-      for (const list of all('experience-list')) {
-        const rows = all('experience-item', list).filter((row) => row.getBoundingClientRect().top >= innerHeight);
-        if (!rows.length) continue;
-        onScroll(rows[0], 85, (timeline) => {
-          fade(timeline, rows, distance.lg, duration.fade, 0, mobile ? stagger.mobile : stagger.slow);
-          for (const row of rows.slice(1)) pending.set(row, timeline);
-          timeline.eventCallback('onStart', () => rows.forEach((row) => seen.add(row)));
-          timeline.eventCallback('onComplete', () => rows.forEach((row) => pending.delete(row)));
-        });
+      for (const row of [...all('experience-item'), ...all('credential-item')]) {
+        onScroll(row, (timeline) => fade(timeline, [row], distance.lg, duration.fade));
       }
       for (const footer of all('footer')) {
-        onScroll(footer, 95, (timeline) => fade(timeline, [footer], distance.md, duration.magneticReturn));
+        onScroll(footer, (timeline) => fade(timeline, [footer], distance.md, duration.magneticReturn));
       }
 
       // Settle before the browser paints focus, including when Tab scrolls into a masked card.

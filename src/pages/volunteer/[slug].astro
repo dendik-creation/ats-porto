@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ExperienceDetail from '../../components/templates/ExperienceDetail.astro';
+import { getCV } from '../../i18n';
+
+export function getStaticPaths() {
+  return getCV('en').volunteer.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const title = `${entry.position} · ${entry.organization} | ${getCV('en').basics.name}`;
+---
+
+<Layout title={title} description={entry.summary} motionEntrance>
+  <ExperienceDetail locale="en" entry={entry} />
+</Layout>

@@ -1,28 +1,44 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { monthYear } from '../../data/format';
-import { getCV, resolveLocale } from '../../i18n';
-import { credentialHref } from '../../i18n/credentials';
+import { getCV, resolveLocale, t } from '../../i18n';
+import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
+import SectionHeading from '../molecules/SectionHeading.astro';
 
+interface Props {
+  archive?: boolean;
+}
+
+const { archive = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const { certificates } = getCV(locale);
+const copy = t(locale).certifications.list;
+const { awards, certifications } = groupCredentials(archive ? certificates : certificates.filter(({ isPin }) => isPin === true));
+const GroupHeading = archive ? 'h2' : 'h3';
 const groups = [
-  { kind: 'award', label: locale === 'id' ? 'Penghargaan' : 'Awards' },
-  { kind: 'certification', label: locale === 'id' ? 'Sertifikasi' : 'Certifications' },
-].map(({ kind, label }) => ({
-  label,
-  items: certificates.filter((credential) => credential.type === kind),
-})).filter(({ items }) => items.length > 0);
+  { label: copy.awards, items: awards },
+  { label: copy.certifications, items: certifications },
+].filter(({ items }) => items.length > 0);
 ---
 
-<section id="credentials" aria-labelledby="credentials-title">
-  <h2 class="section-title" id="credentials-title" data-motion="section-heading">{locale === 'id' ? 'Penghargaan & sertifikasi' : 'Awards & certifications'}</h2>
+<section id="credentials" class:list={{ archive }} aria-labelledby="credentials-title">
+  {archive ? (
+    <header class="archive-heading">
+      <a class="back-link" data-motion="link" href={`${getRelativeLocaleUrl(locale, '/')}#credentials`}>
+        <span data-motion="link-text">{copy.backHome}</span>
+      </a>
+      <h1 id="credentials-title" data-motion="section-heading">{copy.title}</h1>
+    </header>
+  ) : (
+    <SectionHeading id="credentials-title" title={copy.title} href={credentialsHref(locale)} label={copy.viewAll} />
+  )}
   {groups.map(({ label, items }) => (
     <div class="credential-group">
-      <h3>{label}</h3>
+      <GroupHeading class="group-title">{label}</GroupHeading>
       <ul role="list" data-motion="highlight-list">
         {items.map(({ slug, name, issuer, date }) => (
           <li data-motion="highlight-row">
-            <a class="credential-link" href={credentialHref(locale, slug)}>
+            <a class="credential-link" data-motion="credential-item" href={credentialHref(locale, slug)}>
               <span class="credential-title">{name}</span>
               <span class="issuer">{issuer}</span>
               {date && <time datetime={date}>{monthYear(date, locale)}</time>}
@@ -40,7 +56,39 @@ const groups = [
     gap: 16px;
   }
 
-  h3 {
+  .archive { gap: 24px; }
+
+  .archive-heading {
+    display: grid;
+    gap: 8px;
+  }
+
+  h1 {
+    color: var(--ink);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 36px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 44px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 0.22em;
+  }
+
+  :global(:root:not([data-motion-active])) .back-link:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .group-title {
     margin: 0 0 12px;
     color: var(--muted);
     font-size: 14px;
@@ -91,8 +139,14 @@ const groups = [
 
   time { text-align: end; }
 
+  .archive .group-title { margin-block-end: 8px; }
+  .archive ul { gap: 8px; }
+  .archive .credential-link { padding-block: 2px; }
+
   @media (min-width: 640px) {
     section { gap: 20px; }
+    .archive { gap: 32px; }
+    h1 { font-size: 32px; line-height: 40px; }
     .credential-title { grid-column: 1; }
     .issuer { grid-row: 2; }
     time { grid-column: 2; grid-row: 1; }

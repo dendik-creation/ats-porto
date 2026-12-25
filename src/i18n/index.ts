@@ -14,7 +14,7 @@ const CVS: Record<Locale, CV> = { en: enCV, id: idCV };
 const UIS: Record<Locale, UiStrings> = { en: enUI, id: idUI };
 
 // Each route needs a matching page in the other locale.
-for (const collection of ['work', 'projects', 'certificates'] as const) {
+for (const collection of ['work', 'volunteer', 'projects', 'certificates'] as const) {
   const enSlugs = enCV[collection].map(({ slug }) => slug);
   const idSlugs = idCV[collection].map(({ slug }) => slug);
   if (new Set(enSlugs).size !== enSlugs.length || JSON.stringify(enSlugs) !== JSON.stringify(idSlugs)) {

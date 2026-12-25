@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCV, t } from '../i18n';
-import { credentialHref } from '../i18n/credentials';
-import { experienceHref } from '../i18n/experience';
+import { credentialHref, credentialsHref } from '../i18n/credentials';
+import { experienceHref, volunteerHref } from '../i18n/experience';
 import { discoveryResponse, pagePath, projectPath, rssPath } from '../components/seo/discovery';
 
 export const GET: APIRoute = ({ site }) => {
@@ -13,6 +13,9 @@ export const GET: APIRoute = ({ site }) => {
   );
   const experience = cv.work.map(({ slug, name, position, summary }) =>
     `- [${position} · ${name}](${absolute(experienceHref('en', slug))}) · [ID](${absolute(experienceHref('id', slug))}): ${summary}`,
+  );
+  const volunteer = cv.volunteer.map(({ slug, organization, position, summary }) =>
+    `- [${position} · ${organization}](${absolute(volunteerHref('en', slug))}) · [ID](${absolute(volunteerHref('id', slug))}): ${summary}`,
   );
   const credentials = cv.certificates.map(({ slug, name, issuer, date }) =>
     `- [${name}](${absolute(credentialHref('en', slug))}) · [ID](${absolute(credentialHref('id', slug))}): ${issuer}, ${date}.`,
@@ -26,8 +29,8 @@ ${basics.summary}
 
 ## Portfolio
 
-- [Portfolio (English)](${absolute(pagePath('en', '/'))}): Experience, skills, selected work, credentials, and contact.
-- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): Pengalaman, keahlian, karya pilihan, kredensial, dan kontak.
+- [Portfolio (English)](${absolute(pagePath('en', '/'))}): Experience, skills, selected work, volunteering, credentials, and contact.
+- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): Pengalaman, keahlian, karya pilihan, kegiatan relawan, kredensial, dan kontak.
 - [${t('en').projects.all.title}](${absolute(pagePath('en', '/projects'))}): ${t('en').projects.all.seoDescription}
 - [${t('id').projects.all.title}](${absolute(pagePath('id', '/projects'))}): ${t('id').projects.all.seoDescription}
 
@@ -39,7 +42,13 @@ ${projects.join('\n')}
 
 ${experience.join('\n')}
 
+## Volunteer work
+
+${volunteer.join('\n')}
+
 ## Credentials and awards
+
+- [${t('en').certifications.list.title}](${absolute(credentialsHref('en'))}) · [ID](${absolute(credentialsHref('id'))}): ${t('en').certifications.list.seoDescription}
 
 ${credentials.join('\n')}
 

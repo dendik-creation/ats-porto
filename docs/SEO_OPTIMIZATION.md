@@ -10,18 +10,20 @@ The public origin is `https://dendikcreation.dev`, configured in [`astro.config.
 | Project archive | `/projects/` | `/id/projects/` |
 | Project detail | `/projects/{slug}/` | `/id/projects/{slug}/` |
 | Experience detail | `/experience/{slug}/` | `/id/experience/{slug}/` |
+| Volunteer detail | `/volunteer/{slug}/` | `/id/volunteer/{slug}/` |
+| Credential archive | `/credentials/` | `/id/credentials/` |
 | Credential detail | `/credentials/{slug}/` | `/id/credentials/{slug}/` |
 
 Use trailing slashes on page URLs and keep `.xml` and `.txt` endpoints as file URLs. English has no prefix. Use the existing [discovery path helpers](../src/components/seo/discovery.ts) and the [experience](../src/i18n/experience.ts) and [credential](../src/i18n/credentials.ts) route helpers.
 
 [`SeoHead.astro`](../src/components/seo/SeoHead.astro) sets the canonical to the current locale's own page. Paired pages link to both `en` and `id` with `hreflang`, with English as `x-default`. It also provides Open Graph and social card metadata, the localized RSS discovery link, and structured data. The shared layout sets the HTML language. The 404 page uses `noindex` and stays out of the sitemap.
 
-Use `basics.seoDescription` for the homepage and localized archive UI copy for the archive description. Use the record's `seoDescription` for projects and its `summary` for roles and credentials. Keep structured data consistent with the page: profile and person on home, `ItemList` in archive order, `CreativeWork` on project details, `Role` on experience details, and credential or award information on credential details. Keep the default social image at [`/og.webp`](../public/og.webp), 1200 × 630 px. Metadata currently uses the first project image or the credential image where available; project cards can choose a different cover.
+Use `basics.seoDescription` for the homepage and localized UI copy for archive descriptions. Use the record's `seoDescription` for projects and its `summary` for roles and credentials. Keep structured data consistent with the page: profile and person on home, `ItemList` in display order on both archives, `CreativeWork` on project details, `Role` on experience and volunteer details, and credential or award information on credential details. Keep the default social image at [`/og.webp`](../public/og.webp), 1200 × 630 px. Metadata currently uses the first project image or the credential image where available; project cards can choose a different cover.
 
 ## Sitemap and robots.txt
 
 - Publish `/sitemap.xml` as the public **sitemap index**. The build copies the generated `/sitemap-index.xml` to that name so both URLs work. Keep the generated numbered child files, such as `/sitemap-0.xml`, at the URLs listed in the index.
-- The child sitemaps list both localized homepages, archives, and project, experience, and credential detail pages. Locale alternates are generated from the EN/ID route pairing. Add or remove a page through its route and source data; do not maintain a second manual list of URLs.
+- The child sitemaps list both localized homepages, archives, and project, experience, volunteer, and credential detail pages. Locale alternates are generated from the EN/ID route pairing. Add or remove a page through its route and source data; do not maintain a second manual list of URLs.
 - Keep the 404 page, feed endpoints, discovery text files, and raw assets out of the page sitemap. [`public/robots.txt`](../public/robots.txt) is served at `/robots.txt`, allows crawling, and advertises the absolute `https://dendikcreation.dev/sitemap.xml` URL.
 
 ## RSS
@@ -30,7 +32,7 @@ English uses `/rss.xml` and Indonesian uses `/id/rss.xml`. Each feed is generate
 
 ## llms.txt
 
-Publish one root `/llms.txt` from [`src/pages/llms.txt.ts`](../src/pages/llms.txt.ts). Keep it a short, readable index: link to both homepages and archives, then to selected projects, work experience, and credentials. Use brief descriptions from the CV and pair each listed record with its Indonesian URL. The archives provide access to projects outside Selected Work. Put RSS and the XML sitemap in the optional links section. Keep the full narratives on their pages.
+Publish one root `/llms.txt` from [`src/pages/llms.txt.ts`](../src/pages/llms.txt.ts). Keep it a short, readable index: link to both homepages and archives, then to selected projects, work experience, volunteer roles, and credentials. Use brief descriptions from the CV and pair each listed record with its Indonesian URL. The archives provide access to projects outside Selected Work. Put RSS and the XML sitemap in the optional links section. Keep the full narratives on their pages.
 
 ## Verification
 

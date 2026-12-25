@@ -1,37 +1,41 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import type { Work } from '../../data/cv';
+import type { Volunteer, Work } from '../../data/cv';
 import { monthYear } from '../../data/format';
-import type { Locale } from '../../i18n';
+import { t, type Locale } from '../../i18n';
 import ExperienceLogo from '../atoms/ExperienceLogo.astro';
 import DetailPage from '../molecules/DetailPage.astro';
 
 interface Props {
   locale: Locale;
-  work: Work;
+  entry: Work | Volunteer;
 }
 
-const { locale, work } = Astro.props;
+const { locale, entry } = Astro.props;
 const id = locale === 'id';
+const isVolunteer = 'organization' in entry;
+const volunteerCopy = t(locale).volunteer;
+const headingId = isVolunteer ? 'volunteer-title' : 'experience-title';
 const back = {
-  href: `${getRelativeLocaleUrl(locale, '/')}#experience-title`,
-  label: id ? 'Kembali ke pengalaman' : 'Back to experience',
+  href: `${getRelativeLocaleUrl(locale, '/')}#${headingId}`,
+  label: isVolunteer ? volunteerCopy.back : (id ? 'Kembali ke pengalaman' : 'Back to experience'),
 };
 const facts = [
-  { term: id ? 'Periode' : 'Period', value: `${monthYear(work.startDate, locale)} – ${monthYear(work.endDate, locale)}` },
-  { term: id ? 'Lokasi' : 'Location', value: work.location },
+  { term: id ? 'Periode' : 'Period', value: `${monthYear(entry.startDate, locale)} – ${monthYear(entry.endDate, locale)}` },
+  { term: id ? 'Lokasi' : 'Location', value: entry.location },
 ];
+const stack = isVolunteer ? undefined : { term: id ? 'Teknologi' : 'Technologies', tools: entry.keywords };
 ---
 
 <DetailPage
-  title={work.name}
-  subtitle={work.position}
-  summary={work.summary}
+  title={isVolunteer ? entry.organization : entry.name}
+  subtitle={entry.position}
+  summary={entry.summary}
   back={back}
-  highlights={{ title: id ? 'Kontribusi' : 'Contributions', items: work.highlights }}
-  factsTitle={id ? 'Detail pengalaman' : 'Role details'}
+  highlights={{ title: id ? 'Kontribusi' : 'Contributions', items: entry.highlights }}
+  factsTitle={isVolunteer ? volunteerCopy.details : (id ? 'Detail pengalaman' : 'Role details')}
   facts={facts}
-  stack={{ term: id ? 'Teknologi' : 'Technologies', tools: work.keywords }}
+  stack={stack}
 >
-  <ExperienceLogo slot="heading-logo" src={work.logo} large />
+  <ExperienceLogo slot="heading-logo" src={entry.logo} large />
 </DetailPage>
