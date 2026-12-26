@@ -171,8 +171,8 @@ export const cv: CV = {
         "https://github.com/dendik-creation/get-the-matrix/raw/main/images/Gameplay-2.png",
         "https://github.com/dendik-creation/get-the-matrix/raw/main/images/Gameplay-3.png"
       ],
-      keywords: ['Construct 3', 'Figma', 'Adobe Illustrator', 'Game Development', 'Educational Gamification'],
-      links: { repo: 'https://github.com/dendik-creation/get-the-matrix', live: 'https://get-the-matrix.projectmendoan.my.id/' },
+      keywords: ['Construct 3', 'Figma', 'Adobe Illustrator'],
+      links: { repo: 'https://github.com/dendik-creation/get-the-matrix', live: 'https://get-the-matrix.dendikcreation.dev/' },
     },
     {
       slug: 'gamelaneka',
@@ -187,8 +187,8 @@ export const cv: CV = {
         'Gamelaneka mengenalkan gamelan Jawa lewat bunyi alat musik, bacaan tentang sejarah gamelan, dan latihan mencocokkan gambar.',
       date: '2023-11',
       role: 'Desain & Build Interaktif',
-      keywords: ['Construct 3', 'Figma', 'Adobe Illustrator', 'Interactive Audio', 'Multimedia Learning'],
-      links: { live: 'https://gamelaneka.projectmendoan.my.id', repo: "https://github.com/dendik-creation/gamelaneka" },
+      keywords: ['Construct 3', 'Figma', 'Adobe Illustrator'],
+      links: { live: 'https://gamelaneka.dendikcreation.dev', repo: "https://github.com/dendik-creation/gamelaneka" },
       images: [
         "/projects/gamelaneka/1.webp",
         "/projects/gamelaneka/2.webp",
@@ -348,7 +348,7 @@ export const cv: CV = {
         "/projects/anatoquest/7.webp",
         "/projects/anatoquest/8.webp",
       ],
-      "keywords": ["React", "Vite", "Phaser 3", "Game Edukasi", "Anatomi dan Fisiologi", "Multimedia Interaktif"],
+       "keywords": ["React", "TypeScript", "Vite", "Figma"],
       "links": {
         "repo": "https://github.com/dendik-creation/anatoquest",
         "live": "https://anatoquest.dendikcreation.dev"
@@ -373,7 +373,7 @@ export const cv: CV = {
         "/projects/e-drawlab/5.webp",
         "/projects/e-drawlab/6.webp",
       ],
-      "keywords": ["React", "TypeScript", "Vite", "CAD Elektronika", "PCB", "PWA", "Offline-First", "Pembelajaran Interaktif"],
+       "keywords": ["React", "TypeScript", "Vite", "Figma"],
       "links": {
         "repo": "https://github.com/dendik-creation/e-drawlab",
         "live": "https://edrawlab.dendikcreation.dev"
@@ -396,7 +396,7 @@ export const cv: CV = {
         "/projects/sterilab/5.webp",
         "/projects/sterilab/6.webp",
       ],
-      "keywords": ["React", "TypeScript", "Vite", "Phaser 3", "Mikrobiologi Pangan", "Teknik Aseptik", "Laboratorium Maya", "PWA"],
+       "keywords": ["React", "TypeScript", "Vite", "Figma"],
       "links": {
         "repo": "https://github.com/dendik-creation/sterilab",
         "live": "https://sterilab.dendikcreation.dev"
