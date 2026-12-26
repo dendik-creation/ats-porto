@@ -25,7 +25,7 @@ Center a reading column up to 644 px wide, with left-aligned text inside it. Use
 | Detail title, size / line height | 32 / 40 px | 32 / 40 px | 28 / 36 px |
 | Project grid columns | 2 | 2 | 1 |
 | Project grid column / row gap | 24 / 40 px | 20 / 40 px | 20 / 32 px |
-| Project preview radius | 16 px | 14 px | 12 px |
+| Project card focus radius | 16 px | 14 px | 12 px |
 
 Use semibold, tightly tracked home section titles. Footer text is 14 / 21 px. Keep shared values in `src/styles/tokens.css`; keep component-specific sizing in scoped styles, such as [`ProjectGrid.astro`](../src/components/molecules/ProjectGrid.astro) and [`ProjectCard.astro`](../src/components/molecules/ProjectCard.astro).
 
@@ -35,7 +35,7 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 ## Components and evidence
 
-- Crop real product screenshots into 5:4 card previews. Keep project-specific compositions inside the preview and preserve the card's outer dimensions on interaction.
+- Fit the entire supplied cover into a 5:4 slot in Selected Work and the project archive. On detail pages, show the cover and gallery images at their original proportions. Put any device frames or other artwork in the image file itself.
 - Below the project card grid in the archive, use a separate one-column list of [Compact Project Rows](figcraft://node/404) for projects without images. At 640 px and up, put `/` between the title and description. Below 640 px, stack the text without the separator.
 - The homepage shows pinned awards and certifications with a View all link. The archive uses the same row design and keeps awards above certifications.
 - Use the shared square [`ExperienceLogo.astro`](../src/components/atoms/ExperienceLogo.astro) box to the left of the organization and position on Experience and Volunteer lists and detail pages. Use the same square logo asset in both locales. The image fills the box without padding and clips to its rounded corners. Leave the box empty when the logo is missing.
@@ -62,7 +62,7 @@ Reduced motion skips the curtain and content entrance. External links, downloads
 
 ### Scroll and interaction
 
-Use one-time scroll reveals below the fold. Project images keep their clip reveal; headings and Experience, Volunteer, and credential rows use a short opacity change. Start them when half the element's height is in view, or half the viewport for taller elements. Keep the directional link underline, card preview zoom, arrow nudge, row highlight, and theme toggle feedback. Restrict magnetic avatar motion to fine-pointer desktop devices.
+Use a short, one-time opacity reveal for project images, headings, and Experience, Volunteer, and credential rows below the fold. Start it when half the element's height is in view, or half the viewport for taller elements. Keep the directional link underline, card arrow nudge, row highlight, and theme toggle feedback. Restrict magnetic avatar motion to fine-pointer desktop devices.
 
 Keep a 2 px keyboard focus ring with a 3 px offset. Before shipping a visual change, check both themes and locales at narrow and wide widths. Verify that labels wrap without overflow, the viewer closes with Escape and restores focus, and tool names remain available on keyboard and touch.
 

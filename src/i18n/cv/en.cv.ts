@@ -179,7 +179,7 @@ export const cv: CV = {
       name: 'Gamelaneka',
       cardDescription: 'Listen to the instruments of Javanese gamelan.',
       detailSummary: 'Get to know Javanese gamelan by listening to its instruments.',
-      screenshotCaption: 'Choose an instrument in the library to hear how it sounds.',
+      screenshotCaption: 'Gamelaneka’s main menu opens the instrument lessons and quizzes.',
       description:
         'Listen to the bonang, demung, and gambang, then read about the history of Javanese gamelan. Try the matching exercise to see which instruments you can recognize by sight.',
       seoDescription:
@@ -280,7 +280,7 @@ export const cv: CV = {
       name: 'KeRaS.',
       cardDescription: 'Plan your UMK course schedule on Windows or Android.',
       detailSummary: 'Compare class times and save a weekly timetable without clashes before registration opens.',
-      screenshotCaption: 'The course list and weekly timetable in the web version of KeRaS.',
+      screenshotCaption: 'The KeRaS web layout on desktop and mobile.',
       description:
         'I built KeRaS for students at Universitas Muria Kudus. You can install it on Windows (.exe) or Android (.apk). The app pulls class times directly from the campus portal and saves your plan on your device. When registration opens, send your choices through KeRaS, then check your enrollment in the official UMK portal.',
       seoDescription:
@@ -292,8 +292,6 @@ export const cv: CV = {
         "/projects/keras/1.webp",
         "/projects/keras/2.webp",
         "/projects/keras/3.webp",
-        "/projects/keras/4.webp",
-        "/projects/keras/5.webp",
       ],
       links: { live: 'https://keras.dendikcreation.dev' },
     },
@@ -303,7 +301,7 @@ export const cv: CV = {
       name: 'Bi Booster',
       cardDescription: 'Website builder for small businesses.',
       detailSummary: 'Bi Booster helps small businesses in Indonesia build a website from a business profile.',
-      screenshotCaption: 'The editor puts the generated site next to its layout controls.',
+      screenshotCaption: 'The BI Booster homepage introduces its no-code website builder.',
       description:
         'The builder takes a structured business profile and uses an LLM to generate a static website in stages. I designed the core system and worked on how it generates sites, coordinates background jobs, and handles deployment.',
       seoDescription:
@@ -327,8 +325,6 @@ export const cv: CV = {
         "/projects/bi-booster/2.webp",
         "/projects/bi-booster/3.webp",
         "/projects/bi-booster/4.webp",
-        "/projects/bi-booster/5.webp",
-        "/projects/bi-booster/6.webp",
       ],
       links: { live: 'https://bibooster.id' },
     },
@@ -363,7 +359,7 @@ export const cv: CV = {
        "name": "E-DrawLab - Electronics CAD Design",
        "cardDescription": "Virtual lab for circuit and PCB design.",
        "detailSummary": "Follow a circuit from its schematic to a board layout in a virtual lab.",
-       "screenshotCaption": "Set the board dimensions and check the clearance in the enclosure simulator.",
+        "screenshotCaption": "The E-DrawLab menu shows the four design and assessment stages.",
        "description": "This virtual lab concept teaches electronics drawing and CAD in three steps. Start with a circuit schematic, route the traces on a PCB, then check how the board fits in a 3D enclosure model.",
        "seoDescription": "E-DrawLab is a virtual electronics CAD lab for building schematics, routing PCB traces, and checking 3D enclosures with immediate feedback.",
        "date": '2026-07',

@@ -180,7 +180,7 @@ export const cv: CV = {
       name: 'Gamelaneka',
       cardDescription: 'Kenali dan dengarkan gamelan Jawa.',
       detailSummary: 'Kenali gamelan Jawa lewat bunyi alat musiknya.',
-      screenshotCaption: 'Pilih alat musik untuk mendengarkan bunyinya dan membaca keterangannya.',
+      screenshotCaption: 'Menu utama Gamelaneka untuk membuka materi alat musik dan kuis.',
       description:
         'Siswa bisa mendengarkan bunyi bonang, demung, dan gambang sambil mengenal sejarah gamelan Jawa. Mereka juga bisa mencoba latihan mencocokkan gambar untuk mengenali alat musiknya.',
       seoDescription:
@@ -281,7 +281,7 @@ export const cv: CV = {
       name: 'KeRaS.',
       cardDescription: 'Susun jadwal KRS UMK di Windows atau Android.',
       detailSummary: 'Bandingkan jam kuliah dan simpan jadwal yang tidak bentrok sebelum pengisian KRS dibuka.',
-      screenshotCaption: 'Daftar mata kuliah dan jadwal mingguan di KeRaS versi web.',
+      screenshotCaption: 'Tampilan web KeRaS di desktop dan ponsel.',
       description:
         'Saya membuat KeRaS untuk mahasiswa Universitas Muria Kudus. Aplikasinya bisa kamu pasang di Windows (.exe) atau Android (.apk). KeRaS mengambil jadwal kelas langsung dari portal kampus dan menyimpan rencanamu di perangkat. Saat pengisian KRS dibuka, kirim pilihan kelas lewat KeRaS, lalu cek hasilnya di portal resmi UMK.',
       seoDescription:
@@ -293,8 +293,6 @@ export const cv: CV = {
         "/projects/keras/1.webp",
         "/projects/keras/2.webp",
         "/projects/keras/3.webp",
-        "/projects/keras/4.webp",
-        "/projects/keras/5.webp",
       ],
       links: { live: 'https://keras.dendikcreation.dev' },
     },
@@ -304,7 +302,7 @@ export const cv: CV = {
       name: 'Bi Booster',
       cardDescription: 'Pembuat website untuk UMKM.',
       detailSummary: 'Bi Booster membantu UMKM Indonesia membuat website dari profil usaha.',
-      screenshotCaption: 'Website yang dibuat tampil di sebelah pengaturan tata letak.',
+      screenshotCaption: 'Halaman utama BI Booster memperkenalkan pembuat website tanpa koding.',
       description:
         'Bi Booster memakai LLM untuk mengubah profil usaha terstruktur menjadi website statis secara bertahap. Saya merancang sistem inti, lalu mengerjakan alur pembuatan website, pengaturan job di latar belakang, dan infrastruktur deployment.',
       seoDescription:
@@ -328,8 +326,6 @@ export const cv: CV = {
         "/projects/bi-booster/2.webp",
         "/projects/bi-booster/3.webp",
         "/projects/bi-booster/4.webp",
-        "/projects/bi-booster/5.webp",
-        "/projects/bi-booster/6.webp",
       ],
       links: { live: 'https://bibooster.id' },
     },
@@ -364,7 +360,7 @@ export const cv: CV = {
       "name": "E-DrawLab - Desain CAD Elektronika",
       "cardDescription": "Lab virtual untuk desain sirkuit dan PCB.",
       "detailSummary": "Ikuti proses dari gambar rangkaian sampai mengecek apakah papan muat di casing.",
-      "screenshotCaption": "Atur ukuran papan dan cek ruang yang tersisa di simulator casing.",
+       "screenshotCaption": "Menu E-DrawLab menampilkan empat tahap desain dan evaluasi.",
       "description": "E-DrawLab adalah konsep lab virtual interaktif untuk belajar gambar teknik elektronika dan CAD. Mulai dari menggambar skema rangkaian, lanjut merancang jalur PCB, lalu cek apakah papan muat di model casing 3D.",
       "seoDescription": "E-DrawLab adalah lab virtual CAD elektronika untuk menggambar skema, merancang jalur PCB, dan mengecek casing 3D dengan umpan balik langsung.",
       "date": '2026-07',

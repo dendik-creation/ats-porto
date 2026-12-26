@@ -21,16 +21,10 @@ const back = project.isPin
 const actions = projectLinks(project, locale);
 
 const cover = projectCover(project);
-const evidenceFormats = {
-  keras: 'timetable',
-  'bi-booster': 'editor',
-  'tree-smart-coach': 'portrait',
-} as const;
 const evidence = cover ? {
   src: cover,
   alt: id ? `Tangkapan layar ${project.name}` : `${project.name} screenshot`,
   caption: project.screenshotCaption,
-  format: evidenceFormats[project.slug as keyof typeof evidenceFormats],
 } : undefined;
 const screenshots = (project.images ?? []).map((src) => src.trim()).filter((src) => src && src !== cover);
 
@@ -172,5 +166,5 @@ const facts = [
   li { min-inline-size: 0; }
   li a { display: block; border-radius: 6px; cursor: zoom-in; }
   li a:hover { outline: 1px solid var(--line); outline-offset: 3px; }
-  img { display: block; width: 100%; border-radius: inherit; }
+  img { display: block; inline-size: 100%; block-size: auto; }
 </style>

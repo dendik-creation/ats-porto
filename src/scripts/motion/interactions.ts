@@ -55,17 +55,11 @@ export function setupInteractions() {
   }, { signal });
 
   const cards = all('project').map((card) => {
-    const [image] = all('project-hover-image', card);
     const [arrow] = all('project-arrow', card);
     const [description] = all('project-description', card);
     let hovered = false;
-    let pressed = false;
     const update = () => {
       const active = hovered || card.matches(':focus-visible');
-      if (image) animate(image, {
-        scale: pressed ? scale.pressed : active ? scale.previewHover : 1,
-        duration: pressed ? duration.instant : duration.medium, ease: ease.default,
-      });
       if (arrow) animate(arrow, {
         x: active ? distance.arrow : 0, y: active ? -distance.arrow : 0,
         duration: active ? duration.normal : duration.medium, ease: ease.default,
@@ -80,19 +74,15 @@ export function setupInteractions() {
       update();
     }, { signal });
     card.addEventListener('pointerleave', releaseHover, { signal });
-    card.addEventListener('pointerdown', () => { pressed = true; update(); }, { signal });
-    const release = () => { pressed = false; update(); };
-    card.addEventListener('pointerup', release, { signal });
-    card.addEventListener('pointercancel', release, { signal });
     card.addEventListener('focus', update, { signal });
     card.addEventListener('blur', update, { signal });
     fine.addEventListener('change', releaseHover, { signal });
     function releaseHover() {
-      if (!hovered && !pressed) return;
-      hovered = pressed = false;
+      if (!hovered) return;
+      hovered = false;
       update();
     }
-    return { image, arrow, description };
+    return { arrow, description };
   });
 
   const highlights = all('highlight-list').map((list) => {
@@ -226,8 +216,7 @@ export function setupInteractions() {
       link.style.removeProperty('--motion-underline-start');
       link.style.removeProperty('--motion-underline-end');
     }
-    for (const { image, arrow, description } of cards) {
-      if (image) gsap.set(image, { clearProps: 'transform' });
+    for (const { arrow, description } of cards) {
       if (arrow) gsap.set(arrow, { clearProps: 'transform' });
       description.style.removeProperty('--motion-project-contrast');
     }

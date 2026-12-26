@@ -3,7 +3,7 @@ import { getCV, t, type Locale } from '../../i18n';
 import type { Certificate } from '../../data/cv';
 import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
 import { experienceHref, volunteerHref } from '../../i18n/experience';
-import { groupProjectsForArchive } from '../molecules/project-cover';
+import { groupProjectsForArchive, projectCover } from '../molecules/project-cover';
 import { pagePath, projectPath, rssPath, rssTitle } from './discovery';
 
 interface Props {
@@ -37,7 +37,7 @@ const role = experience ?? volunteer;
 const hasTranslations = home || projectsIndex || credentialsIndex || Boolean(project || credential || role);
 
 const defaultImage = '/og.webp';
-const socialImagePath = project?.images?.[0] ?? credential?.image ?? defaultImage;
+const socialImagePath = (project && projectCover(project)) ?? credential?.image ?? defaultImage;
 const socialImage = absolute(socialImagePath);
 const imageAlt = socialImagePath === defaultImage
   ? `${basics.name}, ${basics.label}`
