@@ -32,8 +32,8 @@ ${basics.summary}
 
 ## Portfolio
 
-- [Portfolio (English)](${absolute(pagePath('en', '/'))}): ${sectionLinks('en')}, and contact.
-- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): ${sectionLinks('id')}, dan kontak.
+- [Portfolio (English)](${absolute(pagePath('en', '/'))}): ${sectionLinks('en')}.
+- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): ${sectionLinks('id')}.
 - [${t('en').projects.all.title}](${absolute(pagePath('en', '/projects'))}): ${t('en').projects.all.seoDescription}
 - [${t('id').projects.all.title}](${absolute(pagePath('id', '/projects'))}): ${t('id').projects.all.seoDescription}
 

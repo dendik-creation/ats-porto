@@ -4,40 +4,182 @@ import { getCV, t } from '../i18n';
 
 const { basics } = getCV('en');
 const en = t('en').meta.notFound;
-const id = t('id').meta.notFound;
+const idUi = t('id');
 const title = `${en.title} | ${basics.name}`;
-const titleId = `${id.title} | ${basics.name}`;
+const indonesian = {
+  copy: idUi.meta.notFound,
+  navigation: idUi.nav,
+  skipLabel: idUi.common.skipToContent,
+  title: `${idUi.meta.notFound.title} | ${basics.name}`,
+};
 ---
 
 <Layout title={title} description={en.description} noindex>
-  <section class="notfound">
-    <p class="code">404</p>
-    <h1 data-notfound-heading>{en.title}</h1>
-    <p data-notfound-lede>{en.lede}</p>
-    <a data-notfound-home href="/">← {en.backHome}</a>
+  <section class="not-found" aria-labelledby="not-found">
+    <not-found-field class="not-found__field" aria-hidden="true">
+      <span class="not-found__code">404</span>
+      <canvas></canvas>
+    </not-found-field>
+    <div class="not-found__copy">
+      <h1 id="not-found"><span class="sr-only">404: </span><span data-notfound-heading>{en.title}</span></h1>
+      <p data-notfound-lede>{en.lede}</p>
+      <div class="not-found__actions">
+        <a class="not-found__home" data-notfound-home href="/">
+          <span aria-hidden="true">←</span><span data-notfound-home-label>{en.backHome}</span>
+        </a>
+        <a class="not-found__work" data-notfound-work href="/projects/">{en.seeWork}</a>
+      </div>
+    </div>
   </section>
 </Layout>
 
-<script is:inline define:vars={{ id, titleId }}>
+<script is:inline define:vars={{ indonesian }}>
   if (/^\/id(?:\/|$)/.test(location.pathname)) {
+    const { copy, navigation, skipLabel, title } = indonesian;
     document.documentElement.lang = 'id';
-    document.title = titleId;
-    document.querySelector('[data-notfound-heading]').textContent = id.title;
-    document.querySelector('[data-notfound-lede]').textContent = id.lede;
-    const home = document.querySelector('[data-notfound-home]');
-    home.textContent = `← ${id.backHome}`;
-    home.href = '/id/';
+    document.title = title;
+    document.querySelector('[data-notfound-heading]').textContent = copy.title;
+    document.querySelector('[data-notfound-lede]').textContent = copy.lede;
+    document.querySelector('[data-notfound-home-label]').textContent = copy.backHome;
+    document.querySelector('[data-notfound-home]').href = '/id/';
+    const work = document.querySelector('[data-notfound-work]');
+    work.textContent = copy.seeWork;
+    work.href = '/id/projects/';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', copy.description);
+    document.querySelector('.skip').textContent = skipLabel;
+
+    // The static 404 response starts in English, even for missing Indonesian URLs.
+    const nav = document.querySelector('.site-footer nav');
+    nav.setAttribute('aria-label', navigation.label);
+    for (const [path, label] of [['/', navigation.home], ['/projects/', navigation.projects], ['/rss.xml', 'RSS']]) {
+      const link = nav.querySelector(`a[href="${path}"]`);
+      if (!link) continue;
+      link.href = `/id${path}`;
+      link.textContent = label;
+    }
+    const visitors = nav.querySelector('a[target="_blank"]');
+    visitors.textContent = navigation.visitors;
+    visitors.setAttribute('aria-label', navigation.visitorsAria);
+    const language = document.querySelector('.site-footer .language-switch');
+    language.href = '/';
+    language.hreflang = 'en';
+    language.textContent = 'EN';
+    language.setAttribute('aria-label', 'EN: Ganti ke bahasa Inggris');
+    document.querySelector('[data-theme-toggle]').setAttribute('aria-label', navigation.darkMode);
   }
 </script>
 
-<style>
-  .notfound { display: grid; justify-items: start; gap: 12px; }
-  .notfound h1 { font-size: 32px; font-weight: 550; line-height: 40px; }
-  .notfound p { color: var(--secondary); }
-  .notfound .code { font-size: 14px; line-height: 21px; }
-  .notfound a { display: inline-flex; align-items: center; min-height: 44px; }
+<script>
+  import { mountNotFoundParticles } from '../scripts/not-found-particles';
 
-  @media (max-width: 639px) {
-    .notfound h1 { font-size: 28px; line-height: 36px; }
+  class NotFoundField extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas');
+      const code = this.querySelector<HTMLElement>('.not-found__code');
+      if (canvas && code) this.cleanup = mountNotFoundParticles(this, canvas, code);
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  if (!customElements.get('not-found-field')) customElements.define('not-found-field', NotFoundField);
+</script>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: clamp(16px, 3vw, 28px);
+    min-inline-size: 0;
+  }
+
+  .not-found__field {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 2 / 1;
+    min-block-size: 148px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .not-found__code {
+    color: var(--focus);
+    font-size: clamp(106px, 30vw, 280px);
+    font-size: clamp(106px, 43cqi, 280px);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .not-found__field[data-ready] canvas { visibility: visible; }
+    .not-found__field[data-ready] .not-found__code { visibility: hidden; }
+  }
+
+  .not-found__copy {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    max-inline-size: 44ch;
+    color: var(--secondary);
+    text-wrap: pretty;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-block-start: 8px;
+  }
+
+  .not-found__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .not-found__home {
+    padding-inline: 16px;
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+  }
+
+  .not-found__home:is(:hover, :focus-visible) { background: var(--hover); }
+
+  .not-found__work {
+    color: var(--secondary);
+    text-underline-offset: 0.2em;
   }
 </style>

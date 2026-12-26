@@ -16,7 +16,7 @@ The public origin is `https://dendikcreation.dev`, configured in [`astro.config.
 
 Use trailing slashes on page URLs and keep `.xml` and `.txt` endpoints as file URLs. English has no prefix. Use the existing [discovery path helpers](../src/components/seo/discovery.ts) and the [experience](../src/i18n/experience.ts) and [credential](../src/i18n/credentials.ts) route helpers.
 
-Use `#project`, `#experience`, `#skill`, `#volunteer`, and `#credential` for the homepage sections in both languages. Reuse the [section IDs](../src/i18n/sections.ts) for in-page links and discovery. Keep fragments out of canonical page URLs and sitemaps.
+Use `#project`, `#experience`, `#skill`, `#volunteer`, `#credential`, and `#contact` for the homepage sections in both languages. Reuse the [section IDs](../src/i18n/sections.ts) for in-page links and discovery. Keep fragments out of canonical page URLs and sitemaps.
 
 [`SeoHead.astro`](../src/components/seo/SeoHead.astro) sets the canonical to the current locale's own page. Paired pages link to both `en` and `id` with `hreflang`, with English as `x-default`. It also provides Open Graph and social card metadata, the localized RSS discovery link, and structured data. The shared layout sets the HTML language. The 404 page uses `noindex` and stays out of the sitemap.
 

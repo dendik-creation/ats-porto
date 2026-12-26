@@ -5,7 +5,7 @@ const meta: MetaStrings = {
     title: 'Halaman tidak ditemukan',
     description: 'Rute ini tidak ada. Kembali ke beranda atau lihat karya saya.',
     heading: 'Rute ini tidak ada.',
-    lede: 'Tautan mungkin salah, alamat mungkin salah ketik, atau halaman sudah dipindahkan. Gunakan salah satu opsi berikut untuk melanjutkan.',
+    lede: 'Tautannya mungkin salah, atau halamannya sudah dipindahkan.',
     backHome: 'Kembali ke beranda',
     seeWork: 'Lihat karya',
   },

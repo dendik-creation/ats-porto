@@ -8,7 +8,7 @@ const sections: SectionsStrings = {
   volunteer: { title: 'Relawan', kicker: 'Di luar pekerjaan' },
   certifications: { title: 'Sertifikasi & Penghargaan', kicker: 'Keahlian terverifikasi, karya yang diakui' },
   languages: { title: 'Bahasa', kicker: 'Cara saya berkomunikasi' },
-  contact: { title: 'Mari membangun sesuatu', kicker: 'Hubungi saya' },
+  contact: { title: 'Yuk, bikin sesuatu bareng', kicker: 'Hubungi saya' },
 };
 
 export default sections;

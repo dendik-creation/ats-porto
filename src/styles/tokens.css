@@ -22,8 +22,6 @@
   --text-section: 28px;
   --content-width: 644px;
   --gutter: 24px;
-  --home-top: 128px;
-  --page-bottom: 128px;
   --section-gap: 96px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -33,7 +31,6 @@
 
 @media (max-width: 1023px) {
   :root {
-    --home-top: 96px;
     --section-gap: 80px;
   }
 }
@@ -44,8 +41,6 @@
     --leading-body: 25px;
     --text-section: 24px;
     --gutter: 20px;
-    --home-top: 64px;
-    --page-bottom: 80px;
     --section-gap: 64px;
   }
 }

@@ -8,7 +8,7 @@ const sections: SectionsStrings = {
   volunteer: { title: 'Volunteer', kicker: 'Beyond the job' },
   certifications: { title: 'Certifications & Awards', kicker: 'Verified skills, recognized work' },
   languages: { title: 'Languages', kicker: 'How I communicate' },
-  contact: { title: "Let's build something", kicker: 'Get in touch' },
+  contact: { title: "Let's Build Something", kicker: 'Get in touch' },
 };
 
 export default sections;

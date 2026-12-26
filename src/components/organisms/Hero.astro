@@ -28,7 +28,7 @@ const id = locale === 'id';
     }{id ? ', saya memimpin tim engineering.' : ', I lead the engineering team.'}
   </h1>
   <ul class="profile-links" role="list">
-    <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{id ? 'Surel' : 'Email'}</span></a></li>
+    <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{'Email'}</span></a></li>
     {profiles.map(({ network, url }) => (
       <li><a data-motion="link" href={url}><span data-motion="link-text">{network}</span></a></li>
     ))}

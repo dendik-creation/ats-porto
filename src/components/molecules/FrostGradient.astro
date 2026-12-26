@@ -1,0 +1,68 @@
+---
+interface Props {
+  placement?: 'hero' | 'footer';
+}
+
+const { placement = 'hero' } = Astro.props;
+---
+
+<frost-banner class="frost-gradient" data-placement={placement} aria-hidden="true">
+  <canvas class="frost-gradient-canvas"></canvas>
+</frost-banner>
+
+<script>
+  import { mountFrostGradient } from '../../scripts/frost-gradient';
+
+  class FrostBanner extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas');
+      if (canvas) this.cleanup = mountFrostGradient(this, canvas);
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  if (!customElements.get('frost-banner')) customElements.define('frost-banner', FrostBanner);
+</script>
+
+<style>
+  .frost-gradient {
+    position: relative;
+    display: block;
+    flex: none;
+    inline-size: 100%;
+    block-size: clamp(128px, 18vw, 192px);
+    overflow: hidden;
+    background: linear-gradient(151deg, #f1f3f7 0%, #aeb8c8 37%, #4d586b 66%, #151d2a 100%);
+    mask-image: linear-gradient(to bottom, #000 24%, rgb(0 0 0 / 88%) 42%, rgb(0 0 0 / 55%) 64%, rgb(0 0 0 / 16%) 84%, transparent);
+  }
+
+  .frost-gradient[data-placement="footer"] {
+    block-size: clamp(96px, 12vw, 144px);
+    transform: rotate(180deg);
+  }
+
+  .frost-gradient-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .frost-gradient-canvas[data-ready] {
+    opacity: 1;
+    transition: opacity 180ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frost-gradient-canvas { display: none; }
+  }
+</style>

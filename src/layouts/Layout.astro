@@ -5,6 +5,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import { ClientRouter } from 'astro:transitions';
 import { resolveLocale, getCV, t } from '../i18n';
+import FrostGradient from '../components/molecules/FrostGradient.astro';
 import PageTransition from '../components/PageTransition.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
 import { curtain, reducedMotion } from '../scripts/motion/tokens';
@@ -79,6 +80,7 @@ const languagePath = noindex
   <body>
     <PageTransition />
     <a class="skip" href="#main" data-astro-reload>{ui.common.skipToContent}</a>
+    <slot name="banner" />
 
     <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
       <main id="main" tabindex="-1"><slot /></main>
@@ -110,6 +112,7 @@ const languagePath = noindex
         </div>
       </footer>
     </div>
+    <FrostGradient placement="footer" />
 
     <script>
       import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
@@ -177,14 +180,29 @@ const languagePath = noindex
 </html>
 
 <style>
-  .site-shell {
-    --page-top: 80px;
-    width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
-    margin-inline: auto;
-    padding-block: var(--page-top) var(--page-bottom);
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100svh;
   }
 
-  .site-shell--home { --page-top: var(--home-top); }
+  .site-shell {
+    --page-top: 80px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: min(var(--content-width), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: var(--page-top) 12px;
+  }
+
+  main { flex: 1; }
+
+  .site-shell--home {
+    --page-top: 0px;
+    position: relative;
+    margin-block-start: -24px;
+  }
 
   .site-footer {
     margin-block-start: var(--section-gap);

@@ -4,9 +4,9 @@ Use the [FigCraft portfolio file](../.design/dendik-creation-portfolio.figcraft)
 
 ## Reading flow
 
-The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Volunteer, Awards & certifications, footer. Keep the introduction short; let the work and its evidence carry the page.
+The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Volunteer, Awards & certifications, Contact, footer. Keep the introduction short; let the work and its evidence carry the page.
 
-Keep site navigation in the footer with Visitors, the localized RSS feed, and `llms.txt`. Place the EN/ID link beside the theme toggle. The language switch leads to the equivalent page. Contact links belong in the introduction and detail actions next to the content they refer to.
+Keep site navigation in the footer with Visitors, the localized RSS feed, and `llms.txt`. Place the EN/ID link beside the theme toggle. The language switch leads to the equivalent page. The Contact section lists the portfolio email address and LinkedIn with their brand icons.
 
 Project cards and compact rows open the localized project detail. Pinned project and credential details lead back to their homepage sections; other entries lead back to their archives. Experience and Volunteer detail pages lead back to their sections on the localized homepage. In both lists, only the organization name links to the detail; the position, dates, and logo stay outside the link.
 
@@ -17,15 +17,15 @@ Center a reading column up to 644 px wide, with left-aligned text inside it. Use
 | Setting | Desktop, 1024 px and up | Tablet, 640 to 1023 px | Mobile, below 640 px |
 | --- | ---: | ---: | ---: |
 | Side gutters | 24 px | 24 px | 20 px |
-| Homepage top / section gap | 128 / 96 px | 96 / 80 px | 64 / 64 px |
+| Homepage section gap | 96 px | 80 px | 64 px |
 | Interior page top | 80 px | 64 px | 36 px |
 | Home section titles | 28 px | 28 px | 24 px |
 | Introduction, size / line height | 24 / 33 px | 24 / 33 px | 21 / 30 px |
 | Body, size / line height | 18 / 29 px | 18 / 29 px | 16 / 25 px |
 | Detail title, size / line height | 32 / 40 px | 32 / 40 px | 28 / 36 px |
 | Project grid columns | 2 | 2 | 1 |
-| Project grid column / row gap | 24 / 40 px | 20 / 40 px | 20 / 32 px |
-| Project card focus radius | 16 px | 14 px | 12 px |
+| Project grid column / row gap | 24 / 24 px | 20 / 20 px | 20 / 20 px |
+| Project card focus radius | 18 px | 18 px | 18 px |
 
 Use semibold, tightly tracked home section titles. Footer text is 14 / 21 px. Keep shared values in `src/styles/tokens.css`; keep component-specific sizing in scoped styles, such as [`ProjectGrid.astro`](../src/components/molecules/ProjectGrid.astro) and [`ProjectCard.astro`](../src/components/molecules/ProjectCard.astro).
 
@@ -35,7 +35,9 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 ## Components and evidence
 
-- Fit the entire supplied cover into a 5:4 slot in Selected Work and the project archive. On detail pages, show the cover and gallery images at their original proportions. Put any device frames or other artwork in the image file itself.
+- Start the homepage with a full-width Frost Gradient banner against the top edge. Fade the Ash palette into the page background behind the start of the introduction. Rotate the same banner 180 degrees at the bottom edge of every page. Draw only while a banner is in view and limit drawing to about 30 fps. The footer rests on a still frame when the cursor is away. Use the static gradient when WebGL is unavailable or the visitor prefers reduced motion.
+- Use a blue particle field for the 404 number above the recovery links. Let the particles gather on arrival and follow the cursor. Use a static number with reduced motion or when the canvas cannot run.
+- In Selected Work and the project archive, use a 5:4 preview panel with a rounded notch for the detail arrow. Fit the full cover below the notch, and place the title, year, and description below the preview. On detail pages, show the cover and gallery images at their original proportions. Put any device frames or other artwork in the image file itself.
 - Below the project card grid in the archive, use a separate one-column list of [Compact Project Rows](figcraft://node/404) for projects without images. At 640 px and up, put `/` between the title and description. Below 640 px, stack the text without the separator.
 - The homepage shows pinned awards and certifications with a View all link. The archive uses the same row design and keeps awards above certifications.
 - Use the shared square [`ExperienceLogo.astro`](../src/components/atoms/ExperienceLogo.astro) box to the left of the organization and position on Experience and Volunteer lists and detail pages. Use the same square logo asset in both locales. The image fills the box without padding and clips to its rounded corners. Leave the box empty when the logo is missing.

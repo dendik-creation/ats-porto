@@ -6,6 +6,7 @@ export const sectionId = {
   skills: 'skill',
   volunteer: 'volunteer',
   credentials: 'credential',
+  contact: 'contact',
 } as const;
 
 export function portfolioSections(locale: Locale) {
@@ -18,5 +19,6 @@ export function portfolioSections(locale: Locale) {
     { id: sectionId.skills, title: sections.skills.title },
     ...(volunteer.length ? [{ id: sectionId.volunteer, title: sections.volunteer.title }] : []),
     { id: sectionId.credentials, title: certifications.list.title },
+    { id: sectionId.contact, title: sections.contact.title },
   ];
 }

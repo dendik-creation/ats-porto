@@ -1,0 +1,60 @@
+---
+import BrandIcon from '../atoms/BrandIcon.astro';
+import { getCV, resolveLocale, t } from '../../i18n';
+import { sectionId } from '../../i18n/sections';
+
+const locale = resolveLocale(Astro.currentLocale);
+const { email, profiles } = getCV(locale).basics;
+const linkedin = profiles.find(({ network }) => network === 'LinkedIn');
+---
+
+<section aria-labelledby={sectionId.contact}>
+  <h2 class="section-title" id={sectionId.contact} data-motion="section-heading">{t(locale).sections.contact.title}</h2>
+  <ul class="contact-links" role="list">
+    <li>
+      <a data-motion="link" href={`mailto:${email}`}>
+        <span class="contact-icon" aria-hidden="true"><BrandIcon name="Gmail" size={18} /></span>
+        <span data-motion="link-text">{email}</span>
+      </a>
+    </li>
+    {linkedin && (
+      <li>
+        <a data-motion="link" href={linkedin.url}>
+          <span class="contact-icon" aria-hidden="true"><BrandIcon name="LinkedIn" size={18} /></span>
+          <span data-motion="link-text">{linkedin.network}</span>
+        </a>
+      </li>
+    )}
+  </ul>
+</section>
+
+<style>
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li { max-inline-size: 100%; }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    font-size: 16px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .contact-icon { display: flex; flex: none; }
+
+  :global(:root:not([data-motion-active])) a:is(:hover, :focus-visible) [data-motion="link-text"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
