@@ -52,38 +52,113 @@ const facts = [
   stack={{ term: ui.facts.stack, tools: project.keywords }}
 >
   {screenshots.length > 0 && (
-    <details>
-      <summary>{id ? 'Tangkapan layar lainnya' : 'More screenshots'}</summary>
-      <ul role="list">
-        {screenshots.map((src, i) => {
-          const alt = ui.screenshotAlt(project.name, i + 1, screenshots.length);
-          return (
-            <li>
-              <a href={src} data-astro-reload data-image-preview aria-label={ui.openScreenshotAria(alt)} aria-haspopup="dialog">
-                <img src={src} alt={alt} loading="lazy" decoding="async" />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </details>
+    <div>
+      <button class="gallery-toggle" type="button" aria-expanded="false" aria-controls="project-screenshots" hidden>
+        {id ? 'Tangkapan layar lainnya' : 'More screenshots'}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="gallery-panel" id="project-screenshots">
+        <div class="gallery-inner">
+          <ul role="list">
+            {screenshots.map((src, i) => {
+              const alt = ui.screenshotAlt(project.name, i + 1, screenshots.length);
+              return (
+                <li>
+                  <a href={src} data-astro-reload data-image-preview aria-label={ui.openScreenshotAria(alt)} aria-haspopup="dialog">
+                    <img src={src} alt={alt} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
   )}
 </DetailPage>
 
+<script>
+  import { gsap } from 'gsap';
+  import { duration, ease, reducedMotion } from '../../scripts/motion/tokens';
+
+  const reduced = matchMedia(reducedMotion);
+  let animation: gsap.core.Tween | undefined;
+
+  function mountGallery() {
+    const button = document.querySelector<HTMLButtonElement>('button[aria-controls="project-screenshots"]');
+    const panel = document.getElementById('project-screenshots');
+    if (!button?.hidden || !panel) return;
+
+    panel.hidden = true;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const opening = button.getAttribute('aria-expanded') === 'false';
+      button.setAttribute('aria-expanded', String(opening));
+      if (!opening && panel.contains(document.activeElement)) button.focus({ preventScroll: true });
+      panel.inert = !opening;
+      animation?.kill();
+
+      const settle = () => {
+        panel.hidden = !opening;
+        panel.removeAttribute('data-gallery-moving');
+        panel.style.removeProperty('--gallery-rows');
+        animation = undefined;
+      };
+      if (reduced.matches) {
+        settle();
+        return;
+      }
+
+      // A fractional grid row follows the thumbnails as they load and resize.
+      if (panel.hidden) panel.style.setProperty('--gallery-rows', '0fr');
+      panel.setAttribute('data-gallery-moving', '');
+      panel.hidden = false;
+      animation = gsap.to(panel, {
+        '--gallery-rows': opening ? '1fr' : '0fr',
+        duration: opening ? duration.normal : duration.shortExit,
+        ease: opening ? ease.default : ease.exit,
+        onComplete: settle,
+      });
+    });
+  }
+
+  document.addEventListener('astro:before-swap', () => animation?.progress(1));
+  document.addEventListener('astro:after-swap', mountGallery);
+  mountGallery();
+</script>
+
 <style>
-  summary {
+  .gallery-toggle {
     box-sizing: border-box;
-    padding-block: 10px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
     min-block-size: 44px;
     width: fit-content;
     color: var(--ink);
+    background: transparent;
+    border: 0;
     cursor: pointer;
     font-size: 16px;
     font-weight: 500;
     text-underline-offset: 0.22em;
   }
 
-  summary:hover { text-decoration: underline; }
+  .gallery-toggle:not([hidden]) { display: inline-flex; }
+  .gallery-toggle:hover { text-decoration: underline; }
+  .gallery-toggle svg { flex: none; }
+  .gallery-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+  .gallery-panel:not([hidden]) {
+    --gallery-rows: 1fr;
+    display: grid;
+    grid-template-rows: var(--gallery-rows);
+  }
+
+  .gallery-inner { min-block-size: 0; }
+  [data-gallery-moving] > .gallery-inner { overflow: hidden; }
 
   ul {
     display: grid;

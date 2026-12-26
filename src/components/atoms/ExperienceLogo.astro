@@ -18,7 +18,7 @@ const logo = src?.trim();
     flex: none;
     inline-size: 40px;
     block-size: 40px;
-    padding: 6px;
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--surface);
@@ -27,13 +27,12 @@ const logo = src?.trim();
   .experience-logo--large {
     inline-size: 48px;
     block-size: 48px;
-    padding: 8px;
   }
 
   img {
     inline-size: 100%;
     block-size: 100%;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   @media (min-width: 640px) {

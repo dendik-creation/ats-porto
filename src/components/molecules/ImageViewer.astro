@@ -28,7 +28,11 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
 </dialog>
 
 <script>
+  import { gsap } from 'gsap';
+  import { duration, ease, reducedMotion } from '../../scripts/motion/tokens';
+
   const mounted = new WeakSet<HTMLDialogElement>();
+  const reduced = matchMedia(reducedMotion);
 
   function mountViewer() {
     const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
@@ -39,6 +43,8 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
     if (!dialog || mounted.has(dialog) || !article || !image || !caption || !error || typeof dialog.showModal !== 'function') return;
     mounted.add(dialog);
     let trigger: HTMLAnchorElement | null = null;
+    let fade: gsap.core.Tween | undefined;
+    let closing = false;
 
     article.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -48,6 +54,7 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
       if (!link || !thumbnail) return;
 
       event.preventDefault();
+      if (trigger) return;
       trigger = link;
       caption.textContent = link.dataset.imageCaption || thumbnail.alt;
       image.alt = thumbnail.alt;
@@ -55,6 +62,11 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
       error.hidden = true;
       image.src = link.href;
       dialog.showModal();
+      if (!reduced.matches) {
+        fade = gsap.fromTo(dialog, { opacity: 0, '--viewer-scrim-opacity': 0 }, {
+          opacity: 1, '--viewer-scrim-opacity': 1, duration: duration.fast, ease: ease.hover,
+        });
+      }
     });
 
     image.addEventListener('error', () => {
@@ -63,11 +75,37 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
       error.hidden = false;
     });
 
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
+    const dismiss = () => {
+      if (closing || !dialog.open) return;
+      fade?.kill();
+      if (reduced.matches) {
+        dialog.close();
+        return;
+      }
+      closing = true;
+      fade = gsap.to(dialog, {
+        opacity: 0, '--viewer-scrim-opacity': 0, duration: duration.fast, ease: ease.hover,
+        onComplete: () => dialog.close(),
+      });
+    };
 
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dismiss();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      dismiss();
+    });
+    dialog.addEventListener('submit', (event) => {
+      event.preventDefault();
+      dismiss();
+    });
     dialog.addEventListener('close', () => {
+      fade?.kill();
+      fade = undefined;
+      closing = false;
+      dialog.style.removeProperty('opacity');
+      dialog.style.removeProperty('--viewer-scrim-opacity');
       image.removeAttribute('src');
       trigger?.focus({ preventScroll: true });
       trigger = null;
@@ -85,6 +123,7 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
 
   .image-viewer {
     --viewer-gutter: clamp(12px, 2vw, 24px);
+    --viewer-scrim-opacity: 1;
     inline-size: min(70rem, calc(100% - 2 * var(--viewer-gutter)));
     max-inline-size: none;
     max-block-size: calc(100dvh - 2 * var(--viewer-gutter));
@@ -95,7 +134,10 @@ const copy = t(resolveLocale(Astro.currentLocale)).projects.lightbox;
     color: var(--ink);
   }
 
-  .image-viewer::backdrop { background: rgb(0 0 0 / 76%); }
+  .image-viewer::backdrop {
+    background: rgb(0 0 0 / 76%);
+    opacity: var(--viewer-scrim-opacity, 1);
+  }
 
   .viewer-bar {
     display: flex;

@@ -26,7 +26,7 @@ export const cv: CV = {
     {
     slug: 'bi-booster',
     name: 'BI Booster',
-    logo: '',
+    logo: '/static/experiences/bibooster.webp',
     position: 'Chief Technology Officer',
     location: 'Central Java, Indonesia',
     startDate: '2026-03',
@@ -55,7 +55,7 @@ export const cv: CV = {
     {
       slug: 'freelance',
       name: 'Freelance',
-      logo: '',
+      logo: '/favicon.webp',
       position: 'Freelance Software Engineer',
       location: 'Remote',
       startDate: '2025-07',
@@ -70,7 +70,7 @@ export const cv: CV = {
     {
       slug: 'innovasia',
       name: 'PT. Innovasia Inovasi Indonesia',
-      logo: '',
+      logo: '/static/experiences/innovasia.webp',
       position: 'Fullstack Developer, Freelance Remote',
       location: 'West Java, Indonesia',
       startDate: '2024-07',
@@ -87,7 +87,7 @@ export const cv: CV = {
     {
       slug: 'pura-group',
       name: 'PT. Pura Group Indonesia',
-      logo: '',
+      logo: '/static/experiences/pura-group.webp',
       position: 'Fullstack Developer & Database Administrator, Internship',
       location: 'Central Java, Indonesia',
       startDate: '2024-02',
@@ -102,7 +102,7 @@ export const cv: CV = {
     {
       slug: 'humanika-mitra-solusi',
       name: 'PT. Humanika Mitra Solusi',
-      logo: '',
+      logo: '/static/experiences/humanika-mitra-solusi.webp',
       position: 'Fullstack Developer, Internship',
       location: 'Central Java, Indonesia',
       startDate: '2023-06',
@@ -119,7 +119,7 @@ export const cv: CV = {
     {
       slug: 'muria-computer-club',
       organization: 'Muria Computer Club',
-      logo: '',
+      logo: '/static/volunteers/mcc.webp',
       position: 'Educator / Competition Judge',
       location: 'Kudus, Indonesia',
       startDate: '2025-05',
@@ -134,7 +134,7 @@ export const cv: CV = {
     {
       slug: 'pemburu-lomba-skadaku',
       organization: 'Pemburu Lomba Skadaku',
-      logo: '',
+      logo: '/static/volunteers/pbl.webp',
       position: 'Competition Participant',
       location: 'Kudus, Indonesia',
       startDate: '2023-02',
@@ -147,12 +147,11 @@ export const cv: CV = {
     }
   ],
   skills: [
-    { name: 'Frontend', keywords: ['TypeScript', 'Next.js', 'Astro', 'Vue', 'React', 'Flutter', 'shadcn/ui'] },
-    { name: 'Backend', keywords: ['PHP', 'Laravel', 'Django', 'Node.js', 'Go', 'Bun', 'Prisma', 'Drizzle'] },
-    { name: 'Database', keywords: ['MySQL', 'PostgreSQL', 'SQLite', 'Oracle'] },
-    { name: 'Cloud', keywords: ['AWS', 'Firebase', 'FCM', 'Pusher', 'Digital Ocean', 'Nginx', 'Caddy'] },
-    { name: 'Game Engine', keywords: ['Godot', 'Construct 3'] },
-    { name: 'Tools', keywords: ['Git', 'Figma', 'WordPress', 'Docker', 'Obsidian', 'Notion', 'Claude'] },
+    { name: 'Frontend', keywords: ['TypeScript', 'React', 'Next.js', 'Vue', 'Astro', 'Flutter'] },
+    { name: 'Backend', keywords: ['Go', 'Node.js', 'Laravel', 'Django'] },
+    { name: 'Data', keywords: ['PostgreSQL', 'MySQL', 'Oracle', 'Redis'] },
+    { name: 'Delivery', keywords: ['Docker', 'AWS', 'Cloudflare', 'Caddy', 'Nginx'] },
+    { name: 'Tool', keywords: ['Git', 'Notion', 'Figma', 'Wordpress', 'Godot', 'Construct 3'] },
   ],
   projects: [
     {
@@ -266,7 +265,7 @@ export const cv: CV = {
         'SNUMAKU PKWU teaches entrepreneurship to vocational students. Built with Godot, the app is available on Google Play.',
       date: '2025-12',
       role: 'Lead Interactive Developer',
-      keywords: ['Godot', 'Figma', 'UI/UX Design', 'Interactive Multimedia'],
+      keywords: ['Godot', 'Figma'],
       images: [
         "/projects/snumaku-pkwu/1.webp",
         "/projects/snumaku-pkwu/2.webp",
@@ -279,24 +278,16 @@ export const cv: CV = {
       slug: 'keras',
       isPin: true,
       name: 'KeRaS.',
-      cardDescription: 'Plan your course schedule before registration opens.',
-      detailSummary: 'Put together your weekly timetable before course registration opens.',
-      screenshotCaption: 'The course list sits next to the weekly timetable.',
+      cardDescription: 'Plan your UMK course schedule on Windows or Android.',
+      detailSummary: 'Compare class times and save a weekly timetable without clashes before registration opens.',
+      screenshotCaption: 'The course list and weekly timetable in the web version of KeRaS.',
       description:
-        "Students can browse course sections and see how they fit into a weekly timetable before submitting registration requests. KeRaS is an open-source PWA. It reads course data from the campus portal and doesn't need its own database.",
+        'I built KeRaS for students at Universitas Muria Kudus. You can install it on Windows (.exe) or Android (.apk). The app pulls class times directly from the campus portal and saves your plan on your device. When registration opens, send your choices through KeRaS, then check your enrollment in the official UMK portal.',
       seoDescription:
-        'KeRaS helps students plan course schedules. The open-source PWA scrapes course data from the campus portal and runs without its own database.',
+        'KeRaS helps UMK students compare classes and check for timetable clashes. Download the Windows installer (.exe) or the Android app (.apk).',
       date: '2026-01',
       role: 'Creator & Lead Engineer',
-      keywords: [
-        'Next.js',
-        'TypeScript',
-        'Bun',
-        'PostHog',
-        'Docker',
-        'Cloudflare',
-        'Redis'
-      ],
+      keywords: ['Tauri', 'Rust', 'React', 'TypeScript', 'Vite', 'Node.js', 'PostgreSQL', 'Drizzle'],
       images: [
         "/projects/keras/1.webp",
         "/projects/keras/2.webp",
@@ -304,7 +295,7 @@ export const cv: CV = {
         "/projects/keras/4.webp",
         "/projects/keras/5.webp",
       ],
-      links: { repo: 'https://github.com/dendik-creation/keras', live: 'https://keras.dendikcreation.dev' },
+      links: { live: 'https://keras.dendikcreation.dev' },
     },
     {
       slug: 'bi-booster',

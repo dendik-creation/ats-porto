@@ -28,7 +28,7 @@ export const cv: CV = {
     {
     slug: 'bi-booster',
     name: 'BI Booster',
-    logo: '',
+    logo: '/static/experiences/bibooster.webp',
     position: 'Chief Technology Officer',
     location: 'Jawa Tengah, Indonesia',
     startDate: '2026-03',
@@ -56,7 +56,7 @@ export const cv: CV = {
     {
       slug: 'freelance',
       name: 'Freelance',
-      logo: '',
+      logo: '/favicon.webp',
       position: 'Software Engineer Freelance',
       location: 'Remote',
       startDate: '2025-07',
@@ -71,7 +71,7 @@ export const cv: CV = {
     {
       slug: 'innovasia',
       name: 'PT. Innovasia Inovasi Indonesia',
-      logo: '',
+      logo: '/static/experiences/innovasia.webp',
       position: 'Fullstack Developer, Freelance Remote',
       location: 'Jawa Barat, Indonesia',
       startDate: '2024-07',
@@ -88,7 +88,7 @@ export const cv: CV = {
     {
       slug: 'pura-group',
       name: 'PT. Pura Group Indonesia',
-      logo: '',
+      logo: '/static/experiences/pura-group.webp',
       position: 'Fullstack Developer & Database Administrator, Magang',
       location: 'Jawa Tengah, Indonesia',
       startDate: '2024-02',
@@ -103,7 +103,7 @@ export const cv: CV = {
     {
       slug: 'humanika-mitra-solusi',
       name: 'PT. Humanika Mitra Solusi',
-      logo: '',
+      logo: '/static/experiences/humanika-mitra-solusi.webp',
       position: 'Fullstack Developer, Magang',
       location: 'Jawa Tengah, Indonesia',
       startDate: '2023-06',
@@ -120,7 +120,7 @@ export const cv: CV = {
     {
       slug: 'muria-computer-club',
       organization: 'Muria Computer Club',
-      logo: '',
+      logo: '/static/volunteers/mcc.webp',
       position: 'Edukator / Juri Lomba',
       location: 'Kudus, Indonesia',
       startDate: '2025-05',
@@ -135,7 +135,7 @@ export const cv: CV = {
     {
       slug: 'pemburu-lomba-skadaku',
       organization: 'Pemburu Lomba Skadaku',
-      logo: '',
+      logo: '/static/volunteers/pbl.webp',
       position: 'Pemburu',
       location: 'Kudus, Indonesia',
       startDate: '2023-02',
@@ -148,12 +148,11 @@ export const cv: CV = {
     }
   ],
   skills: [
-    { name: 'Frontend', keywords: ['TypeScript', 'Next.js', 'Astro', 'Vue', 'React', 'Flutter', 'shadcn/ui'] },
-    { name: 'Backend', keywords: ['PHP', 'Laravel', 'Django', 'Node.js', 'Go', 'Bun', 'Prisma', 'Drizzle'] },
-    { name: 'Database', keywords: ['MySQL', 'PostgreSQL', 'SQLite', 'Oracle'] },
-    { name: 'Cloud', keywords: ['AWS', 'Firebase', 'FCM', 'Pusher', 'Digital Ocean', 'Nginx', 'Caddy'] },
-    { name: 'Game Engine', keywords: ['Godot', 'Construct 3'] },
-    { name: 'Tools', keywords: ['Git', 'Figma', 'WordPress', 'Docker', 'Obsidian', 'Notion', 'Claude'] },
+    { name: 'Frontend', keywords: ['TypeScript', 'React', 'Next.js', 'Vue', 'Astro', 'Flutter'] },
+    { name: 'Backend', keywords: ['Go', 'Node.js', 'Laravel', 'Django'] },
+    { name: 'Data', keywords: ['PostgreSQL', 'MySQL', 'Oracle', 'Redis'] },
+    { name: 'Deployment', keywords: ['Docker', 'AWS', 'Cloudflare', 'Caddy', 'Nginx'] },
+    { name: 'Alat', keywords: ['Git', 'Notion', 'Figma', 'Wordpress', 'Godot', 'Construct3'] },
   ],
   projects: [
     {
@@ -280,24 +279,16 @@ export const cv: CV = {
       slug: 'keras',
       isPin: true,
       name: 'KeRaS.',
-      cardDescription: 'Susun jadwal kuliah sebelum pengisian KRS dibuka.',
-      detailSummary: 'Rencanakan jadwal mingguan sebelum masuk masa pengisian KRS.',
-      screenshotCaption: 'Daftar mata kuliah ada di sebelah jadwal mingguan.',
+      cardDescription: 'Susun jadwal KRS UMK di Windows atau Android.',
+      detailSummary: 'Bandingkan jam kuliah dan simpan jadwal yang tidak bentrok sebelum pengisian KRS dibuka.',
+      screenshotCaption: 'Daftar mata kuliah dan jadwal mingguan di KeRaS versi web.',
       description:
-        'Mahasiswa bisa melihat pilihan kelas dan menyusunnya di jadwal mingguan sebelum mengirim permintaan KRS. KeRaS adalah PWA open-source yang mengambil data mata kuliah dari portal kampus lewat scraping dan berjalan tanpa database sendiri.',
+        'Saya membuat KeRaS untuk mahasiswa Universitas Muria Kudus. Aplikasinya bisa kamu pasang di Windows (.exe) atau Android (.apk). KeRaS mengambil jadwal kelas langsung dari portal kampus dan menyimpan rencanamu di perangkat. Saat pengisian KRS dibuka, kirim pilihan kelas lewat KeRaS, lalu cek hasilnya di portal resmi UMK.',
       seoDescription:
-        'KeRaS membantu mahasiswa menyusun jadwal KRS. PWA open-source ini membaca data dari portal kampus dan berjalan tanpa database sendiri.',
+        'KeRaS membantu mahasiswa UMK membandingkan kelas dan mengecek bentrok jadwal KRS. Unduh versi Windows (.exe) atau Android (.apk).',
       date: '2026-01',
       role: 'Kreator & Lead Engineer',
-      keywords: [
-        'Next.js',
-        'TypeScript',
-        'Bun',
-        'PostHog',
-        'Docker',
-        'Cloudflare',
-        'Redis'
-      ],
+      keywords: ['Tauri', 'Rust', 'React', 'TypeScript', 'Vite', 'Node.js', 'PostgreSQL', 'Drizzle'],
       images: [
         "/projects/keras/1.webp",
         "/projects/keras/2.webp",
@@ -305,7 +296,7 @@ export const cv: CV = {
         "/projects/keras/4.webp",
         "/projects/keras/5.webp",
       ],
-      links: { repo: 'https://github.com/dendik-creation/keras', live: 'https://keras.dendikcreation.dev' },
+      links: { live: 'https://keras.dendikcreation.dev' },
     },
     {
       slug: 'bi-booster',
