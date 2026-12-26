@@ -4,6 +4,7 @@ import ProjectGrid from '../molecules/ProjectGrid.astro';
 import ProjectRow from '../molecules/ProjectRow.astro';
 import { groupProjectsForArchive } from '../molecules/project-cover';
 import { getCV, t, resolveLocale } from '../../i18n';
+import { sectionId } from '../../i18n/sections';
 
 const locale = resolveLocale(Astro.currentLocale);
 const ui = t(locale);
@@ -11,9 +12,9 @@ const home = getRelativeLocaleUrl(locale, '/');
 const { cards, rows } = groupProjectsForArchive(getCV(locale).projects);
 ---
 
-<section class="archive" aria-labelledby="all-projects-title">
-  <a data-motion="link" href={`${home}#projects-title`}><span data-motion="link-text">{locale === 'id' ? 'Kembali ke portofolio' : 'Back to portfolio'}</span></a>
-  <h1 id="all-projects-title" data-motion="section-heading">{ui.projects.all.title}</h1>
+<section class="archive" aria-labelledby={sectionId.projects}>
+  <a data-motion="link" href={`${home}#${sectionId.projects}`}><span data-motion="link-text">{locale === 'id' ? 'Kembali ke portofolio' : 'Back to portfolio'}</span></a>
+  <h1 id={sectionId.projects} data-motion="section-heading">{ui.projects.all.title}</h1>
   {cards.length > 0 && <ProjectGrid projects={cards} heading="h2" />}
   {rows.length > 0 && (
     <ul class="project-rows" role="list" data-motion="highlight-list" aria-label={locale === 'id' ? 'Proyek tanpa gambar' : 'Projects without images'}>

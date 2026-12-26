@@ -1,5 +1,6 @@
 import { getCV } from '../../i18n';
 import { DEFAULT_LOCALE, type Locale } from '../../i18n/locales';
+import type { sectionId } from '../../i18n/sections';
 
 export function pagePath(locale: Locale, pathname: string): string {
   const barePath = pathname.replace(/^\/id(?=\/|$)/, '').replace(/\/+$/, '');
@@ -8,6 +9,10 @@ export function pagePath(locale: Locale, pathname: string): string {
 
 export function projectPath(locale: Locale, slug: string): string {
   return pagePath(locale, `/projects/${slug}`);
+}
+
+export function sectionPath(locale: Locale, id: (typeof sectionId)[keyof typeof sectionId]): string {
+  return `${pagePath(locale, '/')}#${id}`;
 }
 
 export function rssPath(locale: Locale): string {

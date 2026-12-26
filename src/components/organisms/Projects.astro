@@ -2,7 +2,8 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import ProjectGrid from '../molecules/ProjectGrid.astro';
 import SectionHeading from '../molecules/SectionHeading.astro';
-import { getCV, resolveLocale } from '../../i18n';
+import { getCV, resolveLocale, t } from '../../i18n';
+import { sectionId } from '../../i18n/sections';
 
 const locale = resolveLocale(Astro.currentLocale);
 const projects = getCV(locale).projects
@@ -10,10 +11,10 @@ const projects = getCV(locale).projects
   .sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<section aria-labelledby="projects-title">
+<section aria-labelledby={sectionId.projects}>
   <SectionHeading
-    id="projects-title"
-    title={locale === 'id' ? 'Karya pilihan' : 'Selected work'}
+    id={sectionId.projects}
+    title={t(locale).sections.projects.title}
     href={getRelativeLocaleUrl(locale, '/projects')}
     label={locale === 'id' ? 'Lihat arsip' : 'View archive'}
   />

@@ -3,6 +3,7 @@ import ExperienceLogo from '../atoms/ExperienceLogo.astro';
 import { monthYear } from '../../data/format';
 import { getCV, resolveLocale, t } from '../../i18n';
 import { experienceHref, volunteerHref } from '../../i18n/experience';
+import { sectionId } from '../../i18n/sections';
 
 interface Props {
   kind?: 'work' | 'volunteer';
@@ -13,7 +14,7 @@ const locale = resolveLocale(Astro.currentLocale);
 const cv = getCV(locale);
 const isVolunteer = kind === 'volunteer';
 const section = isVolunteer ? 'volunteer' : 'experience';
-const headingId = `${section}-title`;
+const headingId = sectionId[section];
 const heading = t(locale).sections[section].title;
 const entries = isVolunteer ? cv.volunteer.map(({ organization, ...entry }) => ({ ...entry, name: organization })) : cv.work;
 const entryHref = isVolunteer ? volunteerHref : experienceHref;

@@ -1,6 +1,7 @@
 import { getCV, type Locale } from '../../i18n';
 import { experienceHref } from '../../i18n/experience';
-import { discoveryResponse, pagePath, projectPath, rssPath, rssTitle } from './discovery';
+import { portfolioSections, sectionId } from '../../i18n/sections';
+import { discoveryResponse, pagePath, projectPath, rssPath, rssTitle, sectionPath } from './discovery';
 
 function escapeXml(value: string): string {
   return value
@@ -13,10 +14,13 @@ function escapeXml(value: string): string {
 
 export function portfolioFeed(locale: Locale, site?: URL): Response {
   const { basics, projects, work } = getCV(locale);
-  const canonical = (path: string) => escapeXml(new URL(path, site ?? basics.url).href);
+  const absolute = (path: string) => escapeXml(new URL(path, site ?? basics.url).href);
   const description = locale === 'id'
     ? 'Proyek dan pengalaman kerja dari portofolio Dendi’ Setiawan.'
     : 'Projects and work experience from Dendi’ Setiawan’s portfolio.';
+  const relatedLinks = portfolioSections(locale)
+    .filter(({ id }) => id === sectionId.projects || id === sectionId.experience)
+    .map(({ id, title }) => `    <atom:link href="${absolute(sectionPath(locale, id))}" rel="related" title="${escapeXml(title)}" />`);
   const entries = [
     ...projects.map((project) => ({
       title: project.name,
@@ -36,7 +40,7 @@ export function portfolioFeed(locale: Locale, site?: URL): Response {
   const items = entries
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((entry) => {
-      const url = canonical(entry.path);
+      const url = absolute(entry.path);
       // The CV gives a timeline month, not a publication timestamp.
       return `    <item>
       <title>${escapeXml(entry.title)}</title>
@@ -52,8 +56,9 @@ export function portfolioFeed(locale: Locale, site?: URL): Response {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(rssTitle(locale))}</title>
-    <link>${canonical(pagePath(locale, '/'))}</link>
-    <atom:link href="${canonical(rssPath(locale))}" rel="self" type="application/rss+xml" />
+    <link>${absolute(pagePath(locale, '/'))}</link>
+    <atom:link href="${absolute(rssPath(locale))}" rel="self" type="application/rss+xml" />
+${relatedLinks.join('\n')}
     <description>${escapeXml(description)}</description>
     <language>${locale}</language>
     <ttl>60</ttl>

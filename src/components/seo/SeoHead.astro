@@ -3,8 +3,9 @@ import { getCV, t, type Locale } from '../../i18n';
 import type { Certificate } from '../../data/cv';
 import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
 import { experienceHref, volunteerHref } from '../../i18n/experience';
+import { portfolioSections, sectionId } from '../../i18n/sections';
 import { groupProjectsForArchive, projectCover } from '../molecules/project-cover';
-import { pagePath, projectPath, rssPath, rssTitle } from './discovery';
+import { pagePath, projectPath, rssPath, rssTitle, sectionPath } from './discovery';
 
 interface Props {
   locale: Locale;
@@ -91,6 +92,11 @@ if (home) {
       {
         ...schemaPage,
         '@type': 'ProfilePage',
+        hasPart: portfolioSections(locale).map(({ id, title }) => ({
+          '@type': 'WebPageElement',
+          name: title,
+          url: absolute(sectionPath(locale, id)),
+        })),
         mainEntity: {
           ...person,
           jobTitle: basics.label,
@@ -121,6 +127,7 @@ if (home) {
     ...schemaPage,
     '@type': 'CollectionPage',
     mainEntity: {
+      '@id': `${canonical}#${projectsIndex ? sectionId.projects : sectionId.credentials}`,
       '@type': 'ItemList',
       numberOfItems: items.length,
       itemListElement: items.map(({ slug, name }, index) => ({

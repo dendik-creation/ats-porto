@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Project } from '../../data/cv';
 import { monthYear, projectLinks } from '../../data/format';
 import { resolveLocale, t } from '../../i18n';
+import { sectionId } from '../../i18n/sections';
 import DetailPage from '../molecules/DetailPage.astro';
 import { projectCover } from '../molecules/project-cover';
 
@@ -16,7 +17,7 @@ const id = locale === 'id';
 const ui = t(locale).projects;
 const home = getRelativeLocaleUrl(locale, '/');
 const back = project.isPin
-  ? { href: `${home}#projects-title`, label: id ? 'Kembali ke portofolio' : 'Back to portfolio' }
+  ? { href: `${home}#${sectionId.projects}`, label: id ? 'Kembali ke portofolio' : 'Back to portfolio' }
   : { href: getRelativeLocaleUrl(locale, '/projects'), label: id ? 'Kembali ke arsip' : 'Back to archive' };
 const actions = projectLinks(project, locale);
 

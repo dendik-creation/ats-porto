@@ -18,14 +18,14 @@ const id = locale === 'id';
     </div>
   </div>
   <h1 data-page-intro>
-    {id ? 'Halo, saya ' : 'Hey, I’m '}<strong>{name}</strong>{
+    {id ? 'Halo, saya ' : 'Hi, I’m '}<strong>{name}</strong>{
       id
-        ? `, fullstack developer di ${basics.location.city}, Indonesia. Saya memimpin tim engineering di `
-        : `, a fullstack developer in ${basics.location.city}, Indonesia. I lead engineering at `
+        ? `, full-stack developer di ${basics.location.city}, Indonesia. Saya bikin aplikasi web dan mobile. Di `
+        : `, a full-stack developer based in ${basics.location.city}, Indonesia. I build web and mobile apps. At `
     }{biBooster
       ? <a data-motion="link" href={getRelativeLocaleUrl(locale, `/projects/${biBooster.slug}`)}>{biBooster.name.replace(' ', '\u00a0')}</a>
       : 'BI Booster'
-    }{id ? ' dan membangun aplikasi web dan mobile.' : ' and build web and mobile apps.'}
+    }{id ? ', saya memimpin tim engineering.' : ', I lead the engineering team.'}
   </h1>
   <ul class="profile-links" role="list">
     <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{id ? 'Surel' : 'Email'}</span></a></li>

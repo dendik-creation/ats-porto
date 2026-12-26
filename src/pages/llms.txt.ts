@@ -1,13 +1,16 @@
 import type { APIRoute } from 'astro';
-import { getCV, t } from '../i18n';
+import { getCV, t, type Locale } from '../i18n';
 import { credentialHref, credentialsHref } from '../i18n/credentials';
 import { experienceHref, volunteerHref } from '../i18n/experience';
-import { discoveryResponse, pagePath, projectPath, rssPath } from '../components/seo/discovery';
+import { portfolioSections } from '../i18n/sections';
+import { discoveryResponse, pagePath, projectPath, rssPath, sectionPath } from '../components/seo/discovery';
 
 export const GET: APIRoute = ({ site }) => {
   const cv = getCV('en');
   const { basics } = cv;
   const absolute = (path: string) => new URL(path, site ?? basics.url).href;
+  const sectionLinks = (locale: Locale) => portfolioSections(locale)
+    .map(({ id, title }) => `[${title}](${absolute(sectionPath(locale, id))})`).join(', ');
   const projects = cv.projects.filter(({ isPin }) => isPin).map(({ slug, name, seoDescription }) =>
     `- [${name}](${absolute(projectPath('en', slug))}) · [ID](${absolute(projectPath('id', slug))}): ${seoDescription}`,
   );
@@ -29,8 +32,8 @@ ${basics.summary}
 
 ## Portfolio
 
-- [Portfolio (English)](${absolute(pagePath('en', '/'))}): Experience, skills, selected work, volunteering, credentials, and contact.
-- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): Pengalaman, keahlian, karya pilihan, kegiatan relawan, kredensial, dan kontak.
+- [Portfolio (English)](${absolute(pagePath('en', '/'))}): ${sectionLinks('en')}, and contact.
+- [Portofolio (Bahasa Indonesia)](${absolute(pagePath('id', '/'))}): ${sectionLinks('id')}, dan kontak.
 - [${t('en').projects.all.title}](${absolute(pagePath('en', '/projects'))}): ${t('en').projects.all.seoDescription}
 - [${t('id').projects.all.title}](${absolute(pagePath('id', '/projects'))}): ${t('id').projects.all.seoDescription}
 

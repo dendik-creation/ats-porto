@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { monthYear } from '../../data/format';
 import { getCV, resolveLocale, t } from '../../i18n';
 import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
+import { sectionId } from '../../i18n/sections';
 import SectionHeading from '../molecules/SectionHeading.astro';
 
 interface Props {
@@ -21,16 +22,16 @@ const groups = [
 ].filter(({ items }) => items.length > 0);
 ---
 
-<section id="credentials" class:list={{ archive }} aria-labelledby="credentials-title">
+<section class:list={{ archive }} aria-labelledby={sectionId.credentials}>
   {archive ? (
     <header class="archive-heading">
-      <a class="back-link" data-motion="link" href={`${getRelativeLocaleUrl(locale, '/')}#credentials`}>
+      <a class="back-link" data-motion="link" href={`${getRelativeLocaleUrl(locale, '/')}#${sectionId.credentials}`}>
         <span data-motion="link-text">{copy.backHome}</span>
       </a>
-      <h1 id="credentials-title" data-motion="section-heading">{copy.title}</h1>
+      <h1 id={sectionId.credentials} data-motion="section-heading">{copy.title}</h1>
     </header>
   ) : (
-    <SectionHeading id="credentials-title" title={copy.title} href={credentialsHref(locale)} label={copy.viewAll} />
+    <SectionHeading id={sectionId.credentials} title={copy.title} href={credentialsHref(locale)} label={copy.viewAll} />
   )}
   {groups.map(({ label, items }) => (
     <div class="credential-group">

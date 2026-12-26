@@ -2,7 +2,7 @@ import type { SectionsStrings } from '../../ui.types';
 
 const sections: SectionsStrings = {
   about: { title: 'About', kicker: 'Who / Where' },
-  skills: { title: 'Stack', kicker: 'What I build with' },
+  skills: { title: 'Skills', kicker: 'What I build with' },
   projects: { title: 'Selected work', kicker: (count) => `${count} projects` },
   experience: { title: 'Experience', kicker: "Where I've shipped" },
   volunteer: { title: 'Volunteer', kicker: 'Beyond the job' },

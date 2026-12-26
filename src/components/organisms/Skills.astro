@@ -1,13 +1,14 @@
 ---
 import ToolIconList from '../molecules/ToolIconList.astro';
-import { getCV, resolveLocale } from '../../i18n';
+import { getCV, resolveLocale, t } from '../../i18n';
+import { sectionId } from '../../i18n/sections';
 
 const locale = resolveLocale(Astro.currentLocale);
 const skills = getCV(locale).skills.filter(({ keywords }) => keywords.length > 0);
 ---
 
-<section aria-labelledby="skills-title">
-  <h2 class="section-title" id="skills-title" data-motion="section-heading">{locale === 'id' ? 'Keahlian' : 'Skills'}</h2>
+<section aria-labelledby={sectionId.skills}>
+  <h2 class="section-title" id={sectionId.skills} data-motion="section-heading">{t(locale).sections.skills.title}</h2>
   <dl>
     {skills.map(({ name, keywords }) => (
       <div class="discipline">
