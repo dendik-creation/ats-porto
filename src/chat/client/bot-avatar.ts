@@ -7,20 +7,23 @@ export function mountBotAvatar(host: HTMLElement) {
   const root = createRoot(host);
   const panel = document.querySelector<HTMLDialogElement>('#portfolio-chat');
   const inPanel = panel?.contains(host);
+  const welcome = host.closest<HTMLElement>('[data-chat-empty]');
   const motion = matchMedia(reducedMotion);
   const render = () => {
+    const working = inPanel ? host.hasAttribute('data-working') : panel?.hasAttribute('data-answering');
     root.render(createElement(BotAvatar, {
-      type: 'clover',
+      type: 'ghost',
       size: Number(host.dataset.size),
-      shading: 'plastic',
       interactive: false,
       jumpEvery: 0,
-      state: panel?.hasAttribute('data-answering') ? 'working' : 'default',
-      paused: motion.matches || (inPanel ? !panel?.open : Boolean(panel?.open)),
+      state: working ? 'working' : 'default',
+      paused: motion.matches || (inPanel ? !panel?.open || welcome?.hidden === true : Boolean(panel?.open)),
     }));
   };
   const state = new MutationObserver(render);
-  if (panel) state.observe(panel, { attributes: true, attributeFilter: ['open', 'data-answering'] });
+  if (panel) state.observe(panel, { attributes: true, attributeFilter: inPanel ? ['open'] : ['open', 'data-answering'] });
+  if (inPanel) state.observe(host, { attributes: true, attributeFilter: ['data-working'] });
+  if (welcome) state.observe(welcome, { attributes: true, attributeFilter: ['hidden'] });
   motion.addEventListener('change', render);
   render();
   return () => {

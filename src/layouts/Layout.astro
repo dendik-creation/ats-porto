@@ -85,7 +85,7 @@ const languagePath = noindex
     <slot name="banner" />
 
     <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
-      <div class="site-chat-entry">
+      <div class="site-chat-entry" data-chat-anchor>
         <a class="site-chat-trigger" href="#portfolio-chat" data-astro-reload data-chat-open aria-expanded="false" aria-controls="portfolio-chat" hidden>
           <ChatBotAvatar size={32} />
           <span data-chat-open-label data-label-en={t('en').chat.open} data-label-id={t('id').chat.open}>{ui.chat.open}</span>
@@ -212,7 +212,12 @@ const languagePath = noindex
     position: absolute;
     inset-inline-end: 0;
     inset-block-start: max(2px, calc(var(--page-top) / 2 - 19px));
+    display: flex;
+    justify-content: flex-end;
+    inline-size: 100%;
+    block-size: 44px;
     z-index: 1;
+    pointer-events: none;
   }
 
   .site-chat-trigger {
@@ -225,11 +230,52 @@ const languagePath = noindex
     font-weight: 520;
     text-decoration: none;
     text-underline-offset: 0.23em;
+    pointer-events: auto;
   }
 
   .site-chat-trigger[hidden] { display: none; }
   .site-chat-trigger:is(:hover, :focus-visible, [aria-expanded='true']) span { text-decoration: underline; }
   .site-chat-trigger[aria-busy='true'] { cursor: progress; }
+
+  .site-chat-trigger[data-chat-peek] {
+    position: fixed;
+    inset-block-start: env(safe-area-inset-top, 0px);
+    inset-inline-end: calc(var(--chat-push, 0px) + max(8px, env(safe-area-inset-right, 0px)));
+    padding-inline: 7px 13px;
+    border: 1px solid var(--line);
+    border-block-start: 0;
+    border-radius: 0 0 14px 14px;
+    background: var(--page);
+  }
+
+  .site-chat-trigger[data-chat-peek]:is(:hover, :focus-visible) { background: var(--surface); }
+
+  @media (min-width: 1280px) {
+    .site-chat-trigger[data-chat-peek][aria-expanded='true'] {
+      inset-inline-end: calc(var(--chat-push, 0px) + max(1px, env(safe-area-inset-right, 0px)));
+      gap: 2px;
+      padding-inline: 4px 6px;
+      font-size: 13px;
+    }
+  }
+
+  :global(html:has(.site-chat-trigger[data-chat-peek])) {
+    scroll-padding-block-start: calc(52px + env(safe-area-inset-top, 0px));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-chat-trigger[data-chat-peek] { animation: chat-peek-in 320ms var(--ease) both; }
+    .site-chat-trigger[data-chat-peek] :global(chat-bot-avatar) {
+      translate: 0 -4px;
+      transition: translate 200ms var(--ease);
+    }
+    .site-chat-trigger[data-chat-peek]:is(:hover, :focus-visible) :global(chat-bot-avatar) { translate: 0 0; }
+  }
+
+  @keyframes chat-peek-in {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
 
   main { flex: 1; }
 

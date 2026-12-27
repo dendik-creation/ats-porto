@@ -8,7 +8,7 @@ Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n
 
 | Collection | Rendering |
 | --- | --- |
-| `basics` | The introduction uses the person's name and region, the email link, and GitHub and LinkedIn profiles. The other profiles can still be present in the CV without appearing in the introduction. |
+| `basics` | The introduction uses the person's name and country code, the email link, and GitHub and LinkedIn profiles. The localized CV still provides the region for discovery and public assistant context. |
 | `projects` | [`Projects.astro`](../src/components/organisms/Projects.astro) includes only `isPin: true` in Selected Work, newest first. The [archive](../src/components/templates/ProjectsIndex.astro) includes every project: cards with covers first, then a separate list of rows without covers. Each group is newest first. [`ProjectDetail.astro`](../src/components/templates/ProjectDetail.astro) uses the same record for the summary, evidence, stack, date, and external actions. |
 | `work` | [`Experience.astro`](../src/components/organisms/Experience.astro) uses the CV order. The list shows the organization, position, and period. The [detail](../src/components/templates/ExperienceDetail.astro) adds location, summary, contributions, and `keywords` as the technology stack. An omitted or blank `logo` leaves the reserved box empty. |
 | `skills` | The CV owns the homepage skill groups, their labels, and tool order. [`Skills.astro`](../src/components/organisms/Skills.astro) renders the localized list directly, and profile metadata uses the same tool list. Keep project and work stacks in their respective `keywords` fields. |
@@ -21,7 +21,7 @@ Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n
 
 The [chat knowledge builder](../src/chat/server/knowledge.ts) reads the same EN and ID CVs at build time. It joins matching records by collection and slug and keeps the canonical detail URLs, useful descriptions, contributions, stacks, and public links. It strips HTML markup and omits local asset paths, the downloadable CV URL, unlisted contact profiles, and standalone credential IDs. Public credential verification URLs can still be included. The generated knowledge module is server-only.
 
-Projects and credentials marked `isPin: true` take priority in broad chat previews. Work and volunteer previews follow CV order. Chat links use the same published route and section helpers as the portfolio. Update facts in the CVs; edit the [server prompt](../src/chat/server/prompt.ts) for response style or the [localized chat dictionaries](../src/i18n/ui/) for interface copy. The build logs the record count and knowledge size. See [Portfolio assistant](CHATBOT.md#replies-and-sources) for preview and link behavior.
+Projects and credentials marked `isPin: true` take priority in broad chat previews. Work and volunteer previews follow CV order. Chat links use the same published route and section helpers as the portfolio. Update facts in the CVs; edit the [server prompt](../src/chat/server/prompt.ts) for Dion's response style or the [localized chat dictionaries](../src/i18n/ui/) for interface copy. The build logs the record count and knowledge size. See [Dion](CHATBOT.md#replies-and-sources) for preview and link behavior.
 
 ## Publishing rules
 

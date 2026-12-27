@@ -20,4 +20,4 @@ This is Dendi' Setiawan's personal portfolio for recruiters, prospective clients
 
 **Evidence**: A screenshot or document that lets a visitor see the work or credential for themselves.
 
-**Portfolio assistant**: A guide that answers questions about the public portfolio and points visitors to the relevant evidence. A **preview** shows a few entries from a collection; the archive or homepage section holds the complete list.
+**Dion**: DendikCreation's personal AI assistant and digital storyteller. Dion helps visitors discover Dendi's published work and points to the relevant evidence. A **preview** shows a few entries from a collection; the archive or homepage section holds the complete list.

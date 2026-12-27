@@ -1,6 +1,8 @@
-# Portfolio assistant
+# Dion
 
-Portfolio pages are prerendered. [`POST /api/chat`](../src/pages/api/chat.ts) runs on demand and streams replies from an OpenAI-compatible provider. Opening the panel loads the chat controller and Markdown renderer without calling the provider. See [Chat sidebar](DESIGN.md#chat-sidebar) for the layout, avatar, and motion.
+Dion is DendikCreation's personal AI assistant and digital storyteller. The name comes from **D**end**i**kCreati**on**. The greeting uses “Dendi builds. Dion tells.” or “Dendi berkarya. Dion bercerita.” In Dion's own voice: “Dendi builds things. I tell their stories.” / “Dendi yang berkarya, aku yang bercerita.” Dion speaks for himself and describes Dendi's work in the third person.
+
+Portfolio pages are prerendered. [`POST /api/chat`](../src/pages/api/chat.ts) runs on demand and streams replies from an OpenAI-compatible provider. Opening the panel loads the chat controller and Markdown renderer and reads the current quota without calling the provider. See [Chat sidebar](DESIGN.md#chat-sidebar) for the layout, avatar, and motion.
 
 ## Replies and sources
 
@@ -14,6 +16,8 @@ Portfolio pages are prerendered. [`POST /api/chat`](../src/pages/api/chat.ts) ru
 Questions go to the configured provider with public portfolio context and up to six earlier messages. The app keeps chat history in the current tab's `sessionStorage`, or in memory if storage is unavailable. Stop keeps partial text. Retry reuses the last question. New conversation clears the tab's chat.
 
 Redis keeps request counters and an expiring lock using a keyed hash of the client IP. The per-client minute limit, per-client daily limit, and global daily limit are checked together. A generation uses one quota slot; a configured fallback can make one extra provider call before any answer text reaches the visitor. Use separate Redis databases for local testing, Vercel Preview, and Production if their counters need to be independent. Tokens for the same database share its counters.
+
+The usage ring reads the current client's daily total and configured limit from [`GET /api/chat/usage`](../src/pages/api/chat/usage.ts). Completed replies send the reservation's daily usage in `done`. Stopping a reply or starting a new conversation does not refund a reserved request. Opening the sidebar again refreshes the total.
 
 ## Local setup
 
@@ -50,7 +54,7 @@ Use the model IDs available to your provider account. Test that each model accep
 1. In project **Settings → General**, use Node.js 24.x. Keep the existing Astro preset and `master` production branch. Leave the custom domain and redirects in place.
 2. Under **Settings → Environment Variables**, set provider and Redis variables for **Production** and mark credentials as sensitive. For **Preview**, leave them unset to keep chat off, or set separate test credentials and a lower global cap. The build does not need secrets.
 3. Set a hard provider spending limit if available. A Vercel Firewall rate limit on `POST /api/chat` is optional; the Redis limits still apply.
-4. Redeploy through the existing Git workflow. Confirm `GET /api/chat` returns `405`, `/api/chat` is absent from the sitemap, and a chat request returns `text/event-stream` with `Cache-Control: no-store, no-transform`. Watch for deltas before `done`, then check that the archive link on a list reply opens the right locale.
+4. Redeploy through the existing Git workflow. Confirm `GET /api/chat` returns `405`, `GET /api/chat/usage` returns the daily count and limit, and a chat request returns `text/event-stream` with `Cache-Control: no-store, no-transform`. Keep both endpoints out of the sitemap. Watch for deltas before `done`, then check that the archive link on a list reply opens the right locale.
 
 ## Checks and troubleshooting
 

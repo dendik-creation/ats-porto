@@ -36,12 +36,16 @@ export async function readBody(body: ReadableStream<Uint8Array> | null, limit: n
   }
 }
 
-export async function validateRequest(request: Request, origin: string, maxInput: number = chatLimits.input, maxHistory: number = chatLimits.history): Promise<ChatInput> {
+export function validateRequestOrigin(request: Request, origin: string) {
   const requestOrigin = request.headers.get('origin');
   const fetchSite = request.headers.get('sec-fetch-site');
   if ((requestOrigin && requestOrigin !== origin) || fetchSite === 'cross-site' || fetchSite === 'same-site') {
     throw new ChatFailure(403, 'FORBIDDEN');
   }
+}
+
+export async function validateRequest(request: Request, origin: string, maxInput: number = chatLimits.input, maxHistory: number = chatLimits.history): Promise<ChatInput> {
+  validateRequestOrigin(request, origin);
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     throw new ChatFailure(415, 'UNSUPPORTED_TYPE');
   }

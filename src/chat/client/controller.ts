@@ -8,6 +8,8 @@ import { renderMarkdown } from './markdown';
 import { mountPanel } from './panel';
 import { chatHistory, restoreSession, saveSession, savedMessageLimit, type Message } from './session';
 import { chatActivity, formatChatSeconds } from '../activity';
+import { mountUsage } from './usage';
+import { spinnerVerbs } from './spinner-verbs';
 
 const instances = new WeakMap<HTMLDialogElement, (trigger: HTMLAnchorElement) => void>();
 
@@ -25,15 +27,26 @@ function mount(panel: HTMLDialogElement) {
   const prompts = get('[data-chat-prompts]');
   const log = get('[data-chat-messages]');
   const announcement = get('[data-chat-announcement]');
+  const avatarTemplate = get<HTMLTemplateElement>('[data-chat-reply-avatar]');
+  const replyAvatar = avatarTemplate.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
   const messages = restoreSession();
   const site = panel.dataset.site ?? '';
   const fineKeyboard = matchMedia('(min-width: 640px) and (pointer: fine)');
   const reduced = matchMedia(reducedMotion);
   const locale = () => document.documentElement.lang === 'id' ? 'id' : 'en';
   const copy = () => locale() === 'id' ? id : en;
-  const rows = new Map<Message, { row: HTMLElement; body: HTMLElement; status: HTMLElement; label: HTMLElement; activity?: ReturnType<typeof chatActivity> }>();
+  const usage = mountUsage(panel, signal, copy);
+  const rows = new Map<Message, {
+    row: HTMLElement;
+    body: HTMLElement;
+    status: HTMLElement;
+    statusText: HTMLElement;
+    label: HTMLElement;
+    activity?: ReturnType<typeof chatActivity>;
+  }>();
   const failures = new Map<Message, { code: ChatError; seconds: number }>();
   let active: AbortController | undefined;
+  let progress = '';
   let retryAt = 0;
   let cooldownTimer = 0;
   let frame = 0;
@@ -91,22 +104,31 @@ function mount(panel: HTMLDialogElement) {
   function updateStatus(message: Message) {
     const parts = rows.get(message);
     if (!parts) return;
+    const latest = message === messages.at(-1);
     const strings = copy();
     parts.label.textContent = `${message.role === 'user' ? strings.user : strings.assistant}: `;
     const failure = failures.get(message);
     const answerLocale = parts.activity?.locale ?? locale();
     const answerCopy = answerLocale === 'id' ? id : en;
     const activity = answerCopy.activity[parts.activity?.kind ?? 'answer'];
-    const timing = message.elapsedMs === undefined ? '' : activity.done.replace('{time}', formatChatSeconds(message.elapsedMs, answerLocale));
-    const text = message.status === 'streaming' ? activity.pending
+    const timing = message.elapsedMs === undefined ? '' : activity.replace('{time}', formatChatSeconds(message.elapsedMs, answerLocale));
+    const streaming = message.status === 'streaming' && Boolean(active);
+    const text = streaming ? progress
       : message.status === 'error' ? errorText(failure?.code ?? 'STREAM_INTERRUPTED', failure?.seconds)
       : message.status === 'interrupted' ? strings.interrupted
       : message.status === 'length' ? [timing, answerCopy.truncated].filter(Boolean).join(' · ')
       : timing;
-    parts.status.lang = message.status === 'error' || message.status === 'interrupted' ? locale() : answerLocale;
-    parts.status.textContent = text;
+    parts.status.lang = streaming ? 'en' : message.status === 'error' || message.status === 'interrupted' ? locale() : answerLocale;
+    parts.status.hidden = !text;
+    parts.statusText.textContent = text;
+    if (latest && message.role === 'assistant' && replyAvatar) {
+      if (streaming || timing) {
+        replyAvatar.toggleAttribute('data-working', streaming);
+        if (replyAvatar.parentElement !== parts.status) parts.status.prepend(replyAvatar);
+      } else replyAvatar.remove();
+    }
     const existing = parts.row.querySelector<HTMLButtonElement>('[data-chat-retry]');
-    if (message.status === 'error' && message === messages.at(-1)) {
+    if (message.status === 'error' && latest) {
       const retry = existing ?? document.createElement('button');
       retry.type = 'button';
       retry.className = 'chat-retry';
@@ -134,14 +156,17 @@ function mount(panel: HTMLDialogElement) {
     const labelNode = document.createElement('span');
     const body = document.createElement('div');
     const status = document.createElement('p');
+    const statusText = document.createElement('span');
     row.className = 'chat-message';
     row.dataset.role = message.role;
     labelNode.className = 'sr-only';
     body.className = 'chat-answer';
     status.className = 'chat-message-status';
+    status.hidden = true;
+    status.append(statusText);
     row.append(labelNode, body, status);
     log.append(row);
-    rows.set(message, { row, body, status, label: labelNode, activity: question ? chatActivity(question) : undefined });
+    rows.set(message, { row, body, status, statusText, label: labelNode, activity: question ? chatActivity(question) : undefined });
     paint(message);
   }
 
@@ -169,6 +194,7 @@ function mount(panel: HTMLDialogElement) {
       else label(element, text);
     }
     textarea.placeholder = strings.placeholder;
+    usage.render();
     if (!messages.length) {
       prompts.replaceChildren(...suggestedQuestions().map((question) => {
         const li = document.createElement('li');
@@ -195,6 +221,8 @@ function mount(panel: HTMLDialogElement) {
     const started = performance.now();
     const controller = new AbortController();
     active = controller;
+    progress = `${spinnerVerbs[Math.floor(Math.random() * spinnerVerbs.length)]}…`;
+    usage.begin();
     reply.status = 'streaming';
     reply.links = [];
     reply.content = '';
@@ -250,6 +278,7 @@ function mount(panel: HTMLDialogElement) {
             reply.links = links.filter((link): link is string => typeof link === 'string' && link.length < 2048).slice(0, 160);
             reply.status = payload.finishReason === 'length' ? 'length' : 'complete';
             reply.elapsedMs = Math.round(performance.now() - started);
+            usage.complete(payload.usage);
             announce(reply.status === 'length' ? copy().truncated : copy().completed);
             break;
           } else if (value.event === 'error') {
@@ -343,6 +372,7 @@ function mount(panel: HTMLDialogElement) {
     messages.length = 0;
     rows.clear();
     failures.clear();
+    replyAvatar?.remove();
     log.replaceChildren();
     textarea.value = '';
     pinned = true;
@@ -362,6 +392,9 @@ function mount(panel: HTMLDialogElement) {
     scroll.focus({ preventScroll: true });
   }, { signal });
   window.addEventListener('pagehide', () => { stop(); save(); }, { signal });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && panel.open && !active) void usage.refresh();
+  }, { signal });
   const observer = new MutationObserver(() => {
     if (panel.isConnected) return;
     observer.disconnect();
@@ -378,6 +411,7 @@ function mount(panel: HTMLDialogElement) {
   return (trigger: HTMLAnchorElement) => {
     const wasOpen = panel.open;
     toggle(trigger);
+    if (!wasOpen && !active) void usage.refresh();
     if (!wasOpen) requestAnimationFrame(() => {
       const saved = position;
       resizeInput();

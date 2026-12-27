@@ -7,6 +7,7 @@ const { basics, projects } = getCV(locale);
 const biBooster = projects.find(({ slug }) => slug === 'bi-booster');
 const profiles = basics.profiles.filter(({ network }) => network === 'GitHub' || network === 'LinkedIn');
 const name = basics.name.replace("'", '’');
+const country = new Intl.DisplayNames(locale, { type: 'region' }).of(basics.location.countryCode);
 const id = locale === 'id';
 ---
 
@@ -20,12 +21,12 @@ const id = locale === 'id';
   <h1 data-page-intro>
     {id ? 'Halo, saya ' : 'Hi, I’m '}<strong>{name}</strong>{
       id
-        ? `, full-stack developer di ${basics.location.region}. Saya bikin aplikasi web dan mobile. Di `
-        : `, a full-stack developer based in ${basics.location.region}. I build web and mobile apps. At `
+        ? `, full-stack developer yang berbasis di ${country}. Saya mengembangkan aplikasi web dan mobile. Di `
+        : `, a full-stack developer based in ${country}. I build web and mobile apps and lead the engineering team at `
     }{biBooster
       ? <a data-motion="link" href={getRelativeLocaleUrl(locale, `/projects/${biBooster.slug}`)}>{biBooster.name.replace(' ', '\u00a0')}</a>
       : 'BI Booster'
-    }{id ? ', saya memimpin tim engineering.' : ', I lead the engineering team.'}
+    }{id ? ', saya memimpin tim engineering.' : '.'}
   </h1>
   <ul class="profile-links" role="list">
     <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{'Email'}</span></a></li>

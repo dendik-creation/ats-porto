@@ -3,8 +3,8 @@ import type { ChatConfig } from './config.ts';
 import type { ChatKnowledge } from './knowledge.ts';
 import { buildChatPrompt } from './prompt.ts';
 import { startCompletion } from './provider.ts';
-import { reserveChat } from './rate-limit.ts';
-import { ChatFailure, validateRequest } from './request.ts';
+import { readChatUsage, reserveChat } from './rate-limit.ts';
+import { ChatFailure, validateRequest, validateRequestOrigin } from './request.ts';
 
 const safeHeaders = {
   'Cache-Control': 'no-store, no-transform',
@@ -18,6 +18,22 @@ export function chatError(error: unknown) {
   if (failure.retryAfter) headers.set('Retry-After', String(failure.retryAfter));
   if (failure.status === 405) headers.set('Allow', 'POST');
   return Response.json({ code: failure.code }, { status: failure.status, headers });
+}
+
+export async function respondWithUsage(
+  request: Request,
+  origin: string,
+  clientAddress: () => string,
+  getConfig: () => ChatConfig,
+  fetcher = fetch,
+) {
+  try {
+    validateRequestOrigin(request, origin);
+    const usage = await readChatUsage(getConfig(), clientAddress(), fetcher);
+    return Response.json(usage, { headers: safeHeaders });
+  } catch (error) {
+    return chatError(error);
+  }
 }
 
 export async function respondToChat(
@@ -39,7 +55,8 @@ export async function respondToChat(
     const historyLimit = config.history - config.history % 2;
     input.history = historyLimit ? input.history.slice(-historyLimit) : [];
     request.signal.throwIfAborted();
-    release = await reserveChat(config, clientAddress(), fetcher);
+    const reservation = await reserveChat(config, clientAddress(), fetcher);
+    release = reservation.release;
     const timeout = AbortSignal.timeout(config.requestTimeout);
     const controller = new AbortController();
     const signal = AbortSignal.any([request.signal, timeout, controller.signal]);
@@ -89,6 +106,7 @@ export async function respondToChat(
             output.enqueue(encode('done', {
               finishReason,
               links: knowledge.links.filter((link) => content.includes(link)),
+              usage: reservation.usage,
             }));
             output.close();
             await cleanup();

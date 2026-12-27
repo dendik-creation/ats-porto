@@ -4,7 +4,7 @@ Use the [FigCraft portfolio file](../.design/dendik-creation-portfolio.figcraft)
 
 ## Reading flow
 
-The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Volunteer, Awards & certifications, Contact, footer. Keep the introduction short; let the work and its evidence carry the page.
+The homepage reads in this order in both languages: introduction, Selected Work, Experience, Skills, Volunteer, Awards & certifications, Contact, footer. The introduction names Indonesia as Dendi's base and briefly describes his work.
 
 Keep site navigation in the footer with Visitors, the localized RSS feed, and `llms.txt`. Place the EN/ID link beside the theme toggle. The language switch leads to the equivalent page. The Contact section lists the portfolio email address and LinkedIn with their brand icons.
 
@@ -47,7 +47,7 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 ## Chat sidebar
 
-Keep **Ask AI** / **Tanya AI** as a text link near the start of the reading column. Its Clover avatar also appears in the sidebar header. [`ChatBotAvatar.astro`](../src/components/atoms/ChatBotAvatar.astro) loads `bot-avatars` and its React renderer when the avatar is visible. The panel, input, and page layout stay in Astro.
+Keep **Ask Dion** / **Tanya Dion** as a text link near the start of the reading column. After it scrolls out of view, the same link peeks down from the top edge. It returns to its original position when the visitor scrolls back. [`ChatBotAvatar.astro`](../src/components/atoms/ChatBotAvatar.astro) loads the `bot-avatars` Ghost with its default fabric shading when visible. The panel, input, and page layout stay in Astro.
 
 | Viewport | Panel behavior |
 | --- | --- |
@@ -55,11 +55,13 @@ Keep **Ask AI** / **Tanya AI** as a text link near the start of the reading colu
 | 640 to 1279 px | Modal sidebar with a backdrop. |
 | Below 640 px | Fullscreen modal. Keep the composer above the keyboard and respect safe-area insets. |
 
-Leave the empty panel quiet above the logo and suggested questions. Keep those elements just above the composer, with the input on its own row and Send or Stop at the lower right. Use the shared light and dark tokens. Show elapsed seconds in muted text below the reply when it finishes. The label follows the question's language and intent, falling back to the page language.
+Place the daily quota ring at the top start of the sidebar. Hover, keyboard focus, or tap reveals the count as `5/30 request` in both locales. The fill updates when a reply finishes. Leave the empty panel quiet above Dion's idle Ghost, greeting, and page-specific suggested questions. Keep those elements just above the composer, with the input on its own row and Send or Stop at the lower right.
+
+In the conversation, the Ghost appears only on the latest reply. It leads one randomly chosen English progress verb per request in both locales and returns to idle next to the elapsed time when the reply finishes. Earlier replies keep their timing text. The completion label follows the question's language and intent, falling back to the page language.
 
 The [shared gradient](../src/components/molecules/FrostGradient.astro) holds an Ash frame while idle. When an answer starts, the shader flows in Frost blue and the avatar enters its working state. Stop the shader when generation ends or the panel is hidden. Use a moving CSS gradient if WebGL is unavailable. Reduced motion preserves the color change and keeps the gradient and avatar still.
 
-[`ChatPanel.astro`](../src/components/molecules/ChatPanel.astro) persists across locale and page changes. Escape closes it and returns focus to the opener. On tablet and mobile, following an internal answer link closes the modal. Check these behaviors in both themes, along with Stop, reduced motion, and the composer at a short viewport height. See [Portfolio assistant](CHATBOT.md) for response behavior and configuration.
+[`ChatPanel.astro`](../src/components/molecules/ChatPanel.astro) persists across locale and page changes. Escape dismisses the quota tooltip first when visible; otherwise it closes the panel and returns focus to the opener. On tablet and mobile, following an internal answer link closes the modal. Check these behaviors in both themes, along with Stop, reduced motion, and the composer at a short viewport height. See [Dion](CHATBOT.md) for response behavior and configuration.
 
 ## Motion and accessibility
 
