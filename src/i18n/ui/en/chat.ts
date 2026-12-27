@@ -10,6 +10,12 @@ const chat = {
   stop: 'Stop response',
   retry: 'Retry response',
   loading: 'Preparing an answer…',
+  activity: {
+    answer: { pending: 'Cooking up an answer…', done: 'Cooked in {time}' },
+    compare: { pending: 'Comparing…', done: 'Compared in {time}' },
+    summarize: { pending: 'Summing it up…', done: 'Summed up in {time}' },
+    explain: { pending: 'Working through it…', done: 'Explained in {time}' },
+  },
   completed: 'Answer complete.',
   interrupted: 'Response stopped.',
   truncated: 'Response reached its length limit.',

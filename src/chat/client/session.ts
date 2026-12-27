@@ -3,6 +3,7 @@ import { chatLimits, isRecord, type ChatTurn } from '../protocol';
 export type Message = ChatTurn & {
   status: 'complete' | 'streaming' | 'interrupted' | 'error' | 'length';
   links: string[];
+  elapsedMs?: number;
 };
 
 const key = 'portfolio-ai-chat:v1';
@@ -24,12 +25,17 @@ export function restoreSession(): Message[] {
         || item.content.length > (role === 'user' ? chatLimits.input : chatLimits.answer)
         || (role === 'user' && !item.content.trim()) || typeof item.status !== 'string'
         || !statuses.has(item.status) || !Array.isArray(item.links) || item.links.length > 160) return [];
-      messages.push({
+      const message: Message = {
         role,
         content: item.content,
         status: item.status === 'streaming' ? 'interrupted' : item.status as Message['status'],
         links: item.links.filter((url): url is string => typeof url === 'string' && url.length < 2048),
-      });
+      };
+      if (role === 'assistant' && (message.status === 'complete' || message.status === 'length')
+        && typeof item.elapsedMs === 'number' && Number.isFinite(item.elapsedMs) && item.elapsedMs >= 0) {
+        message.elapsedMs = item.elapsedMs;
+      }
+      messages.push(message);
     }
     return messages;
   } catch { return []; }

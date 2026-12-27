@@ -170,9 +170,9 @@ function createRenderer(canvas: HTMLCanvasElement) {
 }
 
 export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement) {
-  const footer = host.dataset.placement === 'footer';
-  const direction = footer ? -1 : 1;
-  const maxCanvasPixels = footer ? 240_000 : 420_000;
+  const hero = host.dataset.placement === 'hero';
+  const direction = hero ? 1 : -1;
+  const maxCanvasPixels = hero ? 420_000 : 240_000;
   const frameInterval = 1000 / 30;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
@@ -211,8 +211,8 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
     if (!pointer.targetStrength && pointer.strength < 0.01) pointer.strength = 0;
     renderer.draw(elapsed, pointer.x, pointer.y, pointer.strength);
     if (!canvas.hasAttribute('data-ready')) canvas.setAttribute('data-ready', '');
-    // The footer keeps its last frame once the cursor glints settle.
-    if (!footer || pointer.targetStrength || pointer.strength) scheduleFrame();
+    // Bottom gradients keep their last frame once the cursor glints settle.
+    if (hero || pointer.targetStrength || pointer.strength) scheduleFrame();
   }
 
   function scheduleFrame() {

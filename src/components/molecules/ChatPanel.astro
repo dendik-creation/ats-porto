@@ -1,6 +1,7 @@
 ---
 import { resolveLocale, t } from '../../i18n';
 import { chatLimits } from '../../chat/protocol';
+import FrostGradient from './FrostGradient.astro';
 import '../../styles/chat.css';
 
 const copy = t(resolveLocale(Astro.currentLocale)).chat;
@@ -8,8 +9,9 @@ const copy = t(resolveLocale(Astro.currentLocale)).chat;
 
 <dialog id="portfolio-chat" class="chat-panel" aria-labelledby="chat-title" data-site={Astro.site?.origin} transition:persist="portfolio-chat">
   <div class="chat-frame" data-ui>
+    <FrostGradient placement="chat" />
     <header class="chat-header">
-      <p id="chat-title" data-chat-text="title">{copy.title}</p>
+      <p id="chat-title" class="sr-only" data-chat-text="title">{copy.title}</p>
       <div class="chat-tools">
         <button type="button" class="chat-icon" data-chat-reset data-chat-label="reset" aria-label={copy.reset} title={copy.reset} disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -23,10 +25,12 @@ const copy = t(resolveLocale(Astro.currentLocale)).chat;
       <div class="chat-scroll" data-chat-scroll tabindex="0" role="region" data-chat-label="chatLog" aria-label={copy.chatLog}>
         <div class="chat-empty" data-chat-empty>
           <div class="chat-empty-intro">
-            <img class="chat-logo-light" src="/logo_in_light.webp" width="43" height="48" alt="" loading="lazy" decoding="async" />
-            <img class="chat-logo-dark" src="/logo_in_dark.webp" width="43" height="48" alt="" loading="lazy" decoding="async" />
-            <h2 data-chat-text="greeting">{copy.greeting}</h2>
-            <p data-chat-text="description">{copy.description}</p>
+            <img class="chat-logo-light" src="/logo_in_light.webp" width="32" height="36" alt="" loading="lazy" decoding="async" />
+            <img class="chat-logo-dark" src="/logo_in_dark.webp" width="32" height="36" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h2 data-chat-text="greeting">{copy.greeting}</h2>
+              <p data-chat-text="description">{copy.description}</p>
+            </div>
           </div>
           <ul class="chat-prompts" data-chat-prompts data-chat-label="promptsLabel" aria-label={copy.promptsLabel}></ul>
         </div>
@@ -54,7 +58,7 @@ const copy = t(resolveLocale(Astro.currentLocale)).chat;
 <script>
   let loading: Promise<void> | undefined;
   const syncTrigger = () => {
-    const trigger = document.querySelector<HTMLButtonElement>('[data-chat-open]');
+    const trigger = document.querySelector<HTMLAnchorElement>('[data-chat-open]');
     if (!trigger) return;
     trigger.hidden = false;
     const label = trigger.querySelector<HTMLElement>('[data-chat-open-label]');
@@ -65,9 +69,11 @@ const copy = t(resolveLocale(Astro.currentLocale)).chat;
   document.addEventListener('astro:after-swap', syncTrigger);
   syncTrigger();
   document.addEventListener('click', (event) => {
-    const trigger = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-chat-open]');
+    const trigger = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('[data-chat-open]');
+    if (!trigger) return;
+    event.preventDefault();
     const panel = document.querySelector<HTMLDialogElement>('#portfolio-chat');
-    if (!trigger || !panel || loading) return;
+    if (!panel || loading) return;
     trigger.setAttribute('aria-busy', 'true');
     loading = import('../../chat/client/controller').then(({ openChat }) => {
       openChat(panel, trigger);

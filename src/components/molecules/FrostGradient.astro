@@ -1,6 +1,6 @@
 ---
 interface Props {
-  placement?: 'hero' | 'footer';
+  placement?: 'hero' | 'footer' | 'chat';
 }
 
 const { placement = 'hero' } = Astro.props;
@@ -47,6 +47,23 @@ const { placement = 'hero' } = Astro.props;
     transform: rotate(180deg);
   }
 
+  .frost-gradient[data-placement="chat"] {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    block-size: min(300px, 56%);
+    transform: rotate(180deg);
+    filter: grayscale(1);
+    opacity: 0.29;
+    pointer-events: none;
+    transition: filter 240ms ease-out, opacity 240ms ease-out;
+  }
+
+  :global(.chat-panel[data-answering]) .frost-gradient[data-placement="chat"] {
+    filter: grayscale(1) sepia(0.75) hue-rotate(175deg) saturate(3);
+    opacity: 0.43;
+  }
+
   .frost-gradient-canvas {
     position: absolute;
     inset: 0;
@@ -64,5 +81,6 @@ const { placement = 'hero' } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .frost-gradient-canvas { display: none; }
+    .frost-gradient[data-placement="chat"] { transition: none; }
   }
 </style>

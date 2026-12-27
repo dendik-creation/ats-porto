@@ -5,6 +5,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import { ClientRouter } from 'astro:transitions';
 import { resolveLocale, getCV, t } from '../i18n';
+import AskAI from '../components/atoms/icons/AskAI.astro';
 import FrostGradient from '../components/molecules/FrostGradient.astro';
 import PageTransition from '../components/PageTransition.astro';
 import ChatPanel from '../components/molecules/ChatPanel.astro';
@@ -85,10 +86,10 @@ const languagePath = noindex
 
     <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
       <div class="site-chat-entry">
-        <button class="site-chat-trigger" type="button" data-chat-open aria-expanded="false" aria-controls="portfolio-chat" hidden>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7 7 0 0 1-7 7H9l-4 2v-5a7 7 0 0 1 6-11h2a7 7 0 0 1 7 7Z" /><path d="M9 11.5h6" /></svg>
+        <a class="site-chat-trigger" href="#portfolio-chat" data-astro-reload data-chat-open aria-expanded="false" aria-controls="portfolio-chat" hidden>
+          <AskAI width="22" height="22" aria-hidden="true" />
           <span data-chat-open-label data-label-en={t('en').chat.open} data-label-id={t('id').chat.open}>{ui.chat.open}</span>
-        </button>
+        </a>
         <span class="sr-only" data-chat-load-status data-message={ui.chat.unavailable} role="status"></span>
       </div>
       <main id="main" tabindex="-1"><slot /></main>
@@ -218,19 +219,16 @@ const languagePath = noindex
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
-    gap: 7px;
-    padding-inline: 12px;
-    color: var(--secondary);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--page);
+    gap: 5px;
+    color: var(--ink);
     font-size: 14px;
     font-weight: 520;
-    cursor: pointer;
+    text-decoration: none;
+    text-underline-offset: 0.23em;
   }
 
   .site-chat-trigger[hidden] { display: none; }
-  .site-chat-trigger:is(:hover, :active, [aria-expanded='true']) { color: var(--ink); background: var(--hover); }
+  .site-chat-trigger:is(:hover, :focus-visible, [aria-expanded='true']) span { text-decoration: underline; }
   .site-chat-trigger[aria-busy='true'] { cursor: progress; }
 
   main { flex: 1; }

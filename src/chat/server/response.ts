@@ -1,7 +1,7 @@
 import { chatLimits } from '../protocol.ts';
 import type { ChatConfig } from './config.ts';
 import type { ChatKnowledge } from './knowledge.ts';
-import { messagesFor } from './prompt.ts';
+import { buildChatPrompt } from './prompt.ts';
 import { startCompletion } from './provider.ts';
 import { reserveChat } from './rate-limit.ts';
 import { ChatFailure, validateRequest } from './request.ts';
@@ -44,7 +44,8 @@ export async function respondToChat(
     const controller = new AbortController();
     const signal = AbortSignal.any([request.signal, timeout, controller.signal]);
     signal.throwIfAborted();
-    const upstream = await startCompletion(config, messagesFor(knowledge, input, config.knowledgeBytes), signal, fetcher);
+    const { messages, closing } = buildChatPrompt(knowledge, input, config.knowledgeBytes);
+    const upstream = await startCompletion(config, messages, signal, fetcher);
     if (signal.aborted) {
       upstream.cancel();
       throw timeout.aborted ? new ChatFailure(504, 'TIMEOUT') : new ChatFailure(502, 'STREAM_INTERRUPTED');
@@ -52,6 +53,7 @@ export async function respondToChat(
 
     const encoder = new TextEncoder();
     const encode = (event: string, data: object) => encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+    const answerLimit = chatLimits.answer - closing.length;
     let first: typeof upstream.first | undefined = upstream.first;
     let content = '';
     let closed = false;
@@ -73,14 +75,19 @@ export async function respondToChat(
           const chunk = first ?? await upstream.next();
           first = undefined;
           signal.throwIfAborted();
-          const delta = chunk.content?.slice(0, chatLimits.answer - content.length);
+          const delta = chunk.content?.slice(0, answerLimit - content.length);
           if (delta) {
             content += delta;
             output.enqueue(encode('delta', { content: delta }));
           }
-          if (chunk.finish || content.length >= chatLimits.answer) {
+          if (chunk.finish || content.length >= answerLimit) {
+            const finishReason = content.length >= answerLimit ? 'length' : chunk.finish;
+            if (closing) {
+              content += closing;
+              output.enqueue(encode('delta', { content: closing }));
+            }
             output.enqueue(encode('done', {
-              finishReason: content.length >= chatLimits.answer ? 'length' : chunk.finish,
+              finishReason,
               links: knowledge.links.filter((link) => content.includes(link)),
             }));
             output.close();

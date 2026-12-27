@@ -1,10 +1,10 @@
 import { EventSourceParserStream } from 'eventsource-parser/stream';
 import { chatLimits, isRecord } from '../protocol.ts';
 import type { ChatConfig } from './config.ts';
-import type { messagesFor } from './prompt.ts';
+import type { buildChatPrompt } from './prompt.ts';
 import { ChatFailure, readBody } from './request.ts';
 
-type CompletionMessages = ReturnType<typeof messagesFor>;
+type CompletionMessages = ReturnType<typeof buildChatPrompt>['messages'];
 type Chunk = { content?: string; finish?: 'stop' | 'length' };
 
 async function providerFailure(response: Response) {

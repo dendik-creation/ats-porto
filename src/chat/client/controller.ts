@@ -7,8 +7,9 @@ import { duration, reducedMotion } from '../../scripts/motion/tokens';
 import { renderMarkdown } from './markdown';
 import { mountPanel } from './panel';
 import { chatHistory, restoreSession, saveSession, savedMessageLimit, type Message } from './session';
+import { chatActivity, formatChatSeconds } from '../activity';
 
-const instances = new WeakMap<HTMLDialogElement, (trigger: HTMLButtonElement) => void>();
+const instances = new WeakMap<HTMLDialogElement, (trigger: HTMLAnchorElement) => void>();
 
 function mount(panel: HTMLDialogElement) {
   const lifecycle = new AbortController();
@@ -30,7 +31,7 @@ function mount(panel: HTMLDialogElement) {
   const reduced = matchMedia(reducedMotion);
   const locale = () => document.documentElement.lang === 'id' ? 'id' : 'en';
   const copy = () => locale() === 'id' ? id : en;
-  const rows = new Map<Message, { row: HTMLElement; body: HTMLElement; status: HTMLElement; label: HTMLElement }>();
+  const rows = new Map<Message, { row: HTMLElement; body: HTMLElement; status: HTMLElement; label: HTMLElement; activity?: ReturnType<typeof chatActivity> }>();
   const failures = new Map<Message, { code: ChatError; seconds: number }>();
   let active: AbortController | undefined;
   let retryAt = 0;
@@ -61,6 +62,7 @@ function mount(panel: HTMLDialogElement) {
   const syncComposer = () => {
     label(send, active ? copy().stop : copy().send);
     send.toggleAttribute('data-stop', Boolean(active));
+    panel.toggleAttribute('data-answering', Boolean(active));
     send.disabled = !active && (!textarea.value.trim() || Date.now() < retryAt);
     reset.disabled = messages.length === 0;
     empty.hidden = messages.length > 0;
@@ -92,10 +94,16 @@ function mount(panel: HTMLDialogElement) {
     const strings = copy();
     parts.label.textContent = `${message.role === 'user' ? strings.user : strings.assistant}: `;
     const failure = failures.get(message);
-    const text = message.status === 'streaming' && !message.content.trim() ? strings.loading
+    const answerLocale = parts.activity?.locale ?? locale();
+    const answerCopy = answerLocale === 'id' ? id : en;
+    const activity = answerCopy.activity[parts.activity?.kind ?? 'answer'];
+    const timing = message.elapsedMs === undefined ? '' : activity.done.replace('{time}', formatChatSeconds(message.elapsedMs, answerLocale));
+    const text = message.status === 'streaming' ? activity.pending
       : message.status === 'error' ? errorText(failure?.code ?? 'STREAM_INTERRUPTED', failure?.seconds)
       : message.status === 'interrupted' ? strings.interrupted
-      : message.status === 'length' ? strings.truncated : '';
+      : message.status === 'length' ? [timing, answerCopy.truncated].filter(Boolean).join(' · ')
+      : timing;
+    parts.status.lang = message.status === 'error' || message.status === 'interrupted' ? locale() : answerLocale;
     parts.status.textContent = text;
     const existing = parts.row.querySelector<HTMLButtonElement>('[data-chat-retry]');
     if (message.status === 'error' && message === messages.at(-1)) {
@@ -121,7 +129,7 @@ function mount(panel: HTMLDialogElement) {
     follow();
   }
 
-  function addRow(message: Message) {
+  function addRow(message: Message, question?: string) {
     const row = document.createElement('li');
     const labelNode = document.createElement('span');
     const body = document.createElement('div');
@@ -133,7 +141,7 @@ function mount(panel: HTMLDialogElement) {
     status.className = 'chat-message-status';
     row.append(labelNode, body, status);
     log.append(row);
-    rows.set(message, { row, body, status, label: labelNode });
+    rows.set(message, { row, body, status, label: labelNode, activity: question ? chatActivity(question) : undefined });
     paint(message);
   }
 
@@ -169,16 +177,6 @@ function mount(panel: HTMLDialogElement) {
         button.className = 'chat-prompt';
         button.dataset.chatQuestion = question;
         button.textContent = question;
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        const path = document.createElementNS(svg.namespaceURI!, 'path');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '1.6');
-        path.setAttribute('d', 'M5 12h13m-5-5 5 5-5 5');
-        svg.append(path);
-        button.append(svg);
         li.append(button);
         return li;
       }));
@@ -194,11 +192,13 @@ function mount(panel: HTMLDialogElement) {
   }
 
   async function generate(question: string, reply: Message) {
+    const started = performance.now();
     const controller = new AbortController();
     active = controller;
     reply.status = 'streaming';
     reply.links = [];
     reply.content = '';
+    delete reply.elapsedMs;
     failures.delete(reply);
     paint(reply);
     syncComposer();
@@ -249,6 +249,7 @@ function mount(panel: HTMLDialogElement) {
             const links = Array.isArray(payload.links) ? payload.links : [];
             reply.links = links.filter((link): link is string => typeof link === 'string' && link.length < 2048).slice(0, 160);
             reply.status = payload.finishReason === 'length' ? 'length' : 'complete';
+            reply.elapsedMs = Math.round(performance.now() - started);
             announce(reply.status === 'length' ? copy().truncated : copy().completed);
             break;
           } else if (value.event === 'error') {
@@ -295,7 +296,7 @@ function mount(panel: HTMLDialogElement) {
     const focusedPrompt = empty.contains(document.activeElement);
     pinned = true;
     addRow(user);
-    addRow(reply);
+    addRow(reply, question);
     textarea.value = '';
     syncComposer();
     resizeInput();
@@ -371,10 +372,10 @@ function mount(panel: HTMLDialogElement) {
     save();
   });
   observer.observe(document.body, { childList: true });
-  messages.forEach(addRow);
+  messages.forEach((message, index) => addRow(message, message.role === 'assistant' ? messages[index - 1].content : undefined));
   updatePage();
 
-  return (trigger: HTMLButtonElement) => {
+  return (trigger: HTMLAnchorElement) => {
     const wasOpen = panel.open;
     toggle(trigger);
     if (!wasOpen) requestAnimationFrame(() => {
@@ -386,7 +387,7 @@ function mount(panel: HTMLDialogElement) {
   };
 }
 
-export function openChat(panel: HTMLDialogElement, trigger: HTMLButtonElement) {
+export function openChat(panel: HTMLDialogElement, trigger: HTMLAnchorElement) {
   let toggle = instances.get(panel);
   if (!toggle) {
     toggle = mount(panel);

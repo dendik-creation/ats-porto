@@ -7,13 +7,13 @@ export function mountPanel(panel: HTMLDialogElement, signal: AbortSignal, update
   const mobile = matchMedia('(max-width: 639px)');
   const reduce = matchMedia(reducedMotion);
   let desired = false;
-  let trigger: HTMLButtonElement | undefined;
+  let trigger: HTMLAnchorElement | undefined;
   let animation: gsap.core.Timeline | undefined;
   let pointerOutside = false;
   let viewportFrame = 0;
   const width = () => panel.offsetWidth;
-  const triggers = () => document.querySelectorAll<HTMLButtonElement>('[data-chat-open]');
-  const updateTriggers = () => { for (const button of triggers()) button.setAttribute('aria-expanded', String(desired)); };
+  const triggers = () => document.querySelectorAll<HTMLAnchorElement>('[data-chat-open]');
+  const updateTriggers = () => { for (const link of triggers()) link.setAttribute('aria-expanded', String(desired)); };
   const viewport = () => {
     cancelAnimationFrame(viewportFrame);
     if (!panel.open) return;
@@ -73,7 +73,7 @@ export function mountPanel(panel: HTMLDialogElement, signal: AbortSignal, update
     if (desktop.matches) animation.to(root, { '--chat-push': '0px' }, 0);
   }
 
-  function toggle(invoker: HTMLButtonElement) {
+  function toggle(invoker: HTMLAnchorElement) {
     if (desired) return close();
     trigger = invoker;
     desired = true;

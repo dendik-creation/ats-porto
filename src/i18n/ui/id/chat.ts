@@ -12,6 +12,12 @@ const chat: ChatStrings = {
   stop: 'Hentikan jawaban',
   retry: 'Coba lagi',
   loading: 'Menyiapkan jawaban…',
+  activity: {
+    answer: { pending: 'Meracik jawaban…', done: 'Diracik dalam {time}' },
+    compare: { pending: 'Membandingkan…', done: 'Dibandingkan dalam {time}' },
+    summarize: { pending: 'Meringkas…', done: 'Diringkas dalam {time}' },
+    explain: { pending: 'Mengurai detail…', done: 'Dijelaskan dalam {time}' },
+  },
   completed: 'Jawaban selesai.',
   interrupted: 'Jawaban dihentikan.',
   truncated: 'Jawaban mencapai batas panjang.',

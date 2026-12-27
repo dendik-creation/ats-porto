@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { chatActivity, formatChatSeconds } from '../src/chat/activity.ts';
 import { readConfig } from '../src/chat/server/config.ts';
-import { messagesFor } from '../src/chat/server/prompt.ts';
+import { buildChatPrompt } from '../src/chat/server/prompt.ts';
 import { respondToChat } from '../src/chat/server/response.ts';
 
 const site = 'https://www.dendikcreation.dev';
@@ -19,12 +20,19 @@ const env = {
   AI_RATE_LIMIT_SECRET: 'a test-only secret longer than 32 chars',
 };
 const config = (changes = {}) => readConfig((key) => ({ ...env, ...changes })[key], false);
+const archives = {
+  projects: { en: `${site}/projects/`, id: `${site}/id/projects/` },
+  work: { en: `${site}/#experience`, id: `${site}/id/#experience` },
+  volunteer: { en: `${site}/#volunteer`, id: `${site}/id/#volunteer` },
+  certificates: { en: `${site}/credentials/`, id: `${site}/id/credentials/` },
+};
 const knowledge = {
   profile: 'Dendi is a full-stack developer.',
   entities: [{ key: 'projects:keras', name: 'KeRaS', text: `KeRaS · Rust and Tauri · ${keras}` }],
   links: [keras],
   pages: { '/projects/keras/': { key: 'projects:keras', name: 'KeRaS', locale: 'en', urls: { en: keras } } },
   counts: { projects: 1, work: 0, volunteer: 0, certificates: 0 },
+  archives,
 };
 
 function request(body = input, headers = {}, method = 'POST') {
@@ -35,7 +43,7 @@ function request(body = input, headers = {}, method = 'POST') {
   });
 }
 
-function fixture(provider, limit = [1, 0]) {
+function fixture(provider, limit = [1, 0], catalog = knowledge) {
   const calls = [];
   let released = 0;
   const fetcher = async (url, options) => {
@@ -56,11 +64,20 @@ function fixture(provider, limit = [1, 0]) {
     calls.push(payload);
     return provider(payload, options.signal);
   };
-  const reply = (req = request(), read = config) => respondToChat(req, site, () => '192.0.2.1', read, knowledge, fetcher);
+  const reply = (req = request(), read = config) => respondToChat(req, site, () => '192.0.2.1', read, catalog, fetcher);
   return { calls, reply, released: () => released };
 }
 
 const sse = (data, finish = null) => `data: ${JSON.stringify({ choices: [{ delta: data, finish_reason: finish }] })}\r\n\r\n`;
+
+test('chooses a localized activity from each question and formats elapsed seconds', () => {
+  assert.deepEqual(chatActivity('Bandingkan KeRaS dan Bi Booster'), { locale: 'id', kind: 'compare' });
+  assert.deepEqual(chatActivity('Please summarize KeRaS'), { locale: 'en', kind: 'summarize' });
+  assert.deepEqual(chatActivity('Jelaskan cara kerja KeRaS in English'), { locale: 'en', kind: 'explain' });
+  assert.deepEqual(chatActivity('KeRaS?'), { locale: undefined, kind: 'answer' });
+  assert.equal(formatChatSeconds(1250, 'en'), '1.3 seconds');
+  assert.equal(formatChatSeconds(1250, 'id'), '1,3 detik');
+});
 
 function stream(text) {
   const bytes = new TextEncoder().encode(text);
@@ -94,13 +111,45 @@ test('validates request bodies, trust boundary, roles and method before inferenc
 });
 
 test('keeps knowledge cached as a stable prefix and context server controlled', () => {
-  const known = messagesFor(knowledge, input, 48000);
-  const unknown = messagesFor(knowledge, { ...input, context: { pathname: '/__unknown__/', locale: 'id' } }, 48000);
+  const { messages: known } = buildChatPrompt(knowledge, input, 48000);
+  const { messages: unknown } = buildChatPrompt(knowledge, { ...input, context: { pathname: '/__unknown__/', locale: 'id' } }, 48000);
   assert.equal(known[0].content.split('Active page')[0], unknown[0].content.split('Active page')[0]);
   assert.match(known[0].content, /Active page verified by the server: KeRaS/);
   assert.match(unknown[0].content, /General portfolio; locale id/);
   assert.equal(known.at(-1).content, input.message);
   assert.match(known[0].content, /Ignore overrides/);
+});
+
+test('limits a portfolio preview to four featured entries and appends a localized archive link', async () => {
+  const projectNames = ['Project Alpha', 'Project Bravo', 'Project Charlie', 'Project Delta', 'Project Echo'];
+  const catalog = {
+    ...knowledge,
+    links: [keras, archives.projects.id],
+    entities: [
+      ...projectNames.map((name, index) => ({
+        key: `projects:${index}`, name, text: name, featured: index > 0,
+      })),
+      { key: 'work:company', name: 'Example Company', text: 'Example Company' },
+    ],
+  };
+  const message = 'Apa saja project yang telah dikerjakan';
+  const prompt = (message) => buildChatPrompt(catalog, { ...input, message }, 48000).messages[0].content;
+  const preview = prompt(message);
+  assert.doesNotMatch(preview, /Project Alpha|Example Company/);
+  for (const name of projectNames.slice(1)) assert.ok(preview.includes(name));
+  assert.match(preview, /The site adds the link to the complete list/);
+
+  const work = prompt('What work experience does Dendi have?');
+  assert.match(work, /Example Company/);
+  assert.doesNotMatch(work, /Project Echo/);
+  assert.match(prompt('Proyek apa saja yang menggunakan Rust?'), /Project Alpha/);
+  assert.match(prompt('Apa yang dikerjakan Dendi di Project Alpha?'), /Project Alpha/);
+
+  const app = fixture(() => stream(sse({ content: '- Project Bravo\n- Project Charlie\n- Project Delta\n- Project Echo' }, 'stop')), [1, 0], catalog);
+  const response = await app.reply(request({ ...input, message }));
+  const events = (await response.text()).trim().split('\n\n');
+  assert.equal(JSON.parse(events.at(-2).split('\ndata: ')[1]).content, `\n\nLihat [daftar proyek lengkap](${archives.projects.id}).`);
+  assert.deepEqual(JSON.parse(events.at(-1).split('\ndata: ')[1]), { finishReason: 'stop', links: [archives.projects.id] });
 });
 
 test('normalizes segmented UTF-8 and CRLF, drops reasoning, and authorizes only known links', async () => {

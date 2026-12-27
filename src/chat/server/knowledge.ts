@@ -15,7 +15,7 @@ type Collection = keyof typeof collections;
 type PortfolioRecord = CV[Collection][number];
 
 type Page = { key: string; locale: Locale; name: string; urls: Partial<Record<Locale, string>> };
-type Entity = { key: string; name: string; text: string };
+type Entity = { key: string; name: string; text: string; featured?: boolean };
 
 const clean = (value?: string) => (value ?? '')
   .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
@@ -76,10 +76,16 @@ export function buildChatKnowledge(site: string) {
     }
     return Object.values(urls).join(' | ');
   };
-  const both = (path: (locale: Locale) => string) => Object.fromEntries(LOCALES.map((locale) => [locale, absolute(path(locale))]));
+  const both = (path: (locale: Locale) => string) => ({ en: absolute(path('en')), id: absolute(path('id')) });
+  const archives = {
+    projects: both((locale) => pagePath(locale, '/projects')),
+    work: both((locale) => sectionPath(locale, sectionId.experience)),
+    volunteer: both((locale) => sectionPath(locale, sectionId.volunteer)),
+    certificates: both(credentialsHref),
+  };
   const overview = register('profile', both((locale) => pagePath(locale, '/')), { en: basics.name, id: basics.name });
-  const projects = register('projects', both((locale) => pagePath(locale, '/projects')), { en: 'Project archive', id: 'Arsip proyek' });
-  const credentials = register('certificates', both(credentialsHref), { en: 'Credentials and awards', id: 'Sertifikasi dan penghargaan' });
+  const projects = register('projects', archives.projects, { en: 'Project archive', id: 'Arsip proyek' });
+  const credentials = register('certificates', archives.certificates, { en: 'Credentials and awards', id: 'Sertifikasi dan penghargaan' });
   const sections = Object.entries(sectionId).map(([name, id]) => {
     const urls = both((locale) => sectionPath(locale, id));
     for (const url of Object.values(urls)) links.add(url);
@@ -123,11 +129,12 @@ export function buildChatKnowledge(site: string) {
         stack.length ? `Tools: ${stack.join(', ')}` : '',
         external.join(' | '),
       ].filter(Boolean).join('\n');
-      entities.push({ key, name, text });
+      const featured = records.some((record) => 'isPin' in record && record.isPin);
+      entities.push({ key, name, text, featured });
       counts[kind]++;
     }
   }
-  return { profile, entities, pages, links: [...links], counts };
+  return { profile, entities, pages, links: [...links], counts, archives };
 }
 
 export type ChatKnowledge = ReturnType<typeof buildChatKnowledge>;
