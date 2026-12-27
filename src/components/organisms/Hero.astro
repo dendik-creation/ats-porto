@@ -20,8 +20,8 @@ const id = locale === 'id';
   <h1 data-page-intro>
     {id ? 'Halo, saya ' : 'Hi, I’m '}<strong>{name}</strong>{
       id
-        ? `, full-stack developer di ${basics.location.city}, Indonesia. Saya bikin aplikasi web dan mobile. Di `
-        : `, a full-stack developer based in ${basics.location.city}, Indonesia. I build web and mobile apps. At `
+        ? `, full-stack developer di ${basics.location.region}. Saya bikin aplikasi web dan mobile. Di `
+        : `, a full-stack developer based in ${basics.location.region}. I build web and mobile apps. At `
     }{biBooster
       ? <a data-motion="link" href={getRelativeLocaleUrl(locale, `/projects/${biBooster.slug}`)}>{biBooster.name.replace(' ', '\u00a0')}</a>
       : 'BI Booster'

@@ -19,7 +19,7 @@ const { locale, noindex = false } = Astro.props;
 const cv = getCV(locale);
 const translations = getCV(locale === 'id' ? 'en' : 'id');
 const { basics, certificates } = cv;
-const jobTitle = locale === 'id' ? `${basics.label} di ${basics.location.city}` : basics.label;
+const jobTitle = `${basics.label} ${locale === 'id' ? 'di' : 'in'} ${basics.location.region}`;
 const {
   title = `${basics.name} | ${jobTitle}`,
   description = basics.seoDescription,

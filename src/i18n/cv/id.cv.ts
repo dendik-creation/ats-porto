@@ -4,6 +4,8 @@
 // certificate titles, URLs) are intentionally left untranslated.
 import type { CV } from '../../data/cv';
 
+const region = 'Jawa Tengah';
+
 export const cv: CV = {
   basics: {
     name: "Dendi' Setiawan",
@@ -14,8 +16,8 @@ export const cv: CV = {
     summary:
       'Selama empat tahun, saya membangun aplikasi web dan mobile untuk bisnis, layanan publik, dan pembelajaran interaktif. Saya biasa mengerjakan database, API, tampilan, sampai proses rilis. Teknologi yang saya pakai antara lain Laravel, Go, Node.js, Vue, Next.js, Astro, dan Flutter.',
     seoDescription:
-      "Dendi' Setiawan adalah fullstack developer dari Indonesia yang membangun aplikasi web dan mobile.",
-    location: { city: 'Kudus', countryCode: 'ID', region: 'Jawa Tengah' },
+      `Dendi' Setiawan adalah full-stack developer di ${region} yang membangun aplikasi web dan mobile.`,
+    location: { countryCode: 'ID', region },
     profiles: [
       { network: 'GitHub', username: 'dendik-creation', url: 'https://github.com/dendik-creation' },
       { network: 'LinkedIn', username: 'dendi-setiawan', url: 'https://www.linkedin.com/in/dendi-setiawan/' },

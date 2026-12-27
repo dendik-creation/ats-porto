@@ -2,6 +2,8 @@
 // Types live in ../../data/cv.
 import type { CV } from '../../data/cv';
 
+const region = 'Central Java';
+
 export const cv: CV = {
   basics: {
     name: "Dendi' Setiawan",
@@ -12,8 +14,8 @@ export const cv: CV = {
     summary:
       "I've spent four years building web and mobile apps, including business tools, public service apps, and interactive learning projects. I work across databases, APIs, interfaces, and deployment. My toolkit includes Laravel, Go, Node.js, Vue, Next.js, Astro, and Flutter.",
     seoDescription:
-      "Dendi' Setiawan is a fullstack developer who builds web and mobile apps in Indonesia.",
-    location: { city: 'Kudus', countryCode: 'ID', region: 'Central Java' },
+      `Dendi' Setiawan is a full-stack developer based in ${region} who builds web and mobile apps.`,
+    location: { countryCode: 'ID', region },
     profiles: [
       { network: 'GitHub', username: 'dendik-creation', url: 'https://github.com/dendik-creation' },
       { network: 'LinkedIn', username: 'dendi-setiawan', url: 'https://www.linkedin.com/in/dendi-setiawan/' },

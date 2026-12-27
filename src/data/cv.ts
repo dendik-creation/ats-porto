@@ -89,7 +89,7 @@ export interface CV {
     cvUrl: string; // link to the downloadable/viewable CV file
     summary: string;
     seoDescription: string;
-    location: { city: string; countryCode: string; region: string };
+    location: { countryCode: string; region: string };
     profiles: Profile[];
   };
   work: Work[];
