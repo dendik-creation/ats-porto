@@ -13,7 +13,7 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { project } = Astro.props;
-const title = `${project.name} | ${getCV('id').basics.name}`;
+const title = `${project.name} | Proyek ${getCV('id').basics.name}`;
 const description = project.seoDescription;
 ---
 

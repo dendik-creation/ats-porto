@@ -1,11 +1,12 @@
 ---
 import { getCV, t, type Locale } from '../../i18n';
 import type { Certificate } from '../../data/cv';
+import { publicImageSize } from '../../data/public-image';
 import { credentialHref, credentialsHref, groupCredentials } from '../../i18n/credentials';
 import { experienceHref, volunteerHref } from '../../i18n/experience';
 import { portfolioSections, sectionId } from '../../i18n/sections';
 import { groupProjectsForArchive, projectCover } from '../molecules/project-cover';
-import { pagePath, projectPath, rssPath, rssTitle, sectionPath } from './discovery';
+import { pagePath, projectPath, rssPath, rssTitle, sectionPath, siteUrl as absolute } from './discovery';
 
 interface Props {
   locale: Locale;
@@ -16,13 +17,14 @@ interface Props {
 
 const { locale, noindex = false } = Astro.props;
 const cv = getCV(locale);
+const translations = getCV(locale === 'id' ? 'en' : 'id');
 const { basics, certificates } = cv;
+const jobTitle = locale === 'id' ? `${basics.label} di ${basics.location.city}` : basics.label;
 const {
-  title = `${basics.name} | ${basics.label}`,
+  title = `${basics.name} | ${jobTitle}`,
   description = basics.seoDescription,
 } = Astro.props;
 const ui = t(locale);
-const absolute = (path: string) => new URL(path, Astro.site ?? basics.url).href;
 const barePath = pagePath('en', Astro.url.pathname);
 const canonical = absolute(pagePath(locale, barePath));
 const enUrl = absolute(barePath);
@@ -35,19 +37,26 @@ const credential = certificates.find(({ slug }) => credentialHref('en', slug) ==
 const experience = cv.work.find(({ slug }) => experienceHref('en', slug) === barePath);
 const volunteer = cv.volunteer.find(({ slug }) => volunteerHref('en', slug) === barePath);
 const role = experience ?? volunteer;
-const hasTranslations = home || projectsIndex || credentialsIndex || Boolean(project || credential || role);
+const hasTranslations = home || projectsIndex || credentialsIndex
+  || translations.projects.some(({ slug }) => slug === project?.slug)
+  || translations.certificates.some(({ slug }) => slug === credential?.slug)
+  || translations.work.some(({ slug }) => slug === experience?.slug)
+  || translations.volunteer.some(({ slug }) => slug === volunteer?.slug);
 
 const defaultImage = '/og.webp';
-const socialImagePath = (project && projectCover(project)) ?? credential?.image ?? defaultImage;
+const socialImagePath = (project && projectCover(project)) ?? (credential?.image || defaultImage);
 const socialImage = absolute(socialImagePath);
+const socialImageSize = publicImageSize(socialImagePath);
+const projectImages = project?.images?.map((src) => src.trim()).filter(Boolean);
 const imageAlt = socialImagePath === defaultImage
   ? `${basics.name}, ${basics.label}`
   : project
-    ? ui.projects.screenshotAlt(project.name, 1, project.images?.length ?? 1)
+    ? ui.projects.screenshotAlt(project.name, 1, projectImages?.length ?? 1)
     : credential?.name;
 
+const personId = { '@id': absolute('/#person') };
 const person = {
-  '@id': absolute('/#person'),
+  ...personId,
   '@type': 'Person',
   name: basics.name,
 };
@@ -63,13 +72,13 @@ const schemaPage = {
 const credentialSchema = (entry: Certificate) => {
   const url = absolute(credentialHref(locale, entry.slug));
   return {
-    '@id': `${url}#credential`,
+    '@id': `${absolute(credentialHref('en', entry.slug))}#credential`,
     '@type': 'EducationalOccupationalCredential',
     credentialCategory: 'certificate',
     name: entry.name,
     description: entry.summary,
     url,
-    image: absolute(entry.image),
+    image: entry.image ? absolute(entry.image) : undefined,
     recognizedBy: { '@type': 'Organization', name: entry.issuer },
     identifier: entry.credentialId || undefined,
   };
@@ -87,7 +96,7 @@ if (home) {
         name: basics.siteName,
         url: absolute('/'),
         inLanguage: ['en', 'id'],
-        publisher: person,
+        publisher: personId,
       },
       {
         ...schemaPage,
@@ -144,16 +153,15 @@ if (home) {
     ...schemaPage,
     '@type': 'WebPage',
     mainEntity: {
-      '@id': `${canonical}#project`,
+      '@id': `${enUrl}#project`,
       '@type': 'CreativeWork',
       name: project.name,
       description: project.description,
       url: canonical,
       inLanguage: locale,
-      datePublished: /^\d{4}-\d{2}-\d{2}$/.test(project.date) ? project.date : undefined,
       keywords: project.keywords,
-      image: project.images?.map(absolute),
-      contributor: person,
+      image: projectImages?.length ? projectImages.map(absolute) : undefined,
+      contributor: personId,
     },
   };
 } else if (role) {
@@ -161,10 +169,10 @@ if (home) {
     '@context': 'https://schema.org',
     ...schemaPage,
     '@type': 'WebPage',
-    about: person,
+    about: personId,
     keywords: experience?.keywords,
     mainEntity: {
-      '@id': `${canonical}#role`,
+      '@id': `${enUrl}#role`,
       '@type': 'Role',
       name: `${role.position} · ${'organization' in role ? role.organization : role.name}`,
       roleName: role.position,
@@ -176,10 +184,10 @@ if (home) {
     '@context': 'https://schema.org',
     ...schemaPage,
     '@type': 'WebPage',
-    primaryImageOfPage: {
+    primaryImageOfPage: credential.image ? {
       '@type': 'ImageObject',
       contentUrl: absolute(credential.image),
-    },
+    } : undefined,
     about: credential.type === 'award' ? { ...person, award: `${credential.name} (${credential.issuer})` } : person,
     mainEntity: credential.type === 'certification' ? credentialSchema(credential) : undefined,
   };
@@ -213,11 +221,11 @@ if (home) {
     {hasTranslations && <meta property="og:locale:alternate" content={locale === 'id' ? 'en_US' : 'id_ID'} />}
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:alt" content={imageAlt} />
-    {socialImagePath === defaultImage && (
+    {socialImageSize && (
       <>
         <meta property="og:image:type" content="image/webp" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content={String(socialImageSize.width)} />
+        <meta property="og:image:height" content={String(socialImageSize.height)} />
       </>
     )}
 

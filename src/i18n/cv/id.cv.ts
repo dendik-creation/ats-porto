@@ -10,7 +10,6 @@ export const cv: CV = {
     siteName: "Dendi' Creation",
     label: 'Fullstack Developer',
     email: 'business@dendikcreation.dev',
-    url: 'https://dendikcreation.dev',
     cvUrl: 'https://drive.google.com/file/d/1IC-G5b8WJTjGduhHqbUdW04bh5lSSKqL/view?usp=sharing',
     summary:
       'Selama empat tahun, saya membangun aplikasi web dan mobile untuk bisnis, layanan publik, dan pembelajaran interaktif. Saya biasa mengerjakan database, API, tampilan, sampai proses rilis. Teknologi yang saya pakai antara lain Laravel, Go, Node.js, Vue, Next.js, Astro, dan Flutter.',

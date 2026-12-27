@@ -1,7 +1,10 @@
 import { getCV, type Locale } from '../../i18n';
 import { experienceHref } from '../../i18n/experience';
 import { portfolioSections, sectionId } from '../../i18n/sections';
-import { discoveryResponse, pagePath, projectPath, rssPath, rssTitle, sectionPath } from './discovery';
+import { discoveryResponse, pagePath, projectPath, rssPath, rssTitle, sectionPath, siteUrl } from './discovery';
+
+// Keep the original GUID namespace so feed readers recognize published items.
+const guidOrigin = 'https://dendikcreation.dev';
 
 function escapeXml(value: string): string {
   return value
@@ -12,9 +15,9 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
-export function portfolioFeed(locale: Locale, site?: URL): Response {
-  const { basics, projects, work } = getCV(locale);
-  const absolute = (path: string) => escapeXml(new URL(path, site ?? basics.url).href);
+export function portfolioFeed(locale: Locale): Response {
+  const { projects, work } = getCV(locale);
+  const absolute = (path: string) => escapeXml(siteUrl(path));
   const description = locale === 'id'
     ? 'Proyek dan pengalaman kerja dari portofolio Dendi’ Setiawan.'
     : 'Projects and work experience from Dendi’ Setiawan’s portfolio.';
@@ -41,11 +44,12 @@ export function portfolioFeed(locale: Locale, site?: URL): Response {
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((entry) => {
       const url = absolute(entry.path);
+      const guid = escapeXml(new URL(entry.path, guidOrigin).href);
       // The CV gives a timeline month, not a publication timestamp.
       return `    <item>
       <title>${escapeXml(entry.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${guid}</guid>
       <description>${escapeXml(entry.description)}</description>
       <category>${escapeXml(entry.category)}</category>
       ${entry.date ? `<dc:date>${escapeXml(entry.date)}</dc:date>` : ''}

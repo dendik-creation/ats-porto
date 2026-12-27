@@ -8,7 +8,6 @@ export const cv: CV = {
     siteName: "Dendi' Creation",
     label: 'Fullstack Developer',
     email: 'business@dendikcreation.dev',
-    url: 'https://dendikcreation.dev',
     cvUrl: 'https://drive.google.com/file/d/1IC-G5b8WJTjGduhHqbUdW04bh5lSSKqL/view?usp=sharing',
     summary:
       "I've spent four years building web and mobile apps, including business tools, public service apps, and interactive learning projects. I work across databases, APIs, interfaces, and deployment. My toolkit includes Laravel, Go, Node.js, Vue, Next.js, Astro, and Flutter.",

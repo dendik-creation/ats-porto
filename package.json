@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "seo:check": "node scripts/validate-seo.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

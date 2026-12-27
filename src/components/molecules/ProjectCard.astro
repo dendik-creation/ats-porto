@@ -1,15 +1,17 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Project } from '../../data/cv';
+import { publicImageSize } from '../../data/public-image';
 import { resolveLocale } from '../../i18n';
 import { projectCover } from './project-cover';
 
 interface Props {
   project: Project;
   heading?: 'h2' | 'h3';
+  loading?: 'eager' | 'lazy';
 }
 
-const { project, heading: Heading = 'h3' } = Astro.props;
+const { project, heading: Heading = 'h3', loading = 'lazy' } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const { slug } = project;
 const href = getRelativeLocaleUrl(locale, `/projects/${slug}`);
@@ -28,7 +30,7 @@ const year = project.date.slice(0, 4);
 >
   {cover && (
     <div class="preview mask-inner-round" style={`--preview-image: url(${JSON.stringify(cover)})`}>
-      <img class="thumbnail" data-motion="project-preview" src={cover} alt="" loading="lazy" decoding="async" />
+      <img class="thumbnail" data-motion="project-preview" src={cover} alt="" {...publicImageSize(cover)} loading={loading} decoding="async" />
     </div>
   )}
   <span class="action" aria-hidden="true">

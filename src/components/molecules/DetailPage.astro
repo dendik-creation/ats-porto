@@ -1,5 +1,6 @@
 ---
 import { resolveLocale, t } from '../../i18n';
+import { publicImageSize } from '../../data/public-image';
 import ImageViewer from './ImageViewer.astro';
 import ToolIconList from './ToolIconList.astro';
 
@@ -43,7 +44,7 @@ const { openScreenshotAria } = t(resolveLocale(Astro.currentLocale)).projects;
   {evidence && (
     <figure>
       <a class="evidence-link" href={evidence.src} data-astro-reload data-image-preview data-image-caption={evidence.caption} aria-label={openScreenshotAria(evidence.alt)} aria-haspopup="dialog">
-        <img class:list={['evidence', evidence.format]} src={evidence.src} alt={evidence.alt} decoding="async" />
+        <img class:list={['evidence', evidence.format]} src={evidence.src} alt={evidence.alt} {...publicImageSize(evidence.src)} decoding="async" />
         {evidence.format === 'document' && (
           <span class="expand-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -199,10 +200,11 @@ const { openScreenshotAria } = t(resolveLocale(Astro.currentLocale)).projects;
   }
 
   .document {
-    aspect-ratio: auto 644 / 456;
     border-radius: 6px;
     background: var(--media, var(--surface));
   }
+
+  .document:not([width]) { aspect-ratio: auto 644 / 456; }
 
   figcaption {
     margin-block-start: 8px;

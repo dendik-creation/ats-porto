@@ -3,12 +3,11 @@ import { getCV, t, type Locale } from '../i18n';
 import { credentialHref, credentialsHref } from '../i18n/credentials';
 import { experienceHref, volunteerHref } from '../i18n/experience';
 import { portfolioSections } from '../i18n/sections';
-import { discoveryResponse, pagePath, projectPath, rssPath, sectionPath } from '../components/seo/discovery';
+import { discoveryResponse, pagePath, projectPath, rssPath, sectionPath, siteUrl as absolute } from '../components/seo/discovery';
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = () => {
   const cv = getCV('en');
   const { basics } = cv;
-  const absolute = (path: string) => new URL(path, site ?? basics.url).href;
   const sectionLinks = (locale: Locale) => portfolioSections(locale)
     .map(({ id, title }) => `[${title}](${absolute(sectionPath(locale, id))})`).join(', ');
   const projects = cv.projects.filter(({ isPin }) => isPin).map(({ slug, name, seoDescription }) =>

@@ -86,7 +86,6 @@ export interface CV {
     siteName: string; // the portfolio brand name used in search and WebSite schema
     label: string;
     email: string;
-    url: string;
     cvUrl: string; // link to the downloadable/viewable CV file
     summary: string;
     seoDescription: string;

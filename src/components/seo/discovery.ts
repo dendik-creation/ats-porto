@@ -2,6 +2,10 @@ import { getCV } from '../../i18n';
 import { DEFAULT_LOCALE, type Locale } from '../../i18n/locales';
 import type { sectionId } from '../../i18n/sections';
 
+export function siteUrl(path: string): string {
+  return new URL(path, import.meta.env.SITE).href;
+}
+
 export function pagePath(locale: Locale, pathname: string): string {
   const barePath = pathname.replace(/^\/id(?=\/|$)/, '').replace(/\/+$/, '');
   return `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${barePath}/`;

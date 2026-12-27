@@ -11,7 +11,9 @@ const { projects, heading } = Astro.props;
 ---
 
 <ul class="project-grid" role="list">
-  {projects.map((project) => <li><ProjectCard project={project} heading={heading} /></li>)}
+  {projects.map((project, index) => (
+    <li><ProjectCard project={project} heading={heading} loading={index === 0 ? 'eager' : 'lazy'} /></li>
+  ))}
 </ul>
 
 <style>

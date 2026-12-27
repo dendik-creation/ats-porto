@@ -1,6 +1,6 @@
 # Portfolio of Dendi’ Setiawan
 
-Portfolio of Dendi’ Setiawan, fullstack developer: [dendikcreation.dev](https://dendikcreation.dev). The site is built with Astro, TypeScript, scoped CSS, and self-hosted Inter.
+Portfolio of Dendi’ Setiawan, fullstack developer: [dendikcreation.dev](https://www.dendikcreation.dev). The site is built with Astro, TypeScript, scoped CSS, and self-hosted Inter.
 
 ## Development
 

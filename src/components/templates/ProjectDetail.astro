@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Project } from '../../data/cv';
 import { monthYear, projectLinks } from '../../data/format';
+import { publicImageSize } from '../../data/public-image';
 import { resolveLocale, t } from '../../i18n';
 import { sectionId } from '../../i18n/sections';
 import DetailPage from '../molecules/DetailPage.astro';
@@ -62,7 +63,7 @@ const facts = [
               return (
                 <li>
                   <a href={src} data-astro-reload data-image-preview aria-label={ui.openScreenshotAria(alt)} aria-haspopup="dialog">
-                    <img src={src} alt={alt} loading="lazy" decoding="async" />
+                    <img src={src} alt={alt} {...publicImageSize(src)} loading="lazy" decoding="async" />
                   </a>
                 </li>
               );

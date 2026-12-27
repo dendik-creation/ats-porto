@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 
 const { work } = Astro.props;
-const title = `${work.position} · ${work.name} | ${getCV('id').basics.name}`;
+const title = `${work.position} di ${work.name} | ${getCV('id').basics.name}`;
 ---
 
 <Layout title={title} description={work.summary}>
