@@ -10,6 +10,7 @@ import certifications from './certifications';
 import projects from './projects';
 import contact from './contact';
 import meta from './meta';
+import chat from './chat';
 
 const en: UiStrings = {
   nav,
@@ -23,6 +24,7 @@ const en: UiStrings = {
   projects,
   contact,
   meta,
+  chat,
 };
 
 export default en;

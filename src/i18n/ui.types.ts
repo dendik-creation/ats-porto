@@ -141,4 +141,5 @@ export interface UiStrings {
   projects: ProjectsStrings;
   contact: ContactStrings;
   meta: MetaStrings;
+  chat: import('./ui/en/chat').ChatStrings;
 }

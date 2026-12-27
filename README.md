@@ -4,7 +4,7 @@ Portfolio of Dendi’ Setiawan, fullstack developer: [dendikcreation.dev](https:
 
 ## Development
 
-Requires Node.js `>=22.12.0`.
+Requires Node.js `>=22.23.4`. Use Node.js 24 on Vercel.
 
 ```sh
 npm install
@@ -21,3 +21,4 @@ Use `npm run astro -- dev status` and `npm run astro -- dev stop` to manage the 
 - [Design](docs/DESIGN.md): FigCraft references, navigation, responsive layout, typography, tokens, and interaction.
 - [Data implementation](docs/DATA_IMPLEMENTATION.md): how to edit the EN and ID CVs and how their fields reach the page.
 - [Search and discovery](docs/SEO_OPTIMIZATION.md): localized URLs, metadata, sitemap, `robots.txt`, RSS, and `llms.txt`.
+- [Portfolio assistant](docs/CHATBOT.md): model and quota configuration, local tests, and Vercel deployment.

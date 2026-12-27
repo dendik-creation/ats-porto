@@ -4,7 +4,8 @@ import { sep } from 'node:path';
 
 const origin = 'https://www.dendikcreation.dev';
 const apex = 'dendikcreation.dev';
-const dist = new URL('../dist/', import.meta.url);
+const client = new URL('../dist/client/', import.meta.url);
+const dist = existsSync(new URL('index.html', client)) ? client : new URL('../dist/', import.meta.url);
 const read = (path) => readFileSync(new URL(path.replace(/^\//, ''), dist), 'utf8');
 const parseTags = (html, element) => [...html.matchAll(new RegExp(`<${element}\\b[^>]*>`, 'gi'))]
   .map(([tag]) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)]
