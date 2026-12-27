@@ -19,3 +19,5 @@ This is Dendi' Setiawan's personal portfolio for recruiters, prospective clients
 **Credential**: An award or a certification. An award records a distinction; a certification records a qualification or course completion. The **Credential Archive** is the complete list, including entries that are not on the homepage.
 
 **Evidence**: A screenshot or document that lets a visitor see the work or credential for themselves.
+
+**Portfolio assistant**: A guide that answers questions about the public portfolio and points visitors to the relevant evidence. A **preview** shows a few entries from a collection; the archive or homepage section holds the complete list.

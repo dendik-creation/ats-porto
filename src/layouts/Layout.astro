@@ -5,7 +5,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import { ClientRouter } from 'astro:transitions';
 import { resolveLocale, getCV, t } from '../i18n';
-import AskAI from '../components/atoms/icons/AskAI.astro';
+import ChatBotAvatar from '../components/atoms/ChatBotAvatar.astro';
 import FrostGradient from '../components/molecules/FrostGradient.astro';
 import PageTransition from '../components/PageTransition.astro';
 import ChatPanel from '../components/molecules/ChatPanel.astro';
@@ -87,7 +87,7 @@ const languagePath = noindex
     <div class:list={['site-shell', { 'site-shell--home': isHome }]}>
       <div class="site-chat-entry">
         <a class="site-chat-trigger" href="#portfolio-chat" data-astro-reload data-chat-open aria-expanded="false" aria-controls="portfolio-chat" hidden>
-          <AskAI width="22" height="22" aria-hidden="true" />
+          <ChatBotAvatar size={32} />
           <span data-chat-open-label data-label-en={t('en').chat.open} data-label-id={t('id').chat.open}>{ui.chat.open}</span>
         </a>
         <span class="sr-only" data-chat-load-status data-message={ui.chat.unavailable} role="status"></span>

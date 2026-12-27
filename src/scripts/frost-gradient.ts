@@ -12,6 +12,7 @@ uniform vec2 uRes;
 uniform float uDpr;
 uniform float uTime;
 uniform vec3 uMouse;
+uniform float uChatFlow;
 
 const vec3 absorption = vec3(1.0, 0.92, 0.79);
 const vec3 snowLight = vec3(0.86, 0.9, 0.97);
@@ -80,6 +81,7 @@ void main() {
 
   vec2 q = vec2(dot(st, side), along) * 0.95;
   d += drift * 0.11 * waves(q, t);
+  d += uChatFlow * 0.13 * sin(st.x * 3.2 - t * 2.8 + 0.7 * sin(st.x * 1.7 + t));
   float glow = 1.0 + drift * 0.16 * waves(q * 0.6 + 3.1, t * 0.8);
   vec2 toMouse = st - uMouse.xy;
   d -= exp(-dot(toMouse, toMouse) / 0.1) * uMouse.z * 0.11;
@@ -109,7 +111,7 @@ void main() {
   outColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }`;
 
-function createRenderer(canvas: HTMLCanvasElement) {
+function createRenderer(canvas: HTMLCanvasElement, chat: boolean) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (!gl) return;
 
@@ -139,6 +141,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
     return;
   }
   gl.useProgram(program);
+  gl.uniform1f(gl.getUniformLocation(program, 'uChatFlow'), Number(chat));
 
   const resolution = gl.getUniformLocation(program, 'uRes');
   const pixelRatio = gl.getUniformLocation(program, 'uDpr');
@@ -171,6 +174,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
 
 export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement) {
   const hero = host.dataset.placement === 'hero';
+  const chat = host.dataset.placement === 'chat' ? host.closest<HTMLDialogElement>('dialog') : null;
   const direction = hero ? 1 : -1;
   const maxCanvasPixels = hero ? 420_000 : 240_000;
   const frameInterval = 1000 / 30;
@@ -196,6 +200,7 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
 
     if (needsResize) {
       const { clientWidth, clientHeight } = host;
+      if (!clientWidth || !clientHeight) return pause();
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(maxCanvasPixels / (clientWidth * clientHeight)));
       renderer.resize(clientWidth, clientHeight, dpr);
       needsResize = false;
@@ -211,8 +216,7 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
     if (!pointer.targetStrength && pointer.strength < 0.01) pointer.strength = 0;
     renderer.draw(elapsed, pointer.x, pointer.y, pointer.strength);
     if (!canvas.hasAttribute('data-ready')) canvas.setAttribute('data-ready', '');
-    // Bottom gradients keep their last frame once the cursor glints settle.
-    if (hero || pointer.targetStrength || pointer.strength) scheduleFrame();
+    if (hero || chat?.hasAttribute('data-answering') || pointer.targetStrength || pointer.strength) scheduleFrame();
   }
 
   function scheduleFrame() {
@@ -227,13 +231,13 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
 
   function syncPlayback() {
     if (motion.matches || unavailable) canvas.removeAttribute('data-ready');
-    if (!visible || document.hidden || motion.matches || unavailable) {
+    if (!visible || (chat && !chat.open) || document.hidden || motion.matches || unavailable) {
       pause();
       return;
     }
 
     if (!renderer) {
-      renderer = createRenderer(canvas);
+      renderer = createRenderer(canvas, Boolean(chat));
       if (!renderer) {
         unavailable = true;
         return;
@@ -255,6 +259,11 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
     syncPlayback();
   });
   intersection.observe(host);
+  let chatState: MutationObserver | undefined;
+  if (chat) {
+    chatState = new MutationObserver(syncPlayback);
+    chatState.observe(chat, { attributes: true, attributeFilter: ['open', 'data-answering'] });
+  }
 
   host.addEventListener('pointermove', (event) => {
     if (!visible || !renderer || motion.matches || document.hidden || event.pointerType === 'touch') return;
@@ -290,6 +299,7 @@ export function mountFrostGradient(host: HTMLElement, canvas: HTMLCanvasElement)
     events.abort();
     intersection.disconnect();
     sizeObserver.disconnect();
+    chatState?.disconnect();
     renderer?.destroy();
     canvas.removeAttribute('data-ready');
   };

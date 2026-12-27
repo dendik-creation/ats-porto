@@ -17,6 +17,12 @@ Use `resolveLocale()` and `getCV(locale)` from [`src/i18n/index.ts`](../src/i18n
 
 `languages` has no separate homepage section. It is used in the profile's structured metadata.
 
+## What goes into the assistant
+
+The [chat knowledge builder](../src/chat/server/knowledge.ts) reads the same EN and ID CVs at build time. It joins matching records by collection and slug and keeps the canonical detail URLs, useful descriptions, contributions, stacks, and public links. It strips HTML markup and omits local asset paths, the downloadable CV URL, unlisted contact profiles, and standalone credential IDs. Public credential verification URLs can still be included. The generated knowledge module is server-only.
+
+Projects and credentials marked `isPin: true` take priority in broad chat previews. Work and volunteer previews follow CV order. Chat links use the same published route and section helpers as the portfolio. Update facts in the CVs; edit the [server prompt](../src/chat/server/prompt.ts) for response style or the [localized chat dictionaries](../src/i18n/ui/) for interface copy. The build logs the record count and knowledge size. See [Portfolio assistant](CHATBOT.md#replies-and-sources) for preview and link behavior.
+
 ## Publishing rules
 
 1. Publish both locale records together. Use the same unique lowercase, hyphenated `slug` for the same project, work experience, volunteer role, or credential. Preserve existing slugs when names change. The [locale registry](../src/i18n/index.ts) checks uniqueness and matching slug order for all four collections.
@@ -37,4 +43,4 @@ Example card copy for the same project:
 - [`Hero.astro`](../src/components/organisms/Hero.astro) reads identity and links from the CV but still writes the BI Booster leadership claim and parts of the introduction in the component. New factual copy belongs in the localized CV.
 - Some localized labels still live in component branches. Keep new reusable interface copy in the UI dictionaries.
 
-For a content change, run `npm run astro -- check` and `npm run build`. Check both detail URLs, the footer language switch, and the correct card or row format in the archive. For a pin change, verify both homepages. For a date, title, or URL change, also check [discovery output](SEO_OPTIMIZATION.md).
+For a content change, run `npm run astro -- check` and `npm run build`. Check both detail URLs, the footer language switch, and the correct card or row format in the archive. For a pin change, verify both homepages and the relevant chat preview. For a date, title, or URL change, also check [discovery output](SEO_OPTIMIZATION.md).

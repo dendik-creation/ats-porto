@@ -53,6 +53,7 @@ const { placement = 'hero' } = Astro.props;
     z-index: -1;
     block-size: min(300px, 56%);
     transform: rotate(180deg);
+    background-size: 145% 145%;
     filter: grayscale(1);
     opacity: 0.29;
     pointer-events: none;
@@ -62,6 +63,17 @@ const { placement = 'hero' } = Astro.props;
   :global(.chat-panel[data-answering]) .frost-gradient[data-placement="chat"] {
     filter: grayscale(1) sepia(0.75) hue-rotate(175deg) saturate(3);
     opacity: 0.43;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.chat-panel[open][data-answering]) .frost-gradient[data-placement="chat"]:not(:has([data-ready])) {
+      animation: chat-frost-flow 2.8s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes chat-frost-flow {
+    from { background-position: 0 15%; }
+    to { background-position: 100% 75%; }
   }
 
   .frost-gradient-canvas {

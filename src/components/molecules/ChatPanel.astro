@@ -1,6 +1,7 @@
 ---
 import { resolveLocale, t } from '../../i18n';
 import { chatLimits } from '../../chat/protocol';
+import ChatBotAvatar from '../atoms/ChatBotAvatar.astro';
 import FrostGradient from './FrostGradient.astro';
 import '../../styles/chat.css';
 
@@ -11,6 +12,7 @@ const copy = t(resolveLocale(Astro.currentLocale)).chat;
   <div class="chat-frame" data-ui>
     <FrostGradient placement="chat" />
     <header class="chat-header">
+      <ChatBotAvatar size={36} />
       <p id="chat-title" class="sr-only" data-chat-text="title">{copy.title}</p>
       <div class="chat-tools">
         <button type="button" class="chat-icon" data-chat-reset data-chat-label="reset" aria-label={copy.reset} title={copy.reset} disabled>

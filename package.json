@@ -18,12 +18,17 @@
     "@astrojs/vercel": "^12.0.3",
     "@fontsource-variable/inter": "^5.2.8",
     "astro": "^7.5.3",
+    "bot-avatars": "^0.2.2",
     "eventsource-parser": "^4.1.4",
     "gsap": "^3.15.1",
-    "marked": "^18.4.4"
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
   },
   "overrides": {

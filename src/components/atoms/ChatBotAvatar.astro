@@ -1,0 +1,50 @@
+---
+interface Props {
+  size: number;
+}
+
+const { size } = Astro.props;
+---
+
+<chat-bot-avatar data-size={size} style={`--bot-size: ${size}px`} aria-hidden="true"></chat-bot-avatar>
+
+<script>
+  class ChatBotAvatar extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      let connected = true;
+      let unmount: (() => void) | undefined;
+      const visibility = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        visibility.disconnect();
+        void import('../../chat/client/bot-avatar').then(({ mountBotAvatar }) => {
+          if (connected) unmount = mountBotAvatar(this);
+        }).catch(() => { /* The chat text and controls work without the avatar. */ });
+      });
+      visibility.observe(this);
+      this.cleanup = () => {
+        connected = false;
+        visibility.disconnect();
+        unmount?.();
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  if (!customElements.get('chat-bot-avatar')) customElements.define('chat-bot-avatar', ChatBotAvatar);
+</script>
+
+<style>
+  chat-bot-avatar {
+    display: block;
+    flex: none;
+    inline-size: var(--bot-size);
+    block-size: var(--bot-size);
+    pointer-events: none;
+  }
+</style>

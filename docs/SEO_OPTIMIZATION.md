@@ -27,6 +27,7 @@ Use `basics.seoDescription` for the homepage and localized UI copy for archive d
 - Publish `/sitemap.xml` as the public **sitemap index**. The build copies the generated `/sitemap-index.xml` to that name so both URLs work. Keep the generated numbered child files, such as `/sitemap-0.xml`, at the URLs listed in the index.
 - The child sitemaps list both localized homepages, archives, and project, experience, volunteer, and credential detail pages. Locale alternates are generated from the EN/ID route pairing. Add or remove a page through its route and source data; do not maintain a second manual list of URLs.
 - Keep the 404 page, feed endpoints, discovery text files, and raw assets out of the page sitemap. [`src/pages/robots.txt.ts`](../src/pages/robots.txt.ts) serves `/robots.txt`, allows crawling, and advertises the sitemap on the configured origin.
+- `/api/chat` is an on-demand POST endpoint. Its responses carry `X-Robots-Tag: noindex`. Keep it out of the sitemap and `llms.txt`. Answer links still point to the same canonical pages and homepage section fragments.
 
 ## RSS
 
@@ -38,7 +39,7 @@ Publish one root `/llms.txt` from [`src/pages/llms.txt.ts`](../src/pages/llms.tx
 
 ## Verification
 
-1. Run `npm run build` and `npm run seo:check`. The check compares the sitemap indexes and their children with the generated pages, validates search and social metadata, and resolves internal links against the build output.
+1. Run `npm run build` and `npm run seo:check`. The check reads the static Vercel build in `dist/client/`, compares the sitemap indexes and their children with the generated pages, validates search and social metadata, and resolves internal links against the build output.
 2. Inspect the built EN and ID pages for their title, description, canonical, reciprocal `hreflang`, and structured data. Check the built `robots.txt`, both RSS feeds, and `llms.txt` for absolute links and the correct locale.
 3. After deployment, verify that the public sitemap index and child files, `robots.txt`, both RSS feeds, and `llms.txt` return HTTP 200.
 

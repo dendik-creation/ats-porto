@@ -34,8 +34,9 @@
 
 .chat-header {
   display: flex;
-  justify-content: flex-end;
-  padding: max(4px, env(safe-area-inset-top)) 8px 4px;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(4px, env(safe-area-inset-top)) 8px 4px var(--chat-padding);
 }
 
 .chat-tools { display: flex; gap: 4px; }

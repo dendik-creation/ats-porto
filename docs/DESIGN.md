@@ -35,7 +35,7 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 
 ## Components and evidence
 
-- Start the homepage with a full-width Frost Gradient banner against the top edge. Fade the Ash palette into the page background behind the start of the introduction. Rotate the same banner 180 degrees at the bottom edge of every page. Draw only while a banner is in view and limit drawing to about 30 fps. The footer rests on a still frame when the cursor is away. Use the static gradient when WebGL is unavailable or the visitor prefers reduced motion.
+- Start the homepage with a full-width Frost Gradient banner against the top edge. Fade the Ash palette into the page background behind the introduction. Rotate the same banner 180 degrees at the bottom edge of every page. Draw only while the banner is visible, at about 30 fps. The footer rests on a still frame when the cursor is away. The hero and footer use a static fallback without WebGL or with reduced motion.
 - Use a blue particle field for the 404 number above the recovery links. Let the particles gather on arrival and follow the cursor. Use a static number with reduced motion or when the canvas cannot run.
 - In Selected Work and the project archive, use a 5:4 preview panel with a rounded notch for the detail arrow. Fit the full cover below the notch, and place the title, year, and description below the preview. On detail pages, show the cover and gallery images at their original proportions. Put any device frames or other artwork in the image file itself.
 - Below the project card grid in the archive, use a separate one-column list of [Compact Project Rows](figcraft://node/404) for projects without images. At 640 px and up, put `/` between the title and description. Below 640 px, stack the text without the separator.
@@ -44,6 +44,22 @@ Use `--page` (`#fcfcfc` light, `#111111` dark) for the background and `--ink` (`
 - Use a disclosure button for extra project screenshots. It expands and collapses with GSAP; without JavaScript, show the images and their links directly.
 - Use [`ImageViewer.astro`](../src/components/molecules/ImageViewer.astro) for project screenshots and credential images. Leave certificates uncropped. Fade the dialog and backdrop in and out, then return focus to the trigger on close. Reduced motion skips the gallery and viewer animations.
 - Use [`ToolIconList.astro`](../src/components/molecules/ToolIconList.astro) in Skills and in project and experience details. FigCraft can use a labeled placeholder for a technology mark. [`BrandIcon.astro`](../src/components/atoms/BrandIcon.astro) supplies the artwork and native brand colors; FigCraft still governs placement, size, and spacing. Show the name on hover, keyboard focus, or tap. Use readable text when the mark is unavailable.
+
+## Chat sidebar
+
+Keep **Ask AI** / **Tanya AI** as a text link near the start of the reading column. Its Clover avatar also appears in the sidebar header. [`ChatBotAvatar.astro`](../src/components/atoms/ChatBotAvatar.astro) loads `bot-avatars` and its React renderer when the avatar is visible. The panel, input, and page layout stay in Astro.
+
+| Viewport | Panel behavior |
+| --- | --- |
+| 1280 px and up | Non-modal sidebar. Recenter the reading column in the space left by the panel. |
+| 640 to 1279 px | Modal sidebar with a backdrop. |
+| Below 640 px | Fullscreen modal. Keep the composer above the keyboard and respect safe-area insets. |
+
+Leave the empty panel quiet above the logo and suggested questions. Keep those elements just above the composer, with the input on its own row and Send or Stop at the lower right. Use the shared light and dark tokens. Show elapsed seconds in muted text below the reply when it finishes. The label follows the question's language and intent, falling back to the page language.
+
+The [shared gradient](../src/components/molecules/FrostGradient.astro) holds an Ash frame while idle. When an answer starts, the shader flows in Frost blue and the avatar enters its working state. Stop the shader when generation ends or the panel is hidden. Use a moving CSS gradient if WebGL is unavailable. Reduced motion preserves the color change and keeps the gradient and avatar still.
+
+[`ChatPanel.astro`](../src/components/molecules/ChatPanel.astro) persists across locale and page changes. Escape closes it and returns focus to the opener. On tablet and mobile, following an internal answer link closes the modal. Check these behaviors in both themes, along with Stop, reduced motion, and the composer at a short viewport height. See [Portfolio assistant](CHATBOT.md) for response behavior and configuration.
 
 ## Motion and accessibility
 
