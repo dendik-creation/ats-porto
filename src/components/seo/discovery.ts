@@ -24,7 +24,7 @@ export function rssPath(locale: Locale): string {
 }
 
 export function rssTitle(locale: Locale): string {
-  return `${locale === 'id' ? 'Proyek & Pengalaman' : 'Projects & Experience'} | ${getCV(locale).basics.name}`;
+  return `${locale === 'id' ? 'Pembaruan portofolio' : 'Portfolio updates'} | ${getCV(locale).basics.name}`;
 }
 
 export function discoveryResponse(body: string, contentType: string): Response {

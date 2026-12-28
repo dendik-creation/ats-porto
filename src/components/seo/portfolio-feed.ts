@@ -1,4 +1,5 @@
 import { getCV, type Locale } from '../../i18n';
+import { credentialHref } from '../../i18n/credentials';
 import { experienceHref } from '../../i18n/experience';
 import { portfolioSections, sectionId } from '../../i18n/sections';
 import { discoveryResponse, pagePath, projectPath, rssPath, rssTitle, sectionPath, siteUrl } from './discovery';
@@ -16,13 +17,13 @@ function escapeXml(value: string): string {
 }
 
 export function portfolioFeed(locale: Locale): Response {
-  const { projects, work } = getCV(locale);
+  const { projects, work, certificates } = getCV(locale);
   const absolute = (path: string) => escapeXml(siteUrl(path));
   const description = locale === 'id'
-    ? 'Proyek dan pengalaman kerja dari portofolio Dendi’ Setiawan.'
-    : 'Projects and work experience from Dendi’ Setiawan’s portfolio.';
+    ? 'Proyek, pengalaman kerja, dan sertifikasi dari portofolio Dendi’ Setiawan.'
+    : 'Projects, work experience, and certifications from Dendi’ Setiawan’s portfolio.';
   const relatedLinks = portfolioSections(locale)
-    .filter(({ id }) => id === sectionId.projects || id === sectionId.experience)
+    .filter(({ id }) => id === sectionId.projects || id === sectionId.experience || id === sectionId.credentials)
     .map(({ id, title }) => `    <atom:link href="${absolute(sectionPath(locale, id))}" rel="related" title="${escapeXml(title)}" />`);
   const entries = [
     ...projects.map((project) => ({
@@ -39,13 +40,20 @@ export function portfolioFeed(locale: Locale): Response {
       date: role.startDate,
       category: locale === 'id' ? 'Pengalaman' : 'Experience',
     })),
+    ...certificates.filter(({ type }) => type === 'certification').map((certificate) => ({
+      title: certificate.name,
+      path: credentialHref(locale, certificate.slug),
+      description: certificate.detailSummary ?? certificate.summary,
+      date: certificate.date,
+      category: locale === 'id' ? 'Sertifikasi' : 'Certifications',
+    })),
   ];
   const items = entries
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((entry) => {
       const url = absolute(entry.path);
       const guid = escapeXml(new URL(entry.path, guidOrigin).href);
-      // The CV gives a timeline month, not a publication timestamp.
+      // CV dates describe the entries, not when the feed published them.
       return `    <item>
       <title>${escapeXml(entry.title)}</title>
       <link>${url}</link>

@@ -51,6 +51,7 @@ function validateSchema(value, path) {
 
 const uniqueTitles = new Set();
 const uniqueDescriptions = new Set();
+const certifications = new Set();
 const alternates = new Map();
 const edges = new Map();
 for (const [path, html] of documents) {
@@ -110,6 +111,7 @@ for (const [path, html] of documents) {
   const data = JSON.parse(schema[0][1]);
   assert.equal(data['@context'], 'https://schema.org', path);
   validateSchema(data, path);
+  if (data.mainEntity?.['@type'] === 'EducationalOccupationalCredential') certifications.add(url);
 
   const anchors = parseTags(html, 'a').filter((tag) => tag.href).map((tag) => tag.href);
   edges.set(path, anchors.map((href) => destination(href, path, { fragment: true })));
@@ -154,11 +156,16 @@ for (const path of ['/rss.xml', '/id/rss.xml']) {
     destination(href, path, { fragment: true });
   }
   const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  const certificationLinks = [];
   for (const [, item] of items) {
     const [link] = text(item, 'link');
     const legacyGuid = `https://${apex}${new URL(link).pathname}`;
     assert.ok(item.includes(`<guid isPermaLink="true">${legacyGuid}</guid>`), `${path}: changed GUID for ${link}`);
+    if (certifications.has(link)) certificationLinks.push(link);
   }
+  const expectedCertifications = [...certifications].filter((link) =>
+    new URL(link).pathname.startsWith('/id/') === (locale === 'id'));
+  assert.deepEqual(certificationLinks.sort(), expectedCertifications.sort(), `${path}: missing, duplicate, or wrong-locale certification entries`);
   assert.ok(items.length > 0, `${path}: missing feed items`);
 }
 
@@ -170,5 +177,6 @@ for (const href of llmsLinks) {
   destination(href, '/llms.txt', { fragment: true });
 }
 for (const path of ['/', '/id/', '/sitemap.xml', '/rss.xml', '/id/rss.xml']) assert.ok(llmsLinks.includes(origin + path), path);
+for (const href of certifications) assert.ok(llmsLinks.includes(href), `/llms.txt: missing ${href}`);
 
 console.log(`SEO validation passed: ${documents.size} indexable pages, ${urls.length} sitemap URLs, 2 RSS feeds, robots.txt and llms.txt.`);

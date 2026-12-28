@@ -19,8 +19,8 @@ export const GET: APIRoute = () => {
   const volunteer = cv.volunteer.map(({ slug, organization, position, summary }) =>
     `- [${position} · ${organization}](${absolute(volunteerHref('en', slug))}) · [ID](${absolute(volunteerHref('id', slug))}): ${summary}`,
   );
-  const credentials = cv.certificates.map(({ slug, name, issuer, date }) =>
-    `- [${name}](${absolute(credentialHref('en', slug))}) · [ID](${absolute(credentialHref('id', slug))}): ${issuer}, ${date}.`,
+  const credentials = cv.certificates.map(({ slug, name, issuer, date, detailSummary }) =>
+    `- [${name}](${absolute(credentialHref('en', slug))}) · [ID](${absolute(credentialHref('id', slug))}): ${issuer}, ${date}.${detailSummary ? ` ${detailSummary}` : ''}`,
   );
 
   return discoveryResponse(`# ${basics.siteName}
