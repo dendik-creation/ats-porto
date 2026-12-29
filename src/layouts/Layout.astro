@@ -7,10 +7,9 @@ import { ClientRouter } from 'astro:transitions';
 import { resolveLocale, getCV, t } from '../i18n';
 import ChatBotAvatar from '../components/atoms/ChatBotAvatar.astro';
 import FrostGradient from '../components/molecules/FrostGradient.astro';
-import PageTransition from '../components/PageTransition.astro';
 import ChatPanel from '../components/molecules/ChatPanel.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
-import { curtain, reducedMotion } from '../scripts/motion/tokens';
+import { initialTimeout, reducedMotion } from '../scripts/motion/tokens';
 
 interface Props {
   title?: string;
@@ -43,7 +42,7 @@ const languagePath = noindex
     <SeoHead locale={locale} title={title} description={description} noindex={noindex} />
     <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-    <script is:inline define:vars={{ initialTimeout: curtain.initialTimeout, reducedMotion }}>
+    <script is:inline define:vars={{ initialTimeout, reducedMotion }}>
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') {
@@ -55,8 +54,8 @@ const languagePath = noindex
       } catch {}
       const motionRoot = document.documentElement;
       const navigation = performance.getEntriesByType('navigation')[0];
-      if (navigation?.type !== 'back_forward' && !matchMedia(reducedMotion).matches) {
-        motionRoot.setAttribute('data-curtain-pending', '');
+      if (navigation?.type !== 'back_forward' && !location.hash && !matchMedia(reducedMotion).matches) {
+        motionRoot.setAttribute('data-intro-pending', '');
         let fallback;
         const startTimeout = () => {
           if (document.hidden) return;
@@ -67,11 +66,11 @@ const languagePath = noindex
           clearTimeout(fallback);
           document.removeEventListener('visibilitychange', startTimeout);
           window.removeEventListener('pagehide', finish);
-          motionRoot.removeEventListener('curtain:ready', finish);
-          motionRoot.removeAttribute('data-curtain-pending');
+          motionRoot.removeEventListener('intro:ready', finish);
+          motionRoot.removeAttribute('data-intro-pending');
         };
         document.addEventListener('visibilitychange', startTimeout);
-        motionRoot.addEventListener('curtain:ready', finish);
+        motionRoot.addEventListener('intro:ready', finish);
         window.addEventListener('pagehide', finish);
         startTimeout();
       }
@@ -80,7 +79,6 @@ const languagePath = noindex
     <script defer src="https://cloud.umami.is/script.js" data-website-id="24e3a2ab-1ee5-42df-9a72-6446df7fd411" is:inline></script>
   </head>
   <body>
-    <PageTransition />
     <a class="skip" href="#main" data-astro-reload>{ui.common.skipToContent}</a>
     <slot name="banner" />
 
@@ -161,7 +159,7 @@ const languagePath = noindex
       system.addEventListener('change', sync);
       document.addEventListener('astro:before-swap', (event) => {
         const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent;
-        // The live curtain already covers both DOMs; avoid browser snapshots.
+        // The GSAP controller animates the content; avoid browser snapshots.
         void viewTransition.ready.catch(() => {});
         viewTransition.skipTransition();
         const theme = root.dataset.theme;
@@ -178,7 +176,7 @@ const languagePath = noindex
         if (!preference.matches) {
           preference.removeEventListener('change', loadMotion);
           void import('../scripts/motion/index').then(({ startMotion }) => startMotion()).catch((error) => {
-            root.dispatchEvent(new Event('curtain:ready'));
+            root.dispatchEvent(new Event('intro:ready'));
             console.error('Portfolio motion could not start:', error);
           });
         }

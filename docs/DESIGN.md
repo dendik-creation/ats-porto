@@ -65,20 +65,19 @@ The [shared gradient](../src/components/molecules/FrostGradient.astro) holds an 
 
 ## Motion and accessibility
 
-### Directional curtain
+### Fade, rise, and blur
 
-The curtain is the main page transition. It is one solid viewport layer with a straight edge and no decoration. Its `--color-transition-curtain` token is `#eaeaea` in light mode and `#242424` in dark mode. Keep the same axis and color until the cycle ends, even if the viewport crosses a breakpoint or the theme changes.
+The page transition animates only the content: the hero banner, `main`, and the footer. The chat entry (Ask Dion) and the chat panel stay put across navigations, so nothing covers them mid-transition.
 
-| Viewport | Direction | Initial reveal | Navigation cover | Navigation reveal |
-| --- | --- | ---: | ---: | ---: |
-| 1024 px and up | Left to right | 650 ms | 350 ms | 450 ms |
-| Below 1024 px | Bottom to top | 550 ms | 300 ms | 400 ms |
+| Phase | Motion | Duration | Easing |
+| --- | --- | ---: | --- |
+| Exit | Fade out, rise 6 px, blur to 4 px | 160 ms | `power2.in` |
+| Enter | Fade in, settle from 10 px below, blur from 6 px | 320 ms | `power3.out` |
+| First load | Same entrance per group, 40 ms stagger | 380 ms | `power3.out` |
 
-Direct loads start covered and only reveal. When arriving at the top without a hash, the homepage introduction or detail header marked `data-page-intro` moves up 6 px and fades from 82% to full opacity over 400 ms. It starts 200 ms before the curtain clears. The curtain uses `power3.inOut` and the content uses `power3.out`. Keep the rest of the first viewport settled, including on history restoration. Use [the motion tokens](../src/scripts/motion/tokens.ts) for timing, easing, and direction.
+The [GSAP controller](../src/scripts/motion/page-transition.ts) wraps the `astro:before-preparation` loader and fetches first while the current page stays readable. The exit runs only once the destination is ready, so a slow request never leaves a blank content area. The entrance starts on `astro:after-swap`, once Astro has updated the DOM and restored scroll. The [page motion setup](../src/scripts/motion/index.ts) tears down ScrollTrigger before the swap and mounts it for the destination. [`Layout.astro`](../src/layouts/Layout.astro) disables Astro's visual transition. Use the [motion tokens](../src/scripts/motion/tokens.ts) for timing, distance, and blur.
 
-[`Layout.astro`](../src/layouts/Layout.astro) mounts one persistent [`PageTransition.astro`](../src/components/PageTransition.astro) and disables Astro's visual transition. The [GSAP controller](../src/scripts/motion/page-transition.ts) wraps the `astro:before-preparation` loader so fetching and covering run together. The loader waits for both before the swap. The reveal starts on `astro:after-swap`, once Astro has updated the DOM and restored scroll. The [page motion setup](../src/scripts/motion/index.ts) tears down ScrollTrigger before the swap and mounts it for the destination.
-
-Reduced motion skips the curtain and content entrance. External links, downloads, same-page anchors, links opened in another tab, and links with `data-astro-reload` keep native behavior. Use `data-astro-reload` for file endpoints or links handled by the image viewer. The layer starts hidden without JavaScript. If the motion bundle stalls, the initial cover clears after 1.5 s; during navigation, a 6 s watchdog releases a stalled cover without waiting indefinitely for the request.
+Direct loads hold the content at opacity 0 from an inline script, then run the staggered entrance. History restoration and arrivals with a hash skip the entrance and land settled. Reduced motion skips the exit and entrance entirely. External links, downloads, same-page anchors, links opened in another tab, and links with `data-astro-reload` keep native behavior. Use `data-astro-reload` for file endpoints or links handled by the image viewer. Content stays visible without JavaScript. If the motion bundle stalls, the first-load hold clears after 1.5 s. A 1 s watchdog releases a stalled exit.
 
 ### Scroll and interaction
 
@@ -86,4 +85,4 @@ Use a short, one-time opacity reveal for project images, headings, and Experienc
 
 Keep a 2 px keyboard focus ring with a 3 px offset. Before shipping a visual change, check both themes and locales at narrow and wide widths. Verify that labels wrap without overflow, the viewer closes with Escape and restores focus, and tool names remain available on keyboard and touch.
 
-For curtain changes, check the 1024 px breakpoint in both directions, then navigate from a scrolled page and use Back and Forward. Test rapid clicks, a delayed or failed request, reduced motion, and JavaScript disabled. At the swap, the curtain should cover the viewport. After the cycle, it should be hidden and the destination content should be readable.
+For transition changes, navigate from a scrolled page and use Back and Forward. Test rapid clicks, a delayed or failed request, reduced motion, and JavaScript disabled. Ask Dion should stay visible throughout, and after the cycle the destination content should be fully readable with no leftover blur or offset.
