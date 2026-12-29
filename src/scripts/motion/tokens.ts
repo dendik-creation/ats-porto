@@ -9,10 +9,11 @@ export const duration = {
   pageEnter: 0.32,
   initialEnter: 0.38,
   initialStagger: 0.04,
+  reveal: 0.55,
 } as const;
 
-export const distance = { sm: 4, md: 8, content: 6, arrow: 3, pageExit: 6, pageEnter: 10 } as const;
-export const blur = { pageExit: 4, pageEnter: 6 } as const;
+export const distance = { sm: 4, md: 8, content: 6, arrow: 3, pageExit: 6, pageEnter: 10, reveal: 18 } as const;
+export const blur = { pageExit: 4, pageEnter: 6, reveal: 6 } as const;
 export const ease = {
   default: 'power3.out',
   reveal: 'power3.inOut',
@@ -26,7 +27,6 @@ export const ease = {
 
 export const scale = { avatarHover: 1.04, themeIcon: 0.75 } as const;
 export const rotation = { themeIcon: 30 } as const;
-export const revealFraction = 0.5;
 
 export const desktopViewport = '(min-width: 1024px)';
 export const reducedMotion = '(prefers-reduced-motion: reduce)';

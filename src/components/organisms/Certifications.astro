@@ -35,7 +35,7 @@ const groups = [
   )}
   {groups.map(({ label, items }) => (
     <div class="credential-group">
-      <GroupHeading class="group-title">{label}</GroupHeading>
+      <GroupHeading class="group-title" data-motion="section-heading">{label}</GroupHeading>
       <ul role="list" data-motion="highlight-list">
         {items.map(({ slug, name, issuer, date }) => (
           <li data-motion="highlight-row">

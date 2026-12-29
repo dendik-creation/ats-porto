@@ -11,14 +11,14 @@ const linkedin = profiles.find(({ network }) => network === 'LinkedIn');
 <section aria-labelledby={sectionId.contact}>
   <h2 class="section-title" id={sectionId.contact} data-motion="section-heading">{t(locale).sections.contact.title}</h2>
   <ul class="contact-links" role="list">
-    <li>
+    <li data-motion="contact-item">
       <a data-motion="link" href={`mailto:${email}`}>
         <span class="contact-icon" aria-hidden="true"><BrandIcon name="Gmail" size={18} /></span>
         <span data-motion="link-text">{email}</span>
       </a>
     </li>
     {linkedin && (
-      <li>
+      <li data-motion="contact-item">
         <a data-motion="link" href={linkedin.url}>
           <span class="contact-icon" aria-hidden="true"><BrandIcon name="LinkedIn" size={18} /></span>
           <span data-motion="link-text">{linkedin.network}</span>

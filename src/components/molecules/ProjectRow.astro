@@ -14,7 +14,7 @@ const href = getRelativeLocaleUrl(locale, `/projects/${project.slug}`);
 const titleId = `row-${project.slug}`;
 ---
 
-<a class="project-row" data-project={project.slug} href={href} aria-labelledby={titleId} aria-describedby={`${titleId}-description`}>
+<a class="project-row" data-motion="project-row" data-project={project.slug} href={href} aria-labelledby={titleId} aria-describedby={`${titleId}-description`}>
   <Heading id={titleId}>{project.name}</Heading>
   <span class="separator" aria-hidden="true">/</span>
   <p id={`${titleId}-description`}>{project.cardDescription ?? project.description}</p>

@@ -9,8 +9,8 @@ interface Props {
 const { id, title, href, label } = Astro.props;
 ---
 
-<header>
-  <h2 class="section-title" id={id} data-motion="section-heading">{title}</h2>
+<header data-motion="section-heading">
+  <h2 class="section-title" id={id}>{title}</h2>
   <a data-motion="link" href={href}>
     <span data-motion="link-text">{label}</span>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

@@ -81,7 +81,7 @@ Direct loads hold the content at opacity 0 from an inline script, then run the s
 
 ### Scroll and interaction
 
-Use a short, one-time opacity reveal for project images, headings, and Experience, Volunteer, and credential rows below the fold. Start it when half the element's height is in view, or half the viewport for taller elements. Keep the directional link underline, card arrow nudge, row highlight, and theme toggle feedback. Restrict magnetic avatar motion to fine-pointer desktop devices.
+Section headings, project cards and rows, and Experience, Volunteer, Skills, credential, and contact rows below the fold start unrendered (`autoAlpha: 0`, 18 px below, 6 px blur) and reveal once over 550 ms with `power3.out` when their top reaches 88% of the viewport height. Elements already on screen or above it when motion starts (direct load, anchor arrival, scroll restoration) stay settled, and a page revisit does not replay reveals already seen. Reduced motion and no-JavaScript leave everything visible. Keep the directional link underline, card arrow nudge, row highlight, and theme toggle feedback. Restrict magnetic avatar motion to fine-pointer desktop devices.
 
 Keep a 2 px keyboard focus ring with a 3 px offset. Before shipping a visual change, check both themes and locales at narrow and wide widths. Verify that labels wrap without overflow, the viewer closes with Escape and restores focus, and tool names remain available on keyboard and touch.
 
