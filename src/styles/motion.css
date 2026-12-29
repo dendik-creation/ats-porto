@@ -1,3 +1,12 @@
+/* First load: hold the content (not the chat entry) until the motion
+   controller starts the entrance. Layout clears this after 1.5 s if the
+   bundle stalls, and never sets it for history restoration or hashes. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-intro-pending] :is(frost-banner[data-placement="hero"], main, .site-footer) {
+    opacity: 0;
+  }
+}
+
 [data-motion="link"] {
   --motion-underline-start: 0%;
   --motion-underline-end: 0%;

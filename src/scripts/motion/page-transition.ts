@@ -1,150 +1,129 @@
-import type { TransitionBeforePreparationEvent, TransitionBeforeSwapEvent } from 'astro:transitions/client';
+import type { TransitionBeforePreparationEvent } from 'astro:transitions/client';
 import { gsap } from 'gsap';
-import { curtain, desktopViewport, distance, duration, ease, reducedMotion } from './tokens';
+import { blur, distance, duration, ease, reducedMotion } from './tokens';
 
-interface Cycle {
-  phase: 'covering' | 'covered' | 'revealing';
-  direction: typeof curtain.desktop | typeof curtain.compact;
-  animation?: gsap.core.Timeline;
-  navigation?: AbortSignal;
-  cover?: Promise<void>;
-  resolveCover?: () => void;
-  timeout?: number;
+// Only the page content moves. The chat entry (Ask Dion) and the chat panel
+// stay put across navigations, so they are deliberately not targets.
+function contentTargets() {
+  return gsap.utils.toArray<HTMLElement>(
+    'frost-banner[data-placement="hero"], main, .site-footer',
+  );
+}
+
+function clearTargets(targets: HTMLElement[]) {
+  gsap.killTweensOf(targets);
+  gsap.set(targets, { clearProps: 'opacity,transform,filter,willChange' });
 }
 
 export function startPageTransition() {
-  const element = document.querySelector<HTMLElement>('[data-page-transition]');
-  if (!element) return;
-  const overlay = element;
-
   const root = document.documentElement;
-  const desktop = matchMedia(desktopViewport);
   const reduced = matchMedia(reducedMotion);
-  let active: Cycle | undefined;
-  let swapping: Cycle | undefined;
+  let enterTween: gsap.core.Tween | undefined;
+  let exited = false;
 
-  function reset(cycle = active) {
-    if (!cycle || active !== cycle) return;
-    active = undefined;
-    clearTimeout(cycle.timeout);
-    try {
-      cycle.animation?.revert();
-    } finally {
-      overlay.removeAttribute('style');
-      cycle.resolveCover?.();
-    }
-  }
-
-  function begin(phase: 'covering' | 'revealing') {
-    reset();
-    const cycle: Cycle = { phase, direction: desktop.matches ? curtain.desktop : curtain.compact };
-    active = cycle;
-    cycle.timeout = window.setTimeout(() => reset(cycle), curtain.navigationTimeout);
-    overlay.style.backgroundColor = getComputedStyle(overlay).backgroundColor;
-    gsap.set(overlay, {
-      ...(phase === 'covering' ? cycle.direction.start : curtain.covered),
-      visibility: 'visible',
-      willChange: 'transform',
-    });
-    return cycle;
-  }
-
-  function reveal(cycle: Cycle, initial = false) {
-    cycle.phase = 'revealing';
-    clearTimeout(cycle.timeout);
-    cycle.timeout = window.setTimeout(() => reset(cycle), curtain.initialTimeout);
-    const time = initial ? cycle.direction.initial : cycle.direction.reveal;
-    overlay.style.willChange = 'transform';
-    const timeline = gsap.timeline({ onComplete: () => reset(cycle) });
-    cycle.animation = timeline;
-    timeline.to(overlay, {
-      ...cycle.direction.end,
-      duration: time,
-      ease: initial ? ease.initialReveal : ease.pageReveal,
-      onComplete: () => {
-        overlay.style.visibility = 'hidden';
-        overlay.style.removeProperty('will-change');
+  function enter(initial = false) {
+    const targets = contentTargets();
+    if (!targets.length) return;
+    enterTween?.kill();
+    enterTween = gsap.fromTo(
+      targets,
+      {
+        opacity: 0,
+        y: distance.pageEnter,
+        filter: `blur(${blur.pageEnter}px)`,
+        willChange: 'opacity, transform, filter',
       },
-    }, 0);
+      {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: initial ? duration.initialEnter : duration.pageEnter,
+        ease: ease.pageEnter,
+        stagger: initial ? duration.initialStagger : 0,
+        overwrite: 'auto',
+        onComplete: () => clearTargets(targets),
+      },
+    );
+  }
 
-    const intro = document.querySelector<HTMLElement>('[data-page-intro]');
-    if (intro && !location.hash && scrollY === 0 && !intro.matches(':focus-within')) {
-      timeline.fromTo(intro, { opacity: 0.82, y: distance.content }, {
-        opacity: 1, y: 0, duration: duration.contentReveal, ease: ease.contentReveal,
-      }, time - duration.contentOverlap);
+  function revealInitial() {
+    if (document.hidden || !root.hasAttribute('data-intro-pending')) return;
+    try {
+      if (!reduced.matches) enter(true);
+    } finally {
+      root.dispatchEvent(new Event('intro:ready'));
     }
   }
 
   document.addEventListener('astro:before-preparation', (event) => {
     const preparation = event as TransitionBeforePreparationEvent;
     const { from, to, signal, loader } = preparation;
-    if (reduced.matches || document.hidden || (from.pathname === to.pathname && from.search === to.search)) return;
+    if (
+      reduced.matches ||
+      document.hidden ||
+      (from.pathname === to.pathname && from.search === to.search)
+    ) {
+      return;
+    }
 
     preparation.loader = async () => {
-      // Astro awaits this loader; start the request before starting the cover.
-      const loading = loader();
-      let cycle: Cycle | undefined;
+      // Fetch first while the current page stays readable. The short exit
+      // only runs once the destination is ready, so a slow request never
+      // leaves a blank content area behind.
       try {
-        cycle = active?.phase === 'revealing' ? undefined : active;
-        if (!cycle) {
-          document.querySelector<HTMLDialogElement>('[data-image-viewer][open]')?.close();
-          cycle = begin('covering');
-          const covering = cycle;
-          cycle.cover = new Promise<void>((resolve) => { covering.resolveCover = resolve; });
-          cycle.animation = gsap.timeline().to(overlay, {
-            ...curtain.covered, duration: cycle.direction.cover, ease: ease.pageCover,
-            onComplete: () => {
-              covering.phase = 'covered';
-              overlay.style.removeProperty('will-change');
-              covering.resolveCover?.();
-            },
-          });
-        }
-        const current = cycle;
-        current.navigation = signal;
-        signal.addEventListener('abort', () => {
-          // A superseding request can take over the same cover in this turn.
-          queueMicrotask(() => { if (current.navigation === signal) reset(current); });
-        }, { once: true });
-        await loading;
-        if (signal.aborted || current.navigation !== signal) return;
-        if (preparation.defaultPrevented) {
-          reset(current);
-        } else {
-          await current.cover;
-        }
+        await loader();
       } catch {
-        if (!cycle?.navigation || cycle.navigation === signal) reset(cycle);
-        await loading.catch(() => preparation.preventDefault());
+        preparation.preventDefault();
+        return;
       }
+      if (signal.aborted || preparation.defaultPrevented) return;
+
+      document.querySelector<HTMLDialogElement>('[data-image-viewer][open]')?.close();
+      const targets = contentTargets();
+      exited = true;
+      await new Promise<void>((resolve) => {
+        const finish = () => resolve();
+        const watchdog = window.setTimeout(finish, 1000);
+        signal.addEventListener(
+          'abort',
+          () => {
+            window.clearTimeout(watchdog);
+            clearTargets(targets);
+            exited = false;
+            finish();
+          },
+          { once: true },
+        );
+        gsap.to(targets, {
+          opacity: 0,
+          y: -distance.pageExit,
+          filter: `blur(${blur.pageExit}px)`,
+          duration: duration.pageExit,
+          ease: ease.pageExit,
+          overwrite: 'auto',
+          onComplete: () => {
+            window.clearTimeout(watchdog);
+            finish();
+          },
+        });
+      });
     };
   });
 
-  document.addEventListener('astro:before-swap', (event) => {
-    const { signal } = event as TransitionBeforeSwapEvent;
-    swapping = active?.phase === 'covered' && active.navigation === signal ? active : undefined;
-  });
-
   document.addEventListener('astro:after-swap', () => {
-    const cycle = swapping;
-    swapping = undefined;
-    if (cycle && active === cycle) reveal(cycle);
+    if (!exited) return;
+    exited = false;
+    if (!reduced.matches && !document.hidden) enter();
   });
 
-  function revealInitial() {
-    if (document.hidden || !root.hasAttribute('data-curtain-pending')) return;
-    try {
-      if (!reduced.matches) reveal(begin('revealing'), true);
-    } finally {
-      root.dispatchEvent(new Event('curtain:ready'));
-    }
-  }
-
-  reduced.addEventListener('change', () => { if (reduced.matches) reset(); });
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    enterTween?.kill();
+    clearTargets(contentTargets());
+    root.dispatchEvent(new Event('intro:ready'));
+  });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) reset();
-    else revealInitial();
+    if (!document.hidden) revealInitial();
   });
-  window.addEventListener('pagehide', () => reset());
   revealInitial();
 }

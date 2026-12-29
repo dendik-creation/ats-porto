@@ -5,24 +5,19 @@ export const duration = {
   magneticReturn: 0.60,
   shortExit: 0.25,
   themeColors: 0.20,
-  initialReveal: 0.65,
-  pageCover: 0.35,
-  pageReveal: 0.45,
-  contentReveal: 0.40,
-  contentOverlap: 0.20,
-  mobileInitialReveal: 0.55,
-  mobilePageCover: 0.30,
-  mobilePageReveal: 0.40,
+  pageExit: 0.16,
+  pageEnter: 0.32,
+  initialEnter: 0.38,
+  initialStagger: 0.04,
 } as const;
 
-export const distance = { sm: 4, md: 8, content: 6, arrow: 3 } as const;
+export const distance = { sm: 4, md: 8, content: 6, arrow: 3, pageExit: 6, pageEnter: 10 } as const;
+export const blur = { pageExit: 4, pageEnter: 6 } as const;
 export const ease = {
   default: 'power3.out',
   reveal: 'power3.inOut',
-  initialReveal: 'power3.inOut',
-  pageCover: 'power3.inOut',
-  pageReveal: 'power3.inOut',
-  contentReveal: 'power3.out',
+  pageExit: 'power2.in',
+  pageEnter: 'power3.out',
   hover: 'power2.out',
   exit: 'power2.inOut',
   magnetic: 'elastic.out(1, 0.5)',
@@ -39,23 +34,5 @@ export const finePointer = '(hover: hover) and (pointer: fine)';
 export const desktopPointer = `${desktopViewport} and ${finePointer}`;
 export const motionSelector = (name: string) => `[data-motion="${name}"]`;
 
-const covered = { xPercent: 0, yPercent: 0 };
-export const curtain = {
-  covered,
-  desktop: {
-    start: { ...covered, xPercent: -100 },
-    end: { ...covered, xPercent: 100 },
-    initial: duration.initialReveal,
-    cover: duration.pageCover,
-    reveal: duration.pageReveal,
-  },
-  compact: {
-    start: { ...covered, yPercent: 100 },
-    end: { ...covered, yPercent: -100 },
-    initial: duration.mobileInitialReveal,
-    cover: duration.mobilePageCover,
-    reveal: duration.mobilePageReveal,
-  },
-  initialTimeout: 1500,
-  navigationTimeout: 6000,
-} as const;
+
+export const initialTimeout = 1500;
