@@ -11,6 +11,46 @@ html {
   scroll-padding-block: 20px;
 }
 
+@media not (forced-colors: active) {
+  html,
+  body {
+    scrollbar-color: var(--ink) transparent;
+  }
+
+  html {
+    scrollbar-width: thin;
+  }
+
+  /* Use a pill on the viewport where the engine exposes the thumb. */
+  @supports selector(html::-webkit-scrollbar) {
+    html {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+
+    html::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+
+    html::-webkit-scrollbar,
+    html::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    html::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: var(--ink) padding-box;
+      border: 3px solid transparent;
+      border-radius: 999px;
+    }
+  }
+}
+
 body {
   margin: 0;
   font-size: var(--text-body);
