@@ -25,3 +25,17 @@ export function projectLinks(project: Project, locale: Locale): ProjectLink[] {
     { label: labels.playStore, href: links.playStore?.trim() },
   ].filter((link): link is ProjectLink => Boolean(link.href));
 }
+
+const ownDomain = 'dendikcreation.dev';
+
+export function externalLinkAttrs(href: string): { target?: '_blank'; rel?: string } {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return {};
+  }
+  if (!['http:', 'https:'].includes(url.protocol)) return {};
+  if (url.hostname === ownDomain || url.hostname.endsWith(`.${ownDomain}`)) return {};
+  return { target: '_blank', rel: 'noopener noreferrer' };
+}

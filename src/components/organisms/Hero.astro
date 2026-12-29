@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getCV, resolveLocale } from '../../i18n';
+import { externalLinkAttrs } from '../../data/format';
 
 const locale = resolveLocale(Astro.currentLocale);
 const { basics, projects } = getCV(locale);
@@ -31,7 +32,7 @@ const id = locale === 'id';
   <ul class="profile-links" role="list">
     <li><a data-motion="link" href={`mailto:${basics.email}`}><span data-motion="link-text">{'Email'}</span></a></li>
     {profiles.map(({ network, url }) => (
-      <li><a data-motion="link" href={url}><span data-motion="link-text">{network}</span></a></li>
+      <li><a data-motion="link" href={url} {...externalLinkAttrs(url)}><span data-motion="link-text">{network}</span></a></li>
     ))}
   </ul>
 </header>

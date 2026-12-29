@@ -1,6 +1,7 @@
 ---
 import { resolveLocale, t } from '../../i18n';
 import { publicImageSize } from '../../data/public-image';
+import { externalLinkAttrs } from '../../data/format';
 import ImageViewer from './ImageViewer.astro';
 import ToolIconList from './ToolIconList.astro';
 
@@ -36,7 +37,7 @@ const { openScreenshotAria } = t(resolveLocale(Astro.currentLocale)).projects;
     {summary && <p>{summary}</p>}
     {actions.length > 0 && (
       <div class="actions">
-        {actions.map(({ href, label }) => <a class="detail-link" data-motion="link" href={href}><span data-motion="link-text">{label}</span></a>)}
+        {actions.map(({ href, label }) => <a class="detail-link" data-motion="link" href={href} {...externalLinkAttrs(href)}><span data-motion="link-text">{label}</span></a>)}
       </div>
     )}
   </header>
