@@ -14,7 +14,7 @@ The public origin is `https://www.dendikcreation.dev`, configured in [`astro.con
 | Credential archive | `/credentials/` | `/id/credentials/` |
 | Credential detail | `/credentials/{slug}/` | `/id/credentials/{slug}/` |
 
-Use trailing slashes on page URLs and keep `.xml` and `.txt` endpoints as file URLs. English has no prefix. Use the existing [discovery path helpers](../src/components/seo/discovery.ts) and the [experience](../src/i18n/experience.ts) and [credential](../src/i18n/credentials.ts) route helpers.
+Use trailing slashes on page URLs and keep `.xml` and `.txt` endpoints as file URLs. English has no prefix. The legacy English homepage paths `/en` and `/en/` permanently redirect to `/` through `vercel.json`; keep them out of internal links and the sitemap. Use the existing [discovery path helpers](../src/components/seo/discovery.ts) and the [experience](../src/i18n/experience.ts) and [credential](../src/i18n/credentials.ts) route helpers.
 
 Use `#project`, `#experience`, `#skill`, `#volunteer`, `#credential`, and `#contact` for the homepage sections in both languages. Reuse the [section IDs](../src/i18n/sections.ts) for in-page links and discovery. Keep fragments out of canonical page URLs and sitemaps.
 
