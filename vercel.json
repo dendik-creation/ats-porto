@@ -1,6 +1,149 @@
 {
   "redirects": [
-    { "source": "/en", "destination": "/", "permanent": true },
-    { "source": "/en/", "destination": "/", "permanent": true }
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/about/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/id/about",
+      "destination": "/id/",
+      "permanent": true
+    },
+    {
+      "source": "/id/about/",
+      "destination": "/id/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/work",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/id/work",
+      "destination": "/id/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/id/work/",
+      "destination": "/id/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/:slug",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/id/work/:slug",
+      "destination": "/id/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/en/services",
+      "destination": "/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/",
+      "destination": "/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/id/services",
+      "destination": "/id/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/id/services/",
+      "destination": "/id/#skill",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/id/contact",
+      "destination": "/id/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/id/contact/",
+      "destination": "/id/#contact",
+      "permanent": true
+    }
   ]
 }
